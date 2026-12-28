@@ -13,6 +13,121 @@
     "Updates": "de088ce8-b9af-4143-8a44-31125b883493",
     "Vision": "e9b4b851-a40c-4f78-9c7e-3f68eea98689"
   },
+  "regles": [
+    "Ces règles complètent le prompt de la tâche. En cas d'écart sur l'angle, le code, les liens ou le choix du sujet, elles priment. Le reste du prompt (ton, tirets, Sanity, couverture, LinkedIn) ne change pas.",
+    "Deux articles par semaine. Chaque article répond à une vraie recherche : prendre le premier sujet de queue et répondre à requete_cible dès le premier paragraphe.",
+    "Si queue est vide, choisir une question qu'un développeur tape dans Google sur PostgreSQL, MySQL, MongoDB, Redis, SQLite ou SQL Server, ou une comparaison d'outils. Pas d'article sur le fonctionnement interne de QoreDB, sauf nouvelle version qui le justifie. Ne pas chercher à équilibrer les catégories.",
+    "Avant d'écrire, vérifier dans published et dans Sanity qu'aucun article ne vise déjà la même requête. Si c'est le cas, passer au sujet suivant et le signaler dans le résumé.",
+    "Suivre l'angle du sujet. Un guide donne les étapes et marche sans QoreDB ; QoreDB vient ensuite, dans une seule section, comme une option parmi d'autres.",
+    "Mettre les commandes et les requêtes dans des blocs Portable Text de type codeBlock (champs code et language), pas entre triples backticks. Relire la syntaxe de chaque exemple dans la documentation officielle du moteur.",
+    "Pour tout concurrent ou outil tiers, vérifier prix, plateformes et fonctions sur son site officiel le jour même, indiquer la date de vérification et mettre le lien. Ne rien affirmer sans source, dire aussi quand l'autre outil est le meilleur choix.",
+    "Ajouter 2 à 4 liens internes dans le texte, avec une annotation link et un href sans langue, par exemple /docs/connections/ssh-tunneling, /databases/postgresql, /features/migrations ou /compare/dbeaver. Vérifier que la page existe. Ne jamais lier un article du blog dans le texte : son adresse change en anglais.",
+    "Remplir related avec 2 ou 3 références vers des articles français proches : { _type: reference, _ref: id publié, _key unique }.",
+    "title : 60 caractères au plus, la requête d'abord, le mot QoreDB seulement si l'article porte sur QoreDB. excerpt : une ou deux phrases, 155 caractères au plus. seoTitle : facultatif, seulement si title dépasse 60 caractères ; l'omettre si Sanity refuse le champ.",
+    "slug : court, en français, sans année. Longueur : ce que la question demande, sans remplissage."
+  ],
+  "queue": [
+    {
+      "title": "Pagination SQL : OFFSET, LIMIT ou curseur",
+      "requete_cible": "how does pagination work in databases",
+      "angle": "Guide général : OFFSET/LIMIT, pagination par clé, coût de chaque méthode, exemples PostgreSQL et MySQL. Différent de l'article sur la pagination dans QoreDB.",
+      "category": "Architecture",
+      "liens": [
+        "/docs/querying/results-and-exports",
+        "/databases/postgresql"
+      ]
+    },
+    {
+      "title": "Exporter une table PostgreSQL en JSON",
+      "requete_cible": "export postgresql to json",
+      "angle": "Guide : row_to_json, json_agg, COPY et psql, choix entre JSON et JSON Lines, gros volumes. Compléter l'article CSV, JSON et Parquet, sans le refaire.",
+      "category": "Produit",
+      "liens": [
+        "/docs/querying/results-and-exports",
+        "/databases/postgresql"
+      ]
+    },
+    {
+      "title": "Tunnel SSH dans DBeaver pour PostgreSQL",
+      "requete_cible": "dbeaver ssh tunnel postgres",
+      "angle": "Guide pour DBeaver : réglages, clé ou mot de passe, erreurs fréquentes. Puis la même connexion en ligne de commande et dans QoreDB.",
+      "category": "Produit",
+      "liens": [
+        "/docs/connections/ssh-tunneling",
+        "/compare/dbeaver"
+      ]
+    },
+    {
+      "title": "Quel client MySQL choisir sous Linux",
+      "requete_cible": "best linux mysql client",
+      "angle": "Comparaison limitée aux outils qui tournent sous Linux : paquets, licence, prix, interface. Ne pas refaire le comparatif général des clients MySQL.",
+      "category": "Produit",
+      "liens": [
+        "/databases/mysql",
+        "/download"
+      ]
+    },
+    {
+      "title": "Beekeeper Studio ou DBeaver : lequel choisir",
+      "requete_cible": "beekeeper studio",
+      "angle": "Comparaison par usage : prise en main, moteurs, licence, prix. QoreDB cité à la fin comme troisième option.",
+      "category": "Produit",
+      "liens": [
+        "/compare/beekeeper-studio",
+        "/compare/dbeaver"
+      ]
+    },
+    {
+      "title": "Lire le coût d'une requête dans EXPLAIN",
+      "requete_cible": "postgres query cost",
+      "angle": "Guide PostgreSQL : ce que mesurent cost, rows et width, différence entre EXPLAIN et EXPLAIN ANALYZE, un plan commenté ligne à ligne.",
+      "category": "Architecture",
+      "liens": [
+        "/docs/querying/query-trends",
+        "/databases/postgresql"
+      ]
+    },
+    {
+      "title": "Quel client MariaDB de bureau choisir",
+      "requete_cible": "mariadb client",
+      "angle": "Comparaison des clients de bureau pour MariaDB, et différences avec MySQL qui comptent dans un client.",
+      "category": "Produit",
+      "liens": [
+        "/databases/mariadb",
+        "/databases/mysql"
+      ]
+    },
+    {
+      "title": "PostgreSQL lent : les causes à vérifier d'abord",
+      "requete_cible": "lenteur postgresql",
+      "angle": "Liste ordonnée : verrous, index manquants, statistiques, bloat, connexions. Une requête de diagnostic par cause. Différent de l'article sur l'audit des requêtes lentes, à mettre dans related.",
+      "category": "Architecture",
+      "liens": [
+        "/docs/querying/query-trends",
+        "/databases/postgresql"
+      ]
+    },
+    {
+      "title": "Quel client Redis graphique choisir",
+      "requete_cible": "redis client",
+      "angle": "Comparaison des interfaces Redis : exploration des clés, SCAN et KEYS, types, licence, prix.",
+      "category": "Produit",
+      "liens": [
+        "/databases/redis",
+        "/databases/valkey"
+      ]
+    },
+    {
+      "title": "Créer un éditeur SQL avec CodeMirror 6",
+      "requete_cible": "codemirror sql",
+      "angle": "Guide de code : installer le paquet SQL, choisir un dialecte, fournir le schéma à l'autocomplétion. Exemple minimal complet.",
+      "category": "Architecture",
+      "liens": [
+        "/docs/querying/editor",
+        "/docs/plugins/introduction"
+      ]
+    }
+  ],
   "published": [
     {
       "slug": "pourquoi-qoredb-est-100-local-first-par-construction",
@@ -1029,6 +1144,5 @@
       "publishedAt": "2026-12-28",
       "sanityId": "7470e9f4-7ea5-4c61-87ff-a3cfba71244d"
     }
-  ],
-  "queue": []
+  ]
 }
