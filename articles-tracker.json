@@ -993,6 +993,41 @@
       "category": "Security",
       "publishedAt": "2026-11-20",
       "sanityId": "804d01dd-4b89-4154-a831-b7426e9bc259"
+    },
+    {
+      "title": "Brancher QoreDB sur une CI : le CLI qore, JUnit XML et les codes de sortie",
+      "slug": "cli-qore-ci-contracts-replay-junit",
+      "category": "Open Source",
+      "publishedAt": "2026-12-22",
+      "sanityId": "1f67149d-8d50-49d6-ab0f-a32964c07fcf"
+    },
+    {
+      "title": "La fédération de QoreDB : projection, pushdown de prédicats et cache de sources",
+      "slug": "federation-projection-pushdown-cache-sources",
+      "category": "Updates",
+      "publishedAt": "2026-12-23",
+      "sanityId": "6cf10ed5-ff5a-48ea-b874-2e0786b16f7f"
+    },
+    {
+      "title": "Le parsing d'URL de connexion dans QoreDB : d'un DSN collé à un formulaire rempli",
+      "slug": "parsing-url-connexion-dsn-vers-formulaire",
+      "category": "Architecture",
+      "publishedAt": "2026-12-25",
+      "sanityId": "b442abe5-8e70-4cbf-95f2-01e73f22994c"
+    },
+    {
+      "title": "Pourquoi QoreDB fait l'inventaire de ce qu'il écrit sur votre disque",
+      "slug": "inventaire-donnees-locales-disque-purge-categorie",
+      "category": "Vision",
+      "publishedAt": "2026-12-26",
+      "sanityId": "d787803b-b8b3-4bcc-be60-88bdba668000"
+    },
+    {
+      "title": "Les garde-fous de ressources dans QoreDB : durée, lignes et concurrence",
+      "slug": "garde-fous-ressources-duree-lignes-concurrence",
+      "category": "Security",
+      "publishedAt": "2026-12-28",
+      "sanityId": "7470e9f4-7ea5-4c61-87ff-a3cfba71244d"
     }
   ],
   "queue": []

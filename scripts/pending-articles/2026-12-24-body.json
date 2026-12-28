@@ -1,0 +1,688 @@
+[
+  {
+    "_type": "block",
+    "_key": "b01",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s00_0",
+        "text": "Quand on demande une requête à un modèle de langage, ce qu'il voit est un schéma : des noms de tables, des types de colonnes, des clés étrangères. Il ne voit pas qu'un abonnement actif se définit chez vous par ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s00_1",
+        "text": "status = 'active' AND deleted_at IS NULL",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s00_2",
+        "text": ", ni que ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s00_3",
+        "text": "total_cents",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s00_4",
+        "text": " stocke des centimes et non des euros. Ce savoir existe, mais il vit dans la tête de l'équipe, parfois dans un wiki, rarement à portée de l'outil qui écrit le SQL.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b02",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s01_0",
+        "text": "QoreDB appelle ce savoir la mémoire sémantique. Elle est rangée dans un fichier, ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s01_1",
+        "text": ".qoredb/context.json",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s01_2",
+        "text": ", versionné avec le dépôt du projet, et injectée dans le contexte envoyé au modèle sous une borne de caractères fixée dans le code. Le fichier n'est pas un raccourci d'implémentation en attendant un service d'indexation : c'est la forme qui reste lisible par un humain, diffable en revue, et qui n'oblige à faire confiance à personne d'autre que son propre dépôt.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b03",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s02_0",
+        "text": "Un fichier JSON rangé à côté du code",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b04",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s03_0",
+        "text": "Le format est délibérément plat. Un numéro de version de schéma, un champ ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s03_1",
+        "text": "domain_notes",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s03_2",
+        "text": " pour décrire le domaine métier en texte libre, une liste ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s03_3",
+        "text": "business_rules",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s03_4",
+        "text": " pour les règles de calcul, et une table d'annotations par table de la base. Chaque entrée porte une description métier, un domaine au sens du bounded context, le sens de certaines colonnes, et les relations implicites que la base ne déclare pas, du type ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s03_5",
+        "text": "org_ref -> organizations.slug",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s03_6",
+        "text": ".",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b05",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s04_0",
+        "text": "Les collections sont des ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s04_1",
+        "text": "BTreeMap",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s04_2",
+        "text": " côté Rust, pas des tables de hachage. Ce détail compte : la sérialisation sort toujours dans le même ordre, donc deux sauvegardes successives produisent le même fichier et un diff Git ne montre que ce qui a réellement changé. L'écriture passe par le même helper atomique que le reste du stockage local, un voisin privé puis un renommage, pour qu'un plantage au mauvais moment ne laisse jamais un JSON tronqué dans le dépôt.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b06",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s05_0",
+        "text": "Au chargement, QoreDB essaie plusieurs chemins dans un ordre fixe : ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s05_1",
+        "text": "context.json",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s05_2",
+        "text": " dans le workspace, puis un sous-dossier ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s05_3",
+        "text": "context/",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s05_4",
+        "text": ", puis un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s05_5",
+        "text": ".qore-context.json",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s05_6",
+        "text": " à la racine du projet. Ce dernier existe pour les équipes qui veulent committer le contexte à la racine du dépôt applicatif plutôt que dans le dossier de workspace. Si aucun fichier n'est trouvé, ou si le JSON ne parse pas, le chargement retourne un contexte vide et la génération continue normalement. Un fichier cassé dégrade la qualité des suggestions, il ne casse pas l'éditeur.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b07",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s06_0",
+        "text": "Ce que QoreDB déduit sans qu'on l'écrive",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b08",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s07_0",
+        "text": "Annoter chaque table est un travail réel, et personne ne le fait entièrement. QoreDB complète donc les annotations manuelles par une détection de conventions, calculée à partir des schémas qu'il vient de décrire pour la requête en cours.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b09",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s08_0",
+        "text": "La détection reste volontairement grossière, parce qu'une convention devinée de travers coûte plus cher qu'une convention absente. Le ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s08_1",
+        "text": "snake_case",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s08_2",
+        "text": " n'est annoncé que s'il dépasse trois colonnes et qu'il est au moins deux fois plus fréquent que le ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s08_3",
+        "text": "camelCase",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s08_4",
+        "text": ", et réciproquement. Les suffixes ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s08_5",
+        "text": "*_at",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s08_6",
+        "text": " pour les horodatages et ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s08_7",
+        "text": "*_id",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s08_8",
+        "text": " pour les clés étrangères non primaires demandent deux occurrences. Les préfixes ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s08_9",
+        "text": "is_",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s08_10",
+        "text": " et ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s08_11",
+        "text": "has_",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s08_12",
+        "text": " pour les booléens aussi. Une seule colonne en ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s08_13",
+        "text": "*_cents",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s08_14",
+        "text": " suffit en revanche à signaler que les montants sont stockés en unités mineures entières, parce que se tromper d'un facteur cent est une erreur qui ne se rattrape pas.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b10",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s09_0",
+        "text": "Le cas le plus utile est la suppression logique. Dès qu'une colonne ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s09_1",
+        "text": "deleted_at",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s09_2",
+        "text": " ou ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s09_3",
+        "text": "is_deleted",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s09_4",
+        "text": " apparaît, QoreDB n'indique pas seulement que la table utilise le soft delete : il écrit dans le contexte la consigne de filtrer sur ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s09_5",
+        "text": "deleted_at IS NULL",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s09_6",
+        "text": " pour obtenir les enregistrements actifs. C'est exactement l'oubli qui fait qu'une requête générée renvoie des chiffres faux sans jamais lever d'erreur.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b11",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s10_0",
+        "text": "Ces conventions sont recalculées à chaque requête et ne sont jamais écrites dans le fichier. Elles décrivent la base telle qu'elle est maintenant, pas telle qu'elle était le jour où quelqu'un a cliqué sur Enregistrer. Rien ne peut donc diverger entre le fichier et le schéma réel sur ce point.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b12",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s11_0",
+        "text": "Une injection bornée à 2 400 caractères",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b13",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s12_0",
+        "text": "Le bloc sémantique est assemblé par sections : aperçu du domaine, règles métier, tables annotées, conventions détectées, puis les requêtes fréquentes du projet. Une fois concaténé, il est comparé à ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s12_1",
+        "text": "MAX_SEMANTIC_CONTEXT_CHARS",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s12_2",
+        "text": ", fixé à 2 400 caractères, et tronqué au caractère si nécessaire. La borne est une constante du code, pas un réglage utilisateur, pour une raison simple : c'est la partie du prompt que l'utilisateur contrôle entièrement, donc la partie qui pourrait grossir sans fin.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b14",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s13_0",
+        "text": "Ce bloc est inséré en tête du contexte de schéma, avant la description des tables, parce que la signification doit arriver avant la structure. Le contexte complet a ses propres plafonds : trente tables décrites au maximum, quatre mille mots, cinq tables échantillonnées. Les annotations influencent aussi l'ordre de ce découpage : les tables citées dans la demande de l'utilisateur passent en premier, puis les tables annotées dans la mémoire sémantique. Annoter une table, c'est donc aussi lui donner priorité dans un budget de contexte limité.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b15",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s14_0",
+        "text": "La dernière section du bloc vient d'ailleurs : les cinq empreintes de requêtes les plus fréquentes des quatorze derniers jours, lues depuis les tendances de l'intercepteur de requêtes, filtrées sur le driver et la base courants. L'historique réel d'un projet dit souvent mieux que n'importe quelle annotation comment on interroge ses données.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b16",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s15_0",
+        "text": "Les colonnes sensibles n'entrent pas dans le contexte",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b17",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s16_0",
+        "text": "Toute la chaîne prend un drapeau ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s16_1",
+        "text": "redact_sensitive",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s16_2",
+        "text": ". Quand il est actif, un nom de colonne jugé sensible est remplacé par ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s16_3",
+        "text": "<redacted>",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s16_4",
+        "text": " avant de partir chez le fournisseur du modèle, et les colonnes concernées sont également exclues du comptage des conventions. L'annotation métier, elle, est conservée : le modèle sait qu'une colonne à cette position porte une adresse de connexion principale, sans jamais lire le mot qui la nomme.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b18",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s17_0",
+        "text": "La détection n'est pas réimplémentée ici. Elle appelle ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s17_1",
+        "text": "crate::redaction::is_sensitive_column",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s17_2",
+        "text": ", la même fonction que celle utilisée par Time Travel et par la rédaction des journaux. Un seul détecteur pour tous les points de sortie, c'est la garantie qu'une règle ajoutée à un endroit vaut partout, et que les deux rédacteurs ne peuvent pas diverger avec le temps.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b19",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s18_0",
+        "text": "Comment on s'en sert au quotidien",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b20",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s19_0",
+        "text": "L'édition se fait depuis le menu contextuel d'une table dans l'arbre des objets. La boîte de dialogue qui s'ouvre propose la description métier de la table, son domaine, un champ de sens par colonne, les relations implicites, et les règles métier globales du projet. À l'enregistrement, QoreDB nettoie les champs vides, retire les tables devenues sans contenu, et réécrit le fichier.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b21",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s20_0",
+        "text": "Ensuite c'est du Git ordinaire. Un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "s20_1",
+        "text": "git add .qoredb/context.json",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "s20_2",
+        "text": " et le contexte suit la branche, se relit en pull request, se corrige au même endroit que le code qu'il décrit. Un nouvel arrivant qui clone le dépôt hérite du vocabulaire métier de l'équipe en même temps que du schéma, sans avoir à réindexer quoi que ce soit ni à attendre qu'un service se synchronise. Et comme le fichier est lisible, on peut auditer en trente secondes ce que l'outil raconte au modèle.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b22",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s21_0",
+        "text": "La fonctionnalité fait partie du périmètre Pro, sous licence BUSL-1.1. Le format du fichier, lui, reste du JSON documenté : rien n'empêche de le générer depuis un autre outil, ou de le lire sans QoreDB.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b23",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s22_0",
+        "text": "Un contexte qu'on peut relire",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b24",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "s23_0",
+        "text": "La mémoire sémantique aurait pu être un index vectoriel alimenté en arrière-plan, plus confortable à écrire et plus difficile à vérifier. Le fichier versionné demande un geste explicite, mais il rend le contexte inspectable, révisable et transportable, et il garde la connaissance métier du côté de l'équipe plutôt que dans un service. Avec une borne stricte à l'injection, une détection de conventions recalculée à chaud et un seul détecteur de colonnes sensibles partagé avec le reste du produit, la génération de requêtes gagne en pertinence sans que personne ait à deviner ce qui a été envoyé.",
+        "marks": []
+      }
+    ]
+  }
+]

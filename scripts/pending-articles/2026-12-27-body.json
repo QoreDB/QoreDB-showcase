@@ -1,0 +1,744 @@
+[
+  {
+    "_type": "block",
+    "_key": "b1eebp",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b2sp35",
+        "text": "Un client de base de données affiche ce que le moteur lui renvoie. La plupart du temps cela suffit : un entier est un entier, une date est une date, un document JSON s'ouvre dans une arborescence. Mais certaines colonnes transportent une valeur dont le sens n'est pas dans le type. Un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b39mih",
+        "text": "text",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b4od6e",
+        "text": " qui contient un JWT. Une colonne binaire qui contient une géométrie. Un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b541t6",
+        "text": "int2",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b6pqwd",
+        "text": " qui encode un statut dont la table de correspondance vit dans le code applicatif, pas dans la base.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b7fel9",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b8965s",
+        "text": "QoreDB ne connaît pas ces conventions, et n'a pas vocation à embarquer un décodeur par format métier. Le cœur fournit des visualiseurs pour ce qui est universel : arbre JSON, image, carte, graphique, couleur, booléen, binaire. Au-delà, l'extension passe par les plugins. Deux points d'extension existent au niveau de la cellule, ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b9eof3",
+        "text": "cellActions",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "bad8zs",
+        "text": " et ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "bb4611",
+        "text": "cellRenderers",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "bcijzj",
+        "text": ", tous deux adossés au module WASM du plugin.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "bdjk7f",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "bek8e3",
+        "text": "Deux points d'extension pour deux intentions",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "bfggpy",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "bgso8o",
+        "text": "Une action de cellule apparaît dans le menu contextuel. Elle part d'un geste explicite : l'utilisateur fait un clic droit sur une valeur et choisit « Décoder le JWT ». Comme elle ne s'exécute que sur demande, elle peut s'appliquer à toutes les colonnes. Un contributeur ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "bhjzsa",
+        "text": "cellActions",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "birma6",
+        "text": " sans bloc ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "bj0wch",
+        "text": "match",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "bkkbxj",
+        "text": " est accepté tel quel, et la grille le proposera partout.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "bly34i",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "bmfsrj",
+        "text": "Un renderer, lui, produit un aperçu sans qu'on le lui demande. C'est la raison pour laquelle le manifeste exige qu'il déclare à quelles colonnes il s'applique : un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "bnwwnc",
+        "text": "columnType",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "boae3p",
+        "text": ", ou un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "bpfqwc",
+        "text": "namePattern",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "bqswji",
+        "text": ". Un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "br9cq8",
+        "text": "cellRenderers",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "bszoei",
+        "text": " sans ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "btz3wi",
+        "text": "match",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "buee2s",
+        "text": " est refusé à la validation du manifeste, avec un message qui dit exactement ce qui manque. La règle tient en une phrase : ce qui s'exécute tout seul doit annoncer son périmètre, ce qui coûte un clic peut rester généraliste.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "bv4mna",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "bw4586",
+        "text": "Le manifeste déclare, le runtime exécute",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "bxmj7j",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "bykowd",
+        "text": "Les deux contributions vivent dans le bloc ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "bz8c5k",
+        "text": "contributes",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b10mqdw",
+        "text": " du ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b110p7j",
+        "text": "plugin.json",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b12xdcc",
+        "text": ", et toutes deux imposent la présence d'un bloc ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b13a7my",
+        "text": "runtime",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b14z3l8",
+        "text": ". Un manifeste qui déclare une action de cellule sans module WASM à appeler est rejeté à l'installation : « Cell action and renderer contributions require a 'runtime' block to run them ». Le plugin ne peut pas promettre un comportement qu'il n'a pas de quoi tenir.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b15m1hb",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b161t3s",
+        "text": "Au chargement, le registre préfixe chaque identifiant contribué par l'identifiant du plugin, sous la forme ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b17fsg0",
+        "text": "editeur.plugin::decode",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b18hi2s",
+        "text": ". Deux plugins peuvent donc contribuer une action nommée ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b191704",
+        "text": "decode",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b1ak2ul",
+        "text": " sans se marcher dessus. Le module WASM, lui, reçoit l'identifiant nu : il n'a pas à connaître son propre préfixe.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b1bplfi",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b1cbg28",
+        "text": "Avant chaque appel, l'hôte vérifie que l'identifiant préfixé figure bien dans les contributions déclarées, et du bon type. Un module qui exporte ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b1diiqw",
+        "text": "cell_action",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b1e1lyl",
+        "text": " pour un identifiant qu'il n'a jamais déclaré reçoit un refus, pas un appel. Un renderer invoqué comme une action reçoit le même refus. Le manifeste n'est pas une documentation, c'est la liste d'autorisations qui sert au dispatch.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b1fo93m",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b1gkqee",
+        "text": "Quatre formes de sortie, dessinées par l'hôte",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b1hl20l",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b1ixqdz",
+        "text": "Un hook de cellule ne renvoie pas du balisage. Il renvoie l'une de quatre formes structurées : ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b1j6e5r",
+        "text": "text",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b1k5nx3",
+        "text": " pour une valeur décodée, ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b1l6cfr",
+        "text": "badge",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b1mwrah",
+        "text": " pour un verdict court avec une tonalité (neutre, info, succès, avertissement, erreur), ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b1ne7nn",
+        "text": "json",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b1o2wi6",
+        "text": " pour une structure à explorer, ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b1pmml4",
+        "text": "table",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b1q7hv8",
+        "text": " pour un ensemble de colonnes et de lignes. QoreDB dessine ensuite cette sortie avec ses propres composants.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b1rv814",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b1sxr0z",
+        "text": "Ce choix fait d'une pierre plusieurs coups. Il supprime toute une classe d'injection, puisqu'aucun HTML tiers n'entre dans l'interface. Il garde le rendu cohérent avec le thème actif et avec la langue de l'application, sans que chaque plugin ait à réimplémenter les deux. Et il rend la sortie vérifiable : l'hôte valide ce qu'il reçoit avant de l'afficher.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b1tlm4a",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b1ub4q6",
+        "text": "Les bornes sont écrites dans le code, pas déduites à l'usage. L'entrée transmise au module est plafonnée à 1 Mio, la sortie à 256 Kio. Une table rendue ne dépasse ni 64 colonnes ni 1 000 lignes. Un libellé de badge fait entre 1 et 64 caractères. Un dépassement produit une erreur d'ABI explicite, pas un rendu tronqué dont personne ne saurait dire s'il est complet.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b1v4jwr",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b1whu36",
+        "text": "Un hook de cellule ne reçoit pas toutes les capacités",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b1xodis",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b1ygdp5",
+        "text": "Le système de plugins accorde des capacités au moment de l'installation : journalisation, notification, stockage, lecture de résultats, HTTP vers une liste d'hôtes, accès fichier limité au dossier du plugin, lecture de secrets nommés. Pour un hook de cellule, l'hôte réduit ce jeu à l'intersection du consentement accordé et de deux capacités seulement : ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b1zvyej",
+        "text": "log",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b20ppsh",
+        "text": " et ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b215zgw",
+        "text": "storage",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b224wz8",
+        "text": ".",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b23ov8d",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b243hkr",
+        "text": "Concrètement, un plugin par ailleurs autorisé à faire du HTTP ne peut pas en faire depuis un hook de cellule, même si l'utilisateur a validé cette capacité à l'installation. Le raisonnement est celui du contexte de déclenchement : parcourir une grille n'est pas lancer un traitement. Quelqu'un qui ouvre un menu contextuel sur une valeur ne s'attend pas à ce que cette valeur parte sur le réseau. Restreindre au point d'appel plutôt qu'à l'installation permet de garder le plugin utile par ailleurs : ses commandes explicites, elles, conservent leurs capacités.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b25ol7u",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b261f1d",
+        "text": "Ce que ça donne en usage",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b27uhzh",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b280y24",
+        "text": "Le filtrage des colonnes est volontairement simple. Un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b29htj2",
+        "text": "columnType",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2a23hw",
+        "text": " se compare sans tenir compte de la casse, donc ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2b6nz6",
+        "text": "GEOMETRY",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2cbcqu",
+        "text": " déclaré dans le manifeste reconnaît la colonne ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2d9dnx",
+        "text": "geometry",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2ecllw",
+        "text": " renvoyée par le moteur. Un ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2flpx2",
+        "text": "namePattern",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2gbqyj",
+        "text": " accepte ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2hy61r",
+        "text": "*",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2i0pim",
+        "text": " comme seul joker : ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2jwo27",
+        "text": "*_token",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2ku810",
+        "text": " reconnaît ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2l7sop",
+        "text": "refresh_token",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2msxar",
+        "text": " et ignore ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2nlevp",
+        "text": "token_refresh",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2olr4d",
+        "text": ". Pas d'expression régulière, pas de moteur de correspondance à auditer, et un comportement qu'un auteur de plugin peut prévoir de tête.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b2px8q4",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b2qwdki",
+        "text": "Chaque appel est borné dans le temps. Un hook de cellule dispose de cinq secondes. Comme ",
+        "marks": []
+      },
+      {
+        "_type": "span",
+        "_key": "b2rt5jy",
+        "text": "wasmi",
+        "marks": [
+          "code"
+        ]
+      },
+      {
+        "_type": "span",
+        "_key": "b2s6t69",
+        "text": " est synchrone, l'exécution part sur un thread bloquant dédié : un module qui tourne en rond ne gèle ni la grille ni les requêtes en cours. Au-delà du délai, l'appel est compté comme un échec et la cellule affiche une erreur locale, le reste du tableau reste manipulable.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b2tghe8",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b2ul18e",
+        "text": "Les échecs s'accumulent dans un disjoncteur. Trois échecs consécutifs sur un même plugin, hooks et commandes confondus, et l'instance est déchargée : le panneau des plugins l'affiche alors comme désactivée après erreurs, et un rechargement explicite la réarme. Chaque plugin vit derrière son propre verrou, donc deux plugins peuvent travailler en parallèle sur la même cellule tandis qu'un plugin donné sérialise ses propres appels.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b2vg7p2",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b2war31",
+        "text": "Ce que cette frontière permet",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "_type": "block",
+    "_key": "b2x961n",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+      {
+        "_type": "span",
+        "_key": "b2ye7uk",
+        "text": "Ouvrir la cellule, c'est ouvrir l'endroit où l'utilisateur regarde ses données. Les deux points d'extension suivent donc la règle appliquée partout ailleurs dans le système de plugins : le plugin décide quoi, l'hôte décide comment et jusqu'où. Le manifeste rend l'intention lisible avant l'installation, la sortie structurée garde le dessin entre les mains de QoreDB, et les bornes de temps, de taille et de capacité font qu'un module tiers ne peut ni figer la grille ni élargir discrètement son accès. C'est à cette condition qu'un décodeur de JWT ou un aperçu de géométrie peut être un plugin de trente lignes plutôt qu'une demande de fonctionnalité au cœur du produit.",
+        "marks": []
+      }
+    ]
+  }
+]
