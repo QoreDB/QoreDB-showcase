@@ -174,7 +174,8 @@
     "unavailable": "此版本暂不提供",
     "mac_arch_hint": "请选择 Mac 的处理器：Apple Silicon 或 Intel。可在 Apple 菜单 → 关于本机中查看。",
     "unknown_platform": "请选择要安装 QoreDB 的电脑操作系统。",
-    "install_note": "从免费的 Core 开始。选择您的系统和适合电脑的安装包。"
+    "install_note": "从免费的 Core 开始。选择您的系统和适合电脑的安装包。",
+    "cpu_hint": "需要支持 SSE4.2 的 x86-64 处理器（2009 年以来的大多数型号）。不需要 AVX2。"
   },
   "changelog": {
     "title": "变更日志",
@@ -182,7 +183,12 @@
     "no_releases": "未找到发行说明。",
     "read_more": "了解更多",
     "show_less": "显示较少",
-    "load_more": "加载更多版本"
+    "load_more": "加载更多版本",
+    "latest": "最新版本",
+    "prerelease": "预发布",
+    "draft": "草稿",
+    "view_on_github": "在 GitHub 上查看",
+    "files": "文件"
   },
   "footer": {
     "databases": "数据库",
@@ -605,14 +611,15 @@
     "title": "QoreDB 路线图",
     "subtitle": "了解 QoreDB 开发的后续步骤。",
     "now": {
-      "title": "新增：14 个驱动 + MCP",
-      "quote": "QoreDB 更快、更安全，已为认真的日常使用做好准备。",
+      "title": "新增：0.1.44 版本",
+      "quote": "精确的编辑，以及整个团队都能共享的迁移。",
       "items": {
-        "1": "支持 34 个驱动。支持的引擎： Snowflake, BigQuery, Cassandra, ScyllaDB, Amazon Keyspaces…",
-        "2": "只读 MCP 服务器: 让外部 AI 代理访问明确授权的连接、数据库结构和已保存的查询。",
-        "3": "列脱敏 · Pro: 按连接对敏感列进行完整、部分或哈希脱敏，覆盖结果、导出、API 和代理。",
-        "4": "查询趋势 · Core: 基于保留的审计历史，追踪 7、14 或 30 天的执行次数、P50/P95 延迟和错误率。",
-        "5": "性能告警 · Pro: 识别性能退化和潜在 N+1 模式，设置错误和慢查询阈值。"
+        "1": "精确的 PostgreSQL 编辑：数字、日期、枚举、数组和 NULL 均按输入内容保存。如果您曾用早期版本编辑过 numeric 列，请检查这些值：更新不会修复已经存储的值。",
+        "2": "共享迁移：按顺序，一次只运行一个，可从应用或使用 qore migrate 执行。",
+        "3": "Blast Radius：在应用迁移之前，查看受影响的查询和工作区文件。",
+        "4": "在 CI 中运行契约和回放，提供 JSON 或 JUnit 报告（Pro）。",
+        "5": "按连接隐藏或收藏数据库，以及编辑器中的 SQL 参数。",
+        "6": "Linux 与 Windows：支持没有 AVX2 的处理器。"
       },
       "goal": "目标：开发者已经放心使用和推荐的工具。"
     },
@@ -664,19 +671,19 @@
       },
       "is_opensource": {
         "question": "QoreDB 真的是开源的吗？",
-        "answer": "是的。\n\nQoreDB 的核心是**开源**、可读、可审计、可修改。\n透明度是该项目 DNA 的一部分。\n\n最终，一些高级功能可能会作为付费产品存在，**不会从开源版本中删除基本功能**。"
+        "answer": "是的。\n\nQoreDB 的核心以 Apache 2.0 许可证**开源**，可读、可审计、可修改。\n\nPro 功能需要付费。其代码在同一仓库中以 BSL 1.1 许可证公开可读，并在 4 年后转为 Apache 2.0。"
       },
       "is_free": {
         "question": "QoreDB 免费吗？",
-        "answer": "是的。\n\nQoreDB 在 macOS、Windows 和 Linux 上**免费下载和使用**。\n\n未来可能会存在用于高级或专业用途的付费服务，但产品的核心将保持免费且无需任何成本即可使用。"
+        "answer": "是的。\n\nCore 版本可在 macOS、Windows 和 Linux 上**免费下载和使用**，没有时间限制。\n\nQoreDB Pro 以一次性付款的方式增加高级功能（Sandbox、Data Diff、Time Travel、数据契约等）。Team 是按席位计费的订阅。"
       },
       "data_privacy": {
         "question": "我的数据发送到任何地方了吗？",
-        "answer": "不。\n\n默认情况下：\n\n* 连接、查询和数据仍然**严格位于本地**。\n* 没有数据库被代理或存储在远程服务器上。\n\n测量工具（分析）有：\n\n* **默认禁用**\n* **匿名**\n* **明确选择加入**\n\nQoreDB 采用**隐私第一**的理念。"
+        "answer": "不会。\n\n* 连接、查询和数据都保留在**您的电脑上**。\n* 没有数据库会经过代理或存储在远程服务器上。\n* 应用中**没有任何分析工具，也没有遥测**。\n\n与外部的通信有两种，都由您控制：在 GitHub 上检查更新，可在设置中关闭；以及 AI 功能，仅在您启用后，才会把上下文发送给您选择的提供商。"
       },
       "analytics": {
         "question": "您使用分析工具吗？",
-        "answer": "可以，但有严格的规定。\n\n分析仅用于：\n\n*了解功能的采用，\n* 改善用户体验，\n* 优先发展。\n\n他们**从不**收集：\n\n* 数据库数据，\n* 完整的SQL查询，\n* 凭证，\n* 敏感内容。\n\n激活始终是**自愿**。"
+        "answer": "应用中没有：它**不包含任何分析工具**。\n\n本网站使用我们自行托管的 Umami 统计访问量。它与应用和您的数据库没有任何关联。"
       },
       "production_ready": {
         "question": "QoreDB 适合生产使用吗？",
@@ -696,15 +703,15 @@
       },
       "maintenance": {
         "question": "该项目是否得到积极维护？",
-        "answer": "是的。\n\nQoreDB 正在积极开发中，具有：\n\n* 频繁发布，\n* 结构重构，\n* 公共路线图，\n* 逐步向社区开放。\n\n该项目已经通过了 POC 阶段。"
+        "answer": "是的。\n\nQoreDB 正在积极开发中：\n\n* 频繁发布，并附有发行说明，\n* 公开的路线图，\n* 在 GitHub 上公开的问题跟踪。"
       },
       "contribute": {
         "question": "我可以为该项目做出贡献吗？",
-        "answer": "是的，而且是受到鼓励的。\n\n可能的贡献：\n\n* 用户反馈，\n* GitHub 问题和讨论，\n* 改进建议，\n* 代码和文档。\n\nGitHub 社区正在构建中。"
+        "answer": "是的，而且我们鼓励贡献。\n\n可能的贡献：\n\n* 用户反馈，\n* GitHub 议题和讨论，\n* 改进建议，\n* 代码和文档。\n\n一切都在公开仓库中进行：github.com/QoreDB/QoreDB"
       },
       "funding": {
-        "question": "该项目将如何资助？",
-        "answer": "目标模型是：\n\n* 可持续的开源，\n* 自筹资金，\n* 不依赖于强制性的集中式云。\n\n细节将随着产品的采用而演变。"
+        "question": "该项目如何获得资金？",
+        "answer": "通过 Pro 许可证（一次性付款）和 Team 订阅。\n\n项目自筹资金，不依赖任何强制性的集中式云。Core 始终免费。"
       },
       "professional_use": {
         "question": "我可以在专业环境中使用 QoreDB 吗？",
@@ -715,8 +722,8 @@
         "answer": "* 在官方网站上\n* 通过公共路线图\n* 在LinkedIn上（定期分享项目进展）\n* 在 GitHub 上"
       },
       "join_beta": {
-        "question": "如何加入测试版或测试QoreDB？",
-        "answer": "QoreDB 已可供下载。\n\n您可以：\n\n* 直接安装，\n* 通过网站加入测试版，\n* 分享您的反馈以影响项目的未来。"
+        "question": "如何试用 QoreDB？",
+        "answer": "从下载页面获取适用于 macOS、Windows 或 Linux 的 QoreDB。Core 版本免费。\n\n要报告错误或提出想法，请在 GitHub 上提交议题或发起讨论。"
       },
       "long_term": {
         "question": "从长远来看，我可以信任QoreDB吗？",
@@ -752,7 +759,9 @@
         "export_basic": "CSV/JSON/SQL 导出和可分享的结果链接",
         "shortcuts": "历史记录、收藏夹、tab groups、键盘快捷键和 9 种界面语言",
         "mcp": "只读 MCP 服务器: 让外部 AI 代理访问明确授权的连接、数据库结构和已保存的查询。",
-        "trends": "查询趋势 · Core: 基于保留的审计历史，追踪 7、14 或 30 天的执行次数、P50/P95 延迟和错误率。"
+        "trends": "查询趋势: 基于保留的审计历史，追踪 7、14 或 30 天的执行次数、P50/P95 延迟和错误率。",
+        "notebooks": "SQL 与 Markdown 笔记本，支持参数和图表",
+        "migrations": "Migrations Manager：受版本管理的 .sql 文件、影响分析和命令行"
       },
       "billing": "免费，无需订阅"
     },
@@ -770,13 +779,21 @@
         "time_travel": "Time Travel：行历史、版本 diff 和回滚 SQL",
         "visual_diff": "视觉数据差异（表格比较）",
         "audit_advanced": "高级审核日志（无限制、可过滤、可导出）",
-        "profiling": "性能告警 · Pro: 识别性能退化和潜在 N+1 模式，设置错误和慢查询阈值。",
+        "profiling": "性能告警: 识别性能退化和潜在 N+1 模式，设置错误和慢查询阈值。",
         "ai": "AI 助手（BYOK：OpenAI / Anthropic / Ollama）",
         "export_advanced": "高级导出（XLSX、Parquet）",
         "security_rules": "自定义安全规则",
         "library_advanced": "高级查询库",
         "virtual_relations": "自动建议虚拟关系",
-        "masking": "列脱敏 · Pro: 按连接对敏感列进行完整、部分或哈希脱敏，覆盖结果、导出、API 和代理。"
+        "masking": "列脱敏: 按连接对敏感列进行完整、部分或哈希脱敏，覆盖结果、导出、API 和代理。",
+        "schema_diff": "模式差异：生成迁移、漂移检测、Prod↔Staging",
+        "query_replay": "Query Replay Lab：在变更后回放您的查询",
+        "data_contracts": "Data Contracts：在应用或 CI 中运行的质量规则",
+        "federation": "跨多个数据库的联邦查询",
+        "instant_api": "Instant Data API：通过本地 HTTP 提供查询",
+        "index_suggestions": "基于执行计划的索引建议",
+        "bulk_edit": "超过 5 行的批量编辑",
+        "data_generator": "测试数据生成器"
       },
       "individual_use": "个人使用许可证。",
       "billing": "一次性付款 · 个人许可"
@@ -1651,6 +1668,63 @@
         "body": "数据时光机属于 QoreDB Pro。下载应用，在你自己的连接上启用捕获。"
       }
     },
+    "query-replay": {
+      "eyebrow": "Data Tools · Query Replay Lab",
+      "title": "Query Replay Lab",
+      "subtitle": "录制你真正在运行的查询，在迁移之后回放整个集合。报告会告诉你什么坏了、什么变了、什么变慢了。",
+      "teaser": "一组录制好的查询，在变更之后回放，每个查询都有判定，并附行级差异。",
+      "problem": {
+        "title": "问题所在",
+        "body": "你改了一个模式。有什么东西坏了吗？老实说，通常的做法是手动重跑几个查询，再盯着结果看。你真正需要的，是把实际运行的那组查询一次性回放，并为每个查询给出判定，而没有哪个数据库客户端提供这个功能。"
+      },
+      "solution": {
+        "title": "QoreDB 如何解决",
+        "intro": "照常工作的同时录制一个集合，QoreDB 会把查询和它们返回的结果一起保留。之后再回放该集合（在迁移之后、在另一个分支上、在另一个连接上），阅读一份一次回答四个问题的报告。",
+        "steps": [
+          {
+            "title": "边工作边录制",
+            "body": "开始录制，然后继续在编辑器或笔记本中查询。只会录制该连接，保存之前你可以从集合中移除条目。"
+          },
+          {
+            "title": "查询进 Git，行数据留在本地",
+            "body": "集合位于 .qoredb/replays/，包含查询与预期，从不包含任何结果行。捕获的行作为基线留在你的机器上，因此仓库永远不会携带你的数据。"
+          },
+          {
+            "title": "与你想要的对象比较",
+            "body": "可以与最初的录制比较；如果变更是有意的，可以与之前的某次运行比较；也可以与第二个活动连接比较，例如生产环境与已迁移的预发布环境。"
+          },
+          {
+            "title": "先看判定，再看差异",
+            "body": "每个查询会被归类为：一致、损坏、行数、内容、变慢或跳过。凡是捕获了行数据的查询，都可以打开基线与本次运行之间的完整差异。"
+          },
+          {
+            "title": "从脚本运行回放集",
+            "body": "qore replay run 从命令行回放一个集合，输出 JSON 或 JUnit 报告，并在出现回归时返回退出码 2。在 CI 中，Pro 许可证密钥通过机密变量传入。"
+          }
+        ]
+      },
+      "example": {
+        "title": "一个具体示例",
+        "intro": "一个包含 24 个查询的集合，在迁移之前录制，之后回放。六行内容就能告诉你需要看的一切：",
+        "caption": "内容变化通过结果的 SHA-256 摘要检测，行会按规范顺序排序，因此没有 ORDER BY 的查询不会产生误报。被忽略的列（如 updated_at）不计入摘要，并随集合一起进行版本管理。"
+      },
+      "limits": {
+        "title": "坦诚说明限制",
+        "intro": "回放是一份比较报告，而不是测试框架。它的边界很明确：",
+        "items": [
+          "写操作默认不参与回放，在生产环境中一律拒绝。分类依据是查询文本，从不依赖文件中存储的标记。",
+          "查询文本会原样进行版本管理：包含明文密钥的查询会进入仓库。QoreDB 会标出可疑的查询，也可以将其脱敏，但代价是该集合无法再回放。",
+          "捕获有上限：默认每个结果 1,000 行，每次录制 64 MB。超出之后，比较只依据元数据，报告会注明这一点。",
+          "“变慢”需要同时满足 2 倍的比例和 100 毫秒的绝对差值，因此正常波动不会出现在报告中。",
+          "集合录制的是查询，而不是测试数据：它告诉你相对于基线有什么变化，但不会准备该基线所依赖的数据。",
+          "整个应用同一时间只能进行一次录制和一次回放。"
+        ]
+      },
+      "cta": {
+        "title": "了解你的迁移破坏了什么",
+        "body": "Query Replay Lab 是 QoreDB Pro 的一部分。下载应用，在你自己的连接上录制一个集合。"
+      }
+    },
     "data-contracts": {
       "eyebrow": "Data Quality · 数据契约",
       "title": "数据契约（Data Contracts）",
@@ -1692,7 +1766,7 @@
         "intro": "契约是检测工具，而非阻断机制。它的边界：",
         "items": [
           "仅限 SQL 引擎：运行器依赖 SQL 执行（PostgreSQL 及衍生版、MySQL/MariaDB、SQLite、DuckDB、SQL Server、ClickHouse）。不覆盖 NoSQL 数据库。",
-          "规则在契约被运行时求值（手动运行，或经由 notebook 单元）：它们检测问题，但不像 SQL 约束那样阻止错误写入。",
+          "规则在契约被运行时求值（在应用中、经由 notebook 单元，或在 CI 中使用 qore contract run）：它们检测问题，但不像 SQL 约束那样阻止错误写入。",
           "custom_sql 规则的可靠程度取决于你写入其中的 SQL：其正确性由你负责。",
           "在大表上，违规行样本的采集设有上限（可配置），并且可以关闭。"
         ]
@@ -1747,10 +1821,10 @@
           "仅支持 GET，只读。每次请求都会分析最终的 SQL，若被判定为写操作则拒绝。该检查发生在请求时，而非保存接口时。",
           "限流为每个接口每秒 10 个请求，突发上限 10，不可配置。",
           "行数上限（默认 100 行）是在查询已经执行完之后对响应做截断。对于大表，请在查询里自己写 LIMIT。",
-          "没有分页，也没有查询超时：慢查询会一直阻塞，直到驱动返回。",
+          "没有分页。运行超过 30 秒的查询会被取消，调用返回错误；该时限不可配置。",
           "支持 14 个驱动 ID：：PostgreSQL 家族、MySQL/MariaDB、SQLite、DuckDB、SQL Server 与 ClickHouse。MongoDB、Redis 及其他驱动会被拒绝。",
           "服务器不会自行启动；每个会话都需要你手动启动。你的接口定义则会被保留。",
-          "接口无法编辑。修改查询意味着删除并重新创建，这会签发一个新令牌。"
+          "你可以编辑接口而不更换令牌。丢失的令牌无法再次显示，必须生成新的令牌。"
         ]
       },
       "cta": {
@@ -1815,7 +1889,7 @@
     "migrations": {
       "eyebrow": "Schema · Migrations Manager",
       "title": "Migrations Manager",
-      "subtitle": "把带版本的 .sql 迁移放进你的代码仓库，从客户端应用与回滚，并把已应用状态记录在数据库自身之中。",
+      "subtitle": "把带版本的 .sql 迁移放进你的代码仓库，从应用或终端应用与回滚，并把已应用状态记录在数据库自身之中。",
       "teaser": "带 up 与 down 段落的纯 .sql 文件，与你的代码一同提交；再加一张历史表，告诉你到底跑过什么。",
       "problem": {
         "title": "问题所在",
@@ -1838,8 +1912,20 @@
             "body": "脚本会被切分成语句并保留原文，每条语句在执行开始前都会被分类，并对照你的安全规则做检查。在生产连接上，危险语句会依据策略被拦下，而不是执行到一半才被发现。"
           },
           {
+            "title": "应用之前先看影响",
+            "body": "Blast Radius 会标出有风险的语句（删除表或列、更改类型、NOT NULL、新增约束），再列出最近访问这些表的查询，以及提到它们的已保存查询、笔记本、契约、回放集和 Instant API 接口。还可以选择运行一次只读检查，统计会违反新约束的行数。"
+          },
+          {
+            "title": "按顺序，一次只运行一个",
+            "body": "如果有更旧的版本尚未应用，或已有更新的版本被应用，迁移会被拒绝，除非你明确接受。在支持的引擎上，锁会阻止对同一数据库的两次同时执行：第二次会被拒绝，而不是排队。如果 QoreDB 停止，服务器会释放锁。"
+          },
+          {
             "title": "不会说谎的状态",
             "body": "已应用、已回滚、失败。中途出错的迁移会被标记为失败，而不是待处理，因为待处理会让人以为什么都没发生。而如果你修改了一个已经应用的 up 脚本，QoreDB 会拒绝重新执行它：校验和已经与它当初描述的模式对不上了。写一个新的迁移，是唯一安全的补救方式。"
+          },
+          {
+            "title": "也可用命令行",
+            "body": "qore migrate status、plan 和 apply 在终端或 CI 脚本中使用相同的文件、相同的检查和同一张历史表。应用迁移需要按连接单独开启一项设置，默认关闭。生产连接还需要 --confirm-production。"
           },
           {
             "title": "生成差异（Pro）",
@@ -1856,13 +1942,14 @@
         "title": "坦诚说明限制",
         "intro": "Migrations Manager 是一个 SQL 文件的执行器，而不是迁移框架。它不做什么，和它做什么同样重要：",
         "items": [
-          "支持十一个驱动：PostgreSQL 家族、MySQL/MariaDB、SQLite、DuckDB/MotherDuck 与 SQL Server。MongoDB、Redis、Elasticsearch 与 ClickHouse 不在范围内。",
+          "支持十九个驱动：PostgreSQL、CockroachDB、YugabyteDB、TimescaleDB、Supabase、Neon、MySQL、MariaDB、PlanetScale、TiDB、StarRocks、Doris、SingleStore、SQLite、DuckDB、MotherDuck、SQL Server、Azure SQL 与 Synapse。MongoDB、Redis、Elasticsearch 与 ClickHouse 不在范围内。",
           "在 MySQL 与 MariaDB 上，DDL 不具备事务性。任何包含 DDL 的迁移都会在事务之外执行：如果中途失败，什么都不会被撤销，该迁移会被标记为失败，交由你排查。MySQL 还要求显式指定目标数据库。",
-          "没有顺序保证，也没有一键全部应用。每个迁移各自独立应用；没有任何东西阻止你先跑第三个再跑第一个。",
+          "应用逐个执行迁移，没有一键全部应用。命令行会按顺序应用所有待处理的迁移，并在第一次失败时停止。",
+          "防止同时执行的锁适用于 PostgreSQL、TimescaleDB、Supabase、Neon、MySQL、MariaDB、TiDB、SQL Server、Azure SQL 与 SQLite。其他引擎没有这种锁。",
           "回滚就是你在 down 段里写的 SQL。当模式差异无法在不凭空捏造数据的前提下反向撤销一条语句时，它会把它注释掉，而不是靠猜。",
-          "模式差异覆盖表、列、索引、单列外键与主键。视图、序列、触发器、存储过程、CHECK 约束与复合外键不会被内省。",
+          "模式差异比较表、列、索引、外键（包括复合外键）、CHECK 约束、主键与注释。视图、序列、触发器与存储过程不会被比较。重命名会显示为先删除再新增。",
           "漂移检测是一次由你触发的比对，对象是你自己捕获的基线。它不是持续监控，而且基线只留在你的机器上：它被刻意排除在提交之外。",
-          "不处理 Git 冲突。两个分支创建了相同的版本，会在你应用时被发现，而不是在合并时。"
+          "不处理 Git 冲突。两个分支创建了相同的版本，会在执行之前被指出，而不是在合并时。"
         ]
       },
       "cta": {
@@ -1874,7 +1961,7 @@
       "eyebrow": "Analysis · Notebooks",
       "title": "数据库笔记本（Notebooks）",
       "subtitle": "可执行的文档，把 SQL 与 Markdown 混合起来，针对一个活动连接运行；保存为一个纯文件，你的团队可以在 pull request 里评审。",
-      "teaser": "SQL 与 Markdown 单元、带类型的参数、Run All 或 Run From Here：：都在一个能在 Git 里干净地做差异比对的 JSON 文件里。",
+      "teaser": "SQL、Markdown 与图表单元、带类型的参数、Run All 或 Run From Here，都在一个能在 Git 里干净地做差异比对的 JSON 文件里。",
       "problem": {
         "title": "问题所在",
         "body": "一条能回答真实问题的查询，从来都不只是一条查询。它需要周围的上下文：为什么用这个过滤条件、这个数字究竟意味着什么、接下来该核对什么。这些上下文最后落在某个 Slack 线程里、某个 wiki 页面上，或者干脆无处安放。半年之后，查询还躺在某人的编辑器里，没人记得它是干什么用的。能把这件事真正解决好的工具：：Jupyter、托管的 notebook：：意味着一个 Python 运行时、又一个要配置的驱动，以及你的凭据出现在第二个地方。"
@@ -1890,6 +1977,10 @@
           {
             "title": "参数带类型，且只声明一次",
             "body": "声明一个变量，就能在笔记本的任何位置以 $customer_id 或 {{date_from}} 使用它。四种类型：：文本、数字、日期、下拉选择：：每种都有为它渲染的输入控件。在顶部改一个值，重新运行，整份文档随之更新。"
+          },
+          {
+            "title": "图表与可复用的结果",
+            "body": "图表单元把 SQL 单元的结果画成柱状图、折线图、饼图或散点图。给一个单元命名，例如 orders，就可以在下方用 $orders.customer_id 复用它的某一列。"
           },
           {
             "title": "Run All，或者 Run From Here",
@@ -1914,7 +2005,7 @@
         "title": "坦诚说明限制",
         "intro": "笔记本是一份文档，不是调度器，也不是 BI 工具。它到哪里为止：",
         "items": [
-          "单元类型是 SQL 与 Markdown，Pro 上另有 AI 单元与 contract 单元。图表单元与跨单元引用存在于文件格式中，但还没有界面，请当作不可用。",
+          "单元类型是 SQL、Markdown 与图表，Pro 上另有 AI 单元与 contract 单元。只有当源结果是最新、完整、未脱敏且没有歧义时，对其他单元的引用才有效。",
           "变量替换的是值，不是标识符，也不是 SQL 片段。放在 FROM 子句或列位置上的变量不会生效。",
           "执行是顺序的，并在第一个错误处停止。没有 continue-on-error 开关，没有并行运行，也没有调度。",
           "结果保存在内存中。没有 LIMIT 的 SELECT 会把每一行都加载进应用，之后单元才会截断它所显示的内容。",

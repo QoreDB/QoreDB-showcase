@@ -15,6 +15,9 @@ export function ReleaseList({ initialReleases }: ReleaseListProps) {
   const { t } = useTranslation();
   const [visibleCount, setVisibleCount] = useState(2);
   const releases = initialReleases.slice(0, visibleCount);
+  const latestId = initialReleases.find(
+    (release) => !release.prerelease && !release.draft,
+  )?.id;
   const hasMore = visibleCount < initialReleases.length;
 
   const handleLoadMore = () => {
@@ -25,7 +28,12 @@ export function ReleaseList({ initialReleases }: ReleaseListProps) {
     <div className="space-y-6">
       {releases.length > 0 ? (
         releases.map((release, index) => (
-          <ReleaseCard key={release.id} release={release} index={index} />
+          <ReleaseCard
+            key={release.id}
+            release={release}
+            index={index}
+            isLatest={release.id === latestId}
+          />
         ))
       ) : (
         <div className="text-center text-muted-foreground py-12">

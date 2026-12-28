@@ -175,7 +175,8 @@
     "unavailable": "Non disponibile in questa versione",
     "mac_arch_hint": "Scegli il processore del tuo Mac: Apple Silicon o Intel. Lo trovi nel menu Apple → Informazioni su questo Mac.",
     "unknown_platform": "Scegli il sistema del computer su cui vuoi installare QoreDB.",
-    "install_note": "Inizia con Core, gratis. Scegli il sistema e il pacchetto adatto al tuo computer."
+    "install_note": "Inizia con Core, gratis. Scegli il sistema e il pacchetto adatto al tuo computer.",
+    "cpu_hint": "Richiede un processore x86-64 con SSE4.2 (la maggior parte dei modelli dal 2009). AVX2 non è necessario."
   },
   "changelog": {
     "title": "Registro delle modifiche",
@@ -183,7 +184,12 @@
     "no_releases": "Nessuna nota di rilascio trovata.",
     "read_more": "Leggi di più",
     "show_less": "Mostra meno",
-    "load_more": "Carica più versioni"
+    "load_more": "Carica più versioni",
+    "latest": "Ultima versione",
+    "prerelease": "Versione preliminare",
+    "draft": "Bozza",
+    "view_on_github": "Vedi su GitHub",
+    "files": "File"
   },
   "footer": {
     "databases": "Database",
@@ -606,14 +612,15 @@
     "title": "QoreDB Tabella di marcia",
     "subtitle": "Scopri i passaggi successivi nello sviluppo di QoreDB.",
     "now": {
-      "title": "Novità: 14 nuovi driver + MCP",
-      "quote": "QoreDB è più veloce, più sicuro e pronto per un uso quotidiano serio.",
+      "title": "Novità: versione 0.1.44",
+      "quote": "Modifiche esatte e migrazioni che tutto il team può condividere.",
       "items": {
-        "1": "34 driver. Motori supportati: Snowflake, BigQuery, Cassandra, ScyllaDB, Amazon Keyspaces…",
-        "2": "Server MCP in sola lettura: Dai agli agenti IA esterni accesso alle connessioni autorizzate esplicitamente, agli schemi e alle query salvate.",
-        "3": "Mascheramento colonne · Pro: Maschera colonne sensibili per connessione con valori completi, parziali o hash in risultati, esportazioni, API e agenti.",
-        "4": "Tendenze delle query · Core: Monitora esecuzioni, latenze P50/P95 e tassi di errore su 7, 14 o 30 giorni dalla cronologia di audit conservata.",
-        "5": "Avvisi sulle prestazioni · Pro: Individua regressioni e possibili pattern N+1. Imposta soglie per errori e query lente."
+        "1": "Modifiche PostgreSQL esatte: numeri, date, enum, array e NULL vengono salvati come digitati. Se hai modificato colonne numeric con una versione precedente, controllale: l'aggiornamento non corregge i valori già memorizzati.",
+        "2": "Migrazioni condivise: in ordine, un'esecuzione alla volta, dall'applicazione o con qore migrate.",
+        "3": "Blast Radius: le query e i file del workspace interessati da una migrazione, prima di applicarla.",
+        "4": "Contratti e replay in CI, con report JSON o JUnit (Pro).",
+        "5": "Database nascosti o preferiti, per connessione, e parametri SQL nell'editor.",
+        "6": "Linux e Windows: i processori senza AVX2 sono supportati."
       },
       "goal": "Obiettivo: uno strumento che gli sviluppatori già utilizzano e consigliano con sicurezza."
     },
@@ -665,19 +672,19 @@
       },
       "is_opensource": {
         "question": "QoreDB è davvero open source?",
-        "answer": "Sì.\n\nIl nucleo di QoreDB è **open source**, leggibile, controllabile e modificabile.\nLa trasparenza fa parte del DNA del progetto.\n\nAlla fine, alcune funzionalità avanzate potrebbero esistere come offerta a pagamento, **senza mai rimuovere funzionalità essenziali dalla versione open source**."
+        "answer": "Sì.\n\nIl nucleo di QoreDB è **open source** con licenza Apache 2.0: leggibile, controllabile e modificabile.\n\nLe funzionalità Pro sono a pagamento. Il loro codice è leggibile nello stesso repository, con licenza BSL 1.1, e passa ad Apache 2.0 dopo 4 anni."
       },
       "is_free": {
         "question": "QoreDB è gratuito?",
-        "answer": "Sì.\n\nQoreDB è **scaricabile e utilizzabile gratuitamente**, su macOS, Windows e Linux.\n\nIn futuro potrà esistere un'offerta a pagamento per usi avanzati o professionali, ma il nucleo del prodotto rimarrà gratuito e utilizzabile senza costi."
+        "answer": "Sì.\n\nLa versione Core è **scaricabile e utilizzabile gratuitamente**, su macOS, Windows e Linux, senza limiti di tempo.\n\nQoreDB Pro aggiunge funzionalità avanzate (Sandbox, Data Diff, Time Travel, contratti dati…) con un pagamento unico. Team è un abbonamento per postazione."
       },
       "data_privacy": {
         "question": "I miei dati vengono inviati ovunque?",
-        "answer": "No.\n\nPer impostazione predefinita:\n\n*Connessioni, query e dati rimangono **strettamente locali**.\n* Nessun database viene proxy o archiviato su un server remoto.\n\nGli strumenti di misurazione (analitici) sono:\n\n* **disabilitato per impostazione predefinita**\n* **anonimo**\n* **adesione esplicita**\n\nQoreDB adotta una filosofia **privacy-first**."
+        "answer": "No.\n\n* Connessioni, query e dati restano **sulla tua macchina**.\n* Nessun database passa da un proxy o viene archiviato su un server remoto.\n* L'applicazione non contiene **alcuno strumento di misurazione né telemetria**.\n\nEsistono due scambi con l'esterno, e li controlli entrambi: la ricerca di aggiornamenti su GitHub, disattivabile nelle impostazioni, e le funzioni di IA, se le attivi, che inviano contesto al fornitore che hai scelto."
       },
       "analytics": {
         "question": "Utilizzi strumenti di analisi?",
-        "answer": "Sì, ma con regole ferree.\n\nLe analisi servono solo a:\n\n* comprendere l'adozione delle funzionalità,\n* migliorare l'esperienza dell'utente,\n* dare priorità agli sviluppi.\n\n**Non** raccolgono mai:\n\n*dati del database,\n* completare le query SQL,\n* credenziali,\n*contenuti sensibili.\n\nL'attivazione è sempre **volontaria**."
+        "answer": "Non nell'applicazione: non contiene **alcuno strumento di analisi**.\n\nQuesto sito misura le visite con Umami, che ospitiamo noi stessi. Non ha alcun legame con l'applicazione né con i tuoi database."
       },
       "production_ready": {
         "question": "QoreDB è adatto per l'uso in produzione?",
@@ -697,15 +704,15 @@
       },
       "maintenance": {
         "question": "Il progetto viene mantenuto attivamente?",
-        "answer": "Sì.\n\nQoreDB è in fase di sviluppo attivo, con:\n\n* rilasci frequenti,\n* refattori strutturali,\n* una tabella di marcia pubblica,\n* apertura graduale alla comunità.\n\nIl progetto ha già superato la fase POC."
+        "answer": "Sì.\n\nQoreDB è in fase di sviluppo attivo, con:\n\n* rilasci frequenti, accompagnati da note di rilascio,\n* una roadmap pubblica,\n* un bug tracker aperto su GitHub."
       },
       "contribute": {
         "question": "Posso contribuire al progetto?",
-        "answer": "Sì, ed è incoraggiato.\n\nPossibili contributi:\n\n* feedback degli utenti,\n* Problemi e discussioni su GitHub,\n* proposte di miglioramento,\n*codice e documentazione.\n\nÈ in fase di strutturazione una community GitHub."
+        "answer": "Sì, ed è incoraggiato.\n\nPossibili contributi:\n\n* feedback degli utenti,\n* issue e discussioni su GitHub,\n* proposte di miglioramento,\n* codice e documentazione.\n\nTutto avviene nel repository pubblico: github.com/QoreDB/QoreDB."
       },
       "funding": {
-        "question": "Come verrà finanziato il progetto?",
-        "answer": "Il modello preso di mira è:\n\n* open source sostenibile,\n*autofinanziato,\n*senza dipendenza da un cloud centralizzato obbligatorio.\n\nI dettagli evolveranno con l'adozione del prodotto."
+        "question": "Come viene finanziato il progetto?",
+        "answer": "Con le licenze Pro (pagamento unico) e gli abbonamenti Team.\n\nIl progetto è autofinanziato e non dipende da alcun cloud centralizzato obbligatorio. Core resta gratuito."
       },
       "professional_use": {
         "question": "Posso utilizzare QoreDB in un ambiente professionale?",
@@ -716,8 +723,8 @@
         "answer": "*Sul sito ufficiale\n* Tramite la tabella di marcia pubblica\n* Su LinkedIn (condivisione regolare dello stato di avanzamento del progetto)\n* Su GitHub"
       },
       "join_beta": {
-        "question": "Come partecipare alla versione beta o al test QoreDB?",
-        "answer": "QoreDB è già disponibile per il download.\n\nPuoi:\n\n* installalo direttamente,\n* iscriviti alla beta tramite il sito,\n* condividi il tuo feedback per influenzare il futuro del progetto."
+        "question": "Come provare QoreDB?",
+        "answer": "Scarica QoreDB dalla pagina di download, per macOS, Windows o Linux. La versione Core è gratuita.\n\nPer segnalare un bug o proporre un'idea, apri una issue o una discussione su GitHub."
       },
       "long_term": {
         "question": "Posso fidarmi di QoreDB a lungo termine?",
@@ -741,7 +748,7 @@
       "features": {
         "drivers": "Motori e servizi SQL e NoSQL: PostgreSQL, MySQL, MongoDB, Redis, Snowflake, BigQuery, Cassandra…",
         "crud": "CRUD completo + editor SQL/Mongo con autocompletamento e linting",
-        "workspaces": "Workspaces:raggruppa connessioni, query e notebook per progetto",
+        "workspaces": "Workspaces: raggruppa connessioni, query e notebook per progetto",
         "grid": "Griglia dati ad alte prestazioni con bulk edit e filtri avanzati",
         "er_diagram": "Diagramma ER interattivo e Table Insights",
         "ddl": "Gestione DDL: CREATE / ALTER TABLE, chiavi esterne, indici",
@@ -753,7 +760,9 @@
         "export_basic": "Esportazione CSV / JSON / SQL e link condivisibili dei risultati",
         "shortcuts": "Cronologia, preferiti, tab groups, scorciatoie da tastiera e 9 lingue di interfaccia",
         "mcp": "Server MCP in sola lettura: Dai agli agenti IA esterni accesso alle connessioni autorizzate esplicitamente, agli schemi e alle query salvate.",
-        "trends": "Tendenze delle query · Core: Monitora esecuzioni, latenze P50/P95 e tassi di errore su 7, 14 o 30 giorni dalla cronologia di audit conservata."
+        "trends": "Tendenze delle query: Monitora esecuzioni, latenze P50/P95 e tassi di errore su 7, 14 o 30 giorni dalla cronologia di audit conservata.",
+        "notebooks": "Notebook SQL e Markdown, con parametri e grafici",
+        "migrations": "Migrations Manager: file .sql versionati, analisi d'impatto e riga di comando"
       },
       "billing": "Gratis, senza abbonamento"
     },
@@ -768,16 +777,24 @@
       "features": {
         "everything_core": "Tutto nel nucleo",
         "sandbox": "Modalità sandbox con generazione della migrazione",
-        "time_travel": "Time Travel:cronologia delle righe, diff di versioni e SQL di rollback",
+        "time_travel": "Time Travel: cronologia delle righe, diff di versioni e SQL di rollback",
         "visual_diff": "Differenza dati visivi (confronto tabelle)",
         "audit_advanced": "Log di controllo avanzato (illimitato, filtrabile, esportabile)",
-        "profiling": "Avvisi sulle prestazioni · Pro: Individua regressioni e possibili pattern N+1. Imposta soglie per errori e query lente.",
+        "profiling": "Avvisi sulle prestazioni: Individua regressioni e possibili pattern N+1. Imposta soglie per errori e query lente.",
         "ai": "Assistente AI (BYOK: OpenAI / Anthropic / Ollama)",
         "export_advanced": "Esportazioni avanzate (XLSX, Parquet)",
         "security_rules": "Regole di sicurezza personalizzate",
         "library_advanced": "Libreria di query avanzate",
         "virtual_relations": "Suggerisci automaticamente le relazioni virtuali",
-        "masking": "Mascheramento colonne · Pro: Maschera colonne sensibili per connessione con valori completi, parziali o hash in risultati, esportazioni, API e agenti."
+        "masking": "Mascheramento colonne: Maschera colonne sensibili per connessione con valori completi, parziali o hash in risultati, esportazioni, API e agenti.",
+        "schema_diff": "Diff dello schema: migrazioni generate, rilevamento del drift, Prod↔Staging",
+        "query_replay": "Query Replay Lab: riesegui le tue query dopo una modifica",
+        "data_contracts": "Data Contracts: regole di qualità, nell'applicazione o in CI",
+        "federation": "Query federate tra più database",
+        "instant_api": "Instant Data API: una query servita via HTTP locale",
+        "index_suggestions": "Suggerimenti di indici dal piano di esecuzione",
+        "bulk_edit": "Modifica in blocco oltre 5 righe",
+        "data_generator": "Generatore di dati di test"
       },
       "individual_use": "Licenza per uso individuale.",
       "billing": "Pagamento unico · licenza individuale"
@@ -1652,6 +1669,63 @@
         "body": "Data Time-Travel fa parte di QoreDB Pro. Scarica l'applicazione e attiva la cattura sulle tue connessioni."
       }
     },
+    "query-replay": {
+      "eyebrow": "Data Tools · Query Replay Lab",
+      "title": "Query Replay Lab",
+      "subtitle": "Registra le query che esegui davvero, poi riesegui il set dopo una migrazione. Il report dice cosa si è rotto, cosa è cambiato e cosa è rallentato.",
+      "teaser": "Un set di query registrate, rieseguito dopo una modifica, con un verdetto per query e un diff riga per riga.",
+      "problem": {
+        "title": "Il problema",
+        "body": "Hai modificato uno schema. Si è rotto qualcosa? La risposta onesta, di solito, è che hai rieseguito a mano qualche query e hai scrutato i risultati. Quello che ti serviva era il set delle query che esegui davvero, rieseguito in un colpo solo, con un verdetto per query, e nessun client di database lo offre."
+      },
+      "solution": {
+        "title": "Come lo risolve QoreDB",
+        "intro": "Registra un set mentre lavori normalmente: QoreDB conserva le query insieme a ciò che hanno restituito. Riesegui il set più tardi (dopo una migrazione, su un altro branch, su un'altra connessione) e leggi un report che risponde a quattro domande in una volta.",
+        "steps": [
+          {
+            "title": "Registra mentre lavori",
+            "body": "Avvia una registrazione e continua a interrogare dall'editor o da un notebook. Viene registrata solo quella connessione, e puoi togliere voci dal set prima di salvarlo."
+          },
+          {
+            "title": "Le query vanno in Git, le righe restano in locale",
+            "body": "Il set sta in .qoredb/replays/ e contiene query e aspettative, mai una riga di risultato. Le righe catturate restano sulla tua macchina come riferimento, quindi il repository non trasporta mai i tuoi dati."
+          },
+          {
+            "title": "Riesegui rispetto a ciò che vuoi",
+            "body": "Confronta con la registrazione originale, con un'esecuzione precedente se la modifica era voluta, o con una seconda connessione attiva: per esempio la produzione rispetto a uno staging migrato."
+          },
+          {
+            "title": "Leggi i verdetti, poi il diff",
+            "body": "Ogni query viene classificata: identica, rotta, numero di righe, contenuto, più lenta o saltata. Tutto ciò che ha righe catturate apre un diff completo tra il riferimento e l'esecuzione."
+          },
+          {
+            "title": "Avvia il set da uno script",
+            "body": "qore replay run riesegue un set da riga di comando, produce un report JSON o JUnit e restituisce il codice di uscita 2 in caso di regressione. In CI, la chiave di licenza Pro si passa come secret."
+          }
+        ]
+      },
+      "example": {
+        "title": "Un esempio concreto",
+        "intro": "Un set di 24 query registrato prima di una migrazione e rieseguito dopo. Sei righe ti dicono tutto quello che c'è da guardare:",
+        "caption": "Le modifiche di contenuto vengono rilevate con un'impronta SHA-256 del risultato, con le righe ordinate in modo canonico perché una query senza ORDER BY non produca un falso positivo. Le colonne ignorate (updated_at e simili) sono escluse dall'impronta e versionate con il set."
+      },
+      "limits": {
+        "title": "I limiti, in piena trasparenza",
+        "intro": "Il replay è un report di confronto, non un framework di test. I suoi confini sono espliciti:",
+        "items": [
+          "Le mutazioni sono escluse dal replay per impostazione predefinita e sempre rifiutate in produzione. Vengono classificate dal testo della query, mai da un flag salvato nel file.",
+          "Il testo delle query viene versionato così com'è: una query che contiene un segreto in chiaro finisce nel repository. QoreDB segnala le query sospette e può oscurarle, ma il set non potrà più essere rieseguito.",
+          "La cattura è limitata: 1.000 righe per risultato e 64 MB per registrazione, per impostazione predefinita. Oltre, il confronto si basa solo sui metadati e il report lo indica.",
+          "«Più lenta» richiede sia un rapporto di 2× sia una differenza assoluta di 100 ms, così le normali oscillazioni restano fuori dal report.",
+          "Un set registra query, non fixture: ti dice cosa è cambiato rispetto a un riferimento, non carica i dati da cui quel riferimento dipende.",
+          "Una sola registrazione e un solo replay alla volta, per tutta l'applicazione."
+        ]
+      },
+      "cta": {
+        "title": "Scopri cosa ha rotto la tua migrazione",
+        "body": "Query Replay Lab fa parte di QoreDB Pro. Scarica l'applicazione e registra un set sulle tue connessioni."
+      }
+    },
     "data-contracts": {
       "eyebrow": "Data Quality · Data Contracts",
       "title": "Data Contracts",
@@ -1693,7 +1767,7 @@
         "intro": "I contratti sono uno strumento di rilevamento, non un meccanismo di blocco. I loro confini:",
         "items": [
           "Solo motori SQL: il runner si basa sull'esecuzione SQL (PostgreSQL e derivati, MySQL/MariaDB, SQLite, DuckDB, SQL Server, ClickHouse). I database NoSQL non sono coperti.",
-          "Le regole vengono valutate quando il contratto viene eseguito (manualmente o dalla cella di notebook): rilevano i problemi, non impediscono le scritture errate come farebbe un vincolo SQL.",
+          "Le regole vengono valutate quando il contratto viene eseguito (nell'applicazione, da una cella di notebook o in CI con qore contract run): rilevano i problemi, non impediscono le scritture errate come farebbe un vincolo SQL.",
           "La regola custom_sql è affidabile quanto l'SQL che ci scrivi: la sua correttezza dipende da te.",
           "Su tabelle grandi, la raccolta di campioni di righe non conformi è limitata (limite configurabile) e può essere disattivata."
         ]
@@ -1748,10 +1822,10 @@
           "Solo GET, in sola lettura. L'SQL finale viene analizzato a ogni richiesta e rifiutato se viene classificato come mutazione. Il controllo avviene al momento della richiesta, non quando salvi l'endpoint.",
           "Limite di 10 richieste al secondo per endpoint, burst di 10, non configurabile.",
           "Il tetto di righe (100 per impostazione predefinita) taglia la risposta dopo che la query è già stata eseguita. Per una tabella grande, scrivi tu stesso un LIMIT nella query.",
-          "Nessuna paginazione e nessun timeout di query: una query lenta blocca finché il driver non risponde.",
+          "Nessuna paginazione. Una query che supera i 30 secondi viene annullata e la chiamata restituisce un errore; il limite non è configurabile.",
           "Sono supportati quattordici ID di driver: la famiglia PostgreSQL, MySQL/MariaDB, SQLite, DuckDB, SQL Server e ClickHouse. MongoDB, Redis e gli altri vengono rifiutati.",
           "Il server non si avvia da solo; lo avvii tu a ogni sessione. Le definizioni degli endpoint, invece, restano.",
-          "Un endpoint non è modificabile. Cambiare una query significa eliminarlo e ricrearlo, il che genera un nuovo token."
+          "Puoi modificare un endpoint senza cambiarne il token. Un token perso non può essere mostrato di nuovo: devi generarne uno nuovo."
         ]
       },
       "cta": {
@@ -1816,7 +1890,7 @@
     "migrations": {
       "eyebrow": "Schema · Migrations Manager",
       "title": "Migrations Manager",
-      "subtitle": "Migrazioni .sql versionate nel tuo repository, applicate e annullate dal client, con lo stato applicato tracciato nel database stesso.",
+      "subtitle": "Migrazioni .sql versionate nel tuo repository, applicate e annullate dall'applicazione o da un terminale, con lo stato applicato tracciato nel database stesso.",
       "teaser": "Semplici file .sql con sezioni up e down, committati insieme al tuo codice, e una tabella di storico che ti dice cosa è stato davvero eseguito.",
       "problem": {
         "title": "Il problema",
@@ -1839,8 +1913,20 @@
             "body": "Lo script viene suddiviso in istruzioni preservandone il testo esatto, e ciascuna viene classificata e controllata rispetto alle tue regole di sicurezza prima che l'esecuzione inizi. Su una connessione di produzione, le istruzioni pericolose vengono bloccate dalla policy invece di essere scoperte a metà strada."
           },
           {
+            "title": "Vedere l'impatto prima di applicare",
+            "body": "Blast Radius segnala le istruzioni a rischio (tabella o colonna eliminata, cambio di tipo, NOT NULL, vincolo aggiunto), poi elenca le query recenti che toccano quelle tabelle e le query salvate, i notebook, i contratti, i set di replay e gli endpoint Instant API che le citano. Un controllo facoltativo, in sola lettura, conta le righe che violerebbero il nuovo vincolo."
+          },
+          {
+            "title": "In ordine, un'esecuzione alla volta",
+            "body": "Una migrazione viene rifiutata se una versione precedente non è stata applicata, o se ne è già stata applicata una più recente, a meno che tu non la accetti esplicitamente. Sui motori che lo consentono, un lock impedisce due esecuzioni simultanee sullo stesso database: la seconda viene rifiutata, non messa in coda. Il server rilascia il lock se QoreDB si interrompe."
+          },
+          {
             "title": "Stati che non mentono",
             "body": "Applicata, annullata, fallita. Una migrazione che si è rotta a metà è segnata come fallita, non in sospeso, perché «in sospeso» suggerirebbe che non è successo nulla. E se modifichi uno script up già applicato, QoreDB si rifiuta di rieseguirlo: il checksum non corrisponde più allo schema che descriveva. Scrivere una nuova migrazione è l'unica riparazione sicura."
+          },
+          {
+            "title": "Anche da riga di comando",
+            "body": "qore migrate status, plan e apply usano gli stessi file, gli stessi controlli e la stessa tabella di storico, in un terminale o in uno script di CI. Applicare richiede un'impostazione dedicata, per connessione, disattivata per impostazione predefinita. Una connessione di produzione richiede inoltre --confirm-production."
           },
           {
             "title": "Genera il diff (Pro)",
@@ -1857,13 +1943,14 @@
         "title": "I limiti, in piena trasparenza",
         "intro": "Il Migrations Manager è un runner per file SQL, non un framework di migrazione. Ciò che non fa conta quanto ciò che fa:",
         "items": [
-          "Undici driver: la famiglia PostgreSQL, MySQL/MariaDB, SQLite, DuckDB/MotherDuck e SQL Server. MongoDB, Redis, Elasticsearch e ClickHouse sono fuori portata.",
+          "Diciannove driver: PostgreSQL, CockroachDB, YugabyteDB, TimescaleDB, Supabase, Neon, MySQL, MariaDB, PlanetScale, TiDB, StarRocks, Doris, SingleStore, SQLite, DuckDB, MotherDuck, SQL Server, Azure SQL e Synapse. MongoDB, Redis, Elasticsearch e ClickHouse sono fuori portata.",
           "Su MySQL e MariaDB, il DDL non è transazionale. Qualsiasi migrazione che contiene DDL viene eseguita fuori da una transazione: se fallisce a metà, nulla viene annullato e la migrazione viene segnata come fallita perché tu la esamini. MySQL richiede inoltre un database di destinazione esplicito.",
-          "Non c'è alcuna garanzia di ordinamento né un pulsante per applicare tutto. Ogni migrazione viene applicata da sola; nulla ti impedisce di eseguire la terza prima della prima.",
+          "L'applicazione applica le migrazioni una per una, senza un pulsante per applicare tutto. La riga di comando applica tutte quelle in sospeso, in ordine, e si ferma al primo errore.",
+          "Il lock contro le esecuzioni simultanee esiste su PostgreSQL, TimescaleDB, Supabase, Neon, MySQL, MariaDB, TiDB, SQL Server, Azure SQL e SQLite. Gli altri motori non ne hanno.",
           "Il rollback è l'SQL che hai scritto nella sezione down. Quando il diff dello schema non può invertire un'istruzione senza inventare dati, la commenta invece di indovinare.",
-          "Il diff dello schema copre tabelle, colonne, indici, chiavi esterne a colonna singola e chiavi primarie. Viste, sequenze, trigger, procedure, vincoli CHECK e chiavi esterne composite non vengono introspezionati.",
+          "Il diff dello schema confronta tabelle, colonne, indici, chiavi esterne (anche composite), vincoli CHECK, chiavi primarie e commenti. Viste, sequenze, trigger e procedure non vengono confrontati. Una rinomina appare come un'eliminazione seguita da un'aggiunta.",
           "Il rilevamento del drift è un confronto che avvii tu, rispetto a una baseline che hai catturato. Non è un monitoraggio continuo, e la baseline resta sulla tua macchina: deliberatamente non viene committata.",
-          "I conflitti Git non sono gestiti. Due branch che creano la stessa versione vengono intercettati quando applichi, non quando fai il merge."
+          "I conflitti Git non sono gestiti. Due branch che creano la stessa versione vengono segnalati prima di qualsiasi esecuzione, non quando fai il merge."
         ]
       },
       "cta": {
@@ -1875,7 +1962,7 @@
       "eyebrow": "Analysis · Notebooks",
       "title": "Notebook per database",
       "subtitle": "Documenti eseguibili che mescolano SQL e Markdown su una connessione attiva, salvati come un semplice file che il tuo team può rivedere in una pull request.",
-      "teaser": "Celle SQL e Markdown, parametri tipizzati, Run All o Run From Here: in un file JSON il cui diff resta pulito in Git.",
+      "teaser": "Celle SQL, Markdown e grafico, parametri tipizzati, Run All o Run From Here, in un file JSON il cui diff resta pulito in Git.",
       "problem": {
         "title": "Il problema",
         "body": "Una query che risponde a una domanda vera non è mai solo una query. Ha bisogno del contesto attorno: perché quel filtro, cosa significa davvero quel numero, cosa controllare dopo. Quel contesto finisce in un thread Slack, in una pagina wiki, o da nessuna parte. Sei mesi dopo la query è ancora nell'editor di qualcuno e nessuno ricorda a cosa servisse. Gli strumenti che risolvono la cosa per bene (Jupyter, i notebook ospitati) significano un runtime Python, un altro driver da configurare e le tue credenziali in un secondo posto."
@@ -1891,6 +1978,10 @@
           {
             "title": "Parametri, tipizzati e dichiarati una volta sola",
             "body": "Dichiara una variabile e usala come $customer_id o {{date_from}} ovunque nel notebook. Quattro tipi (testo, numero, data, selezione) ciascuno con il proprio campo di input. Cambi il valore in cima, riesegui, e l'intero documento si adegua."
+          },
+          {
+            "title": "Grafici e risultati riutilizzabili",
+            "body": "Una cella grafico disegna il risultato di una cella SQL a barre, linee, torta o dispersione. Dai un nome a una cella, per esempio orders, e riutilizza una sua colonna più in basso con $orders.customer_id."
           },
           {
             "title": "Run All, oppure Run From Here",
@@ -1915,7 +2006,7 @@
         "title": "I limiti, in piena trasparenza",
         "intro": "Un notebook è un documento, non uno scheduler né uno strumento BI. Dove si ferma:",
         "items": [
-          "Le celle sono SQL e Markdown, più le celle AI e contract su Pro. Le celle grafico e i riferimenti tra celle esistono nel formato del file ma non hanno ancora un'interfaccia: considerale come non disponibili.",
+          "Le celle sono SQL, Markdown e grafici, più le celle AI e contract su Pro. Un riferimento a un'altra cella funziona solo se il risultato di origine è aggiornato, completo, non mascherato e senza ambiguità.",
           "Le variabili sostituiscono valori, non identificatori né frammenti di SQL. Una variabile in una clausola FROM o nella posizione di una colonna non funzionerà.",
           "L'esecuzione è sequenziale e si ferma al primo errore. Non c'è un interruttore continue-on-error, né esecuzione parallela, né pianificazione.",
           "I risultati sono tenuti in memoria. Un SELECT senza LIMIT carica tutte le righe nell'app prima che la cella tronchi ciò che mostra.",

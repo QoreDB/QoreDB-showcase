@@ -97,11 +97,11 @@ export function FAQPageClient() {
                         dangerouslySetInnerHTML={{
                           __html: t(`faq_page.items.${key}.answer`)
                             .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-                            .replace(/\n\n/g, "<br/><br/>")
                             .replace(
                               /^\* (.*)$/gm,
                               '<li class="ml-4 list-disc">$1</li>',
-                            ),
+                            )
+                            .replace(/\n\n/g, "<br/><br/>"),
                         }}
                       />
                     </AccordionContent>

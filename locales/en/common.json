@@ -278,7 +278,8 @@
     "unavailable": "Unavailable in this release",
     "mac_arch_hint": "Choose your Mac’s processor: Apple Silicon or Intel. Find it in the Apple menu → About This Mac.",
     "unknown_platform": "Choose the desktop system on which you want to install QoreDB.",
-    "install_note": "Start with Core, free. Choose your system and the package that fits your machine."
+    "install_note": "Start with Core, free. Choose your system and the package that fits your machine.",
+    "cpu_hint": "Requires an x86-64 processor with SSE4.2 (most models since 2009). AVX2 is not needed."
   },
   "changelog": {
     "title": "Changelog",
@@ -286,7 +287,12 @@
     "no_releases": "No release notes found.",
     "read_more": "Read more",
     "show_less": "Show less",
-    "load_more": "Load more releases"
+    "load_more": "Load more releases",
+    "latest": "Latest",
+    "prerelease": "Pre-release",
+    "draft": "Draft",
+    "view_on_github": "View on GitHub",
+    "files": "Files"
   },
   "footer": {
     "databases": "Databases",
@@ -709,14 +715,15 @@
     "title": "QoreDB Roadmap",
     "subtitle": "Discover what just shipped and what's coming next.",
     "now": {
-      "title": "New: 14 new drivers + MCP",
-      "quote": "QoreDB is faster, safer and ready for serious daily use.",
+      "title": "New: version 0.1.44",
+      "quote": "Exact edits, and migrations the whole team can share.",
       "items": {
-        "1": "34 drivers. Supported engines: Snowflake, BigQuery, Cassandra, ScyllaDB, Amazon Keyspaces…",
-        "2": "Read-only MCP server: Give external AI agents access to explicitly enabled connections, with schema discovery and saved queries.",
-        "3": "Column masking · Pro: Mask sensitive columns per connection with full, partial or hashed values, across results, exports, APIs and agents.",
-        "4": "Query trends · Core: Track execution counts, P50/P95 latency and error rates over 7, 14 or 30 days from your retained audit history.",
-        "5": "Performance alerts · Pro: Spot query regressions and potential N+1 patterns. Set thresholds for errors and slow queries."
+        "1": "Exact PostgreSQL edits: numbers, dates, enums, arrays and NULL are stored as typed. If you edited numeric columns with an earlier version, check them: updating does not repair values already stored.",
+        "2": "Shared migrations: in order, one run at a time, from the app or with qore migrate.",
+        "3": "Blast Radius: the queries and workspace files a migration affects, before you apply it.",
+        "4": "Contracts and replays in CI, with JSON or JUnit reports (Pro).",
+        "5": "Hidden or favorite databases, per connection, and SQL parameters in the editor.",
+        "6": "Linux and Windows: processors without AVX2 are supported."
       },
       "goal": "Goal: a tool developers already use and recommend with confidence."
     },
@@ -768,19 +775,19 @@
       },
       "is_opensource": {
         "question": "Is QoreDB really open-source?",
-        "answer": "Yes.\n\nThe core of QoreDB is **open-source**, readable, auditable, and modifiable.\nTransparency is part of the project's DNA.\n\nEventually, some advanced features may exist as a paid offering, **without ever removing essential capabilities from the open-source version**."
+        "answer": "Yes.\n\nThe core of QoreDB is **open-source** under the Apache 2.0 license: readable, auditable, and modifiable.\n\nPro features are paid. Their code is readable in the same repository under BSL 1.1, and converts to Apache 2.0 after 4 years."
       },
       "is_free": {
         "question": "Is QoreDB free?",
-        "answer": "Yes.\n\nQoreDB is **free to download and use**, on macOS, Windows, and Linux.\n\nA paid offer may exist in the future for advanced or professional uses, but the core of the product will remain free and usable without cost."
+        "answer": "Yes.\n\nThe Core version is **free to download and use**, on macOS, Windows, and Linux, with no time limit.\n\nQoreDB Pro adds advanced features (Sandbox, Data Diff, Time Travel, data contracts…) for a one-time payment. Team is a per-seat subscription."
       },
       "data_privacy": {
         "question": "Is my data sent anywhere?",
-        "answer": "No.\n\nBy default:\n\n* Connections, queries, and data remain **strictly local**.\n* No database is proxied or stored on a remote server.\n\nMeasurement tools (analytics) are:\n\n* **disabled by default**\n* **anonymous**\n* **explicit opt-in**\n\nQoreDB adopts a **privacy-first** philosophy."
+        "answer": "No.\n\n* Connections, queries, and data stay **on your machine**.\n* No database is proxied or stored on a remote server.\n* The app contains **no analytics and no telemetry**.\n\nTwo exchanges with the outside exist, and you control both: the update check on GitHub, which you can turn off in the settings, and the AI features, if you enable them, which send context to the provider you chose."
       },
       "analytics": {
         "question": "Do you use analytics tools?",
-        "answer": "Yes, but with strict rules.\n\nAnalytics serve only to:\n\n* understand feature adoption,\n* improve user experience,\n* prioritize developments.\n\nThey **never** collect:\n\n* database data,\n* complete SQL queries,\n* credentials,\n* sensitive content.\n\nActivation is always **voluntary**."
+        "answer": "Not in the app: it contains **no analytics tool**.\n\nThis website measures its traffic with Umami, which we host ourselves. It has no link with the app or with your databases."
       },
       "production_ready": {
         "question": "Is QoreDB suitable for production use?",
@@ -800,15 +807,15 @@
       },
       "maintenance": {
         "question": "Is the project actively maintained?",
-        "answer": "Yes.\n\nQoreDB is in active development, with:\n\n* frequent releases,\n* structural refactors,\n* a public roadmap,\n* gradual opening to the community.\n\nThe project has already passed its POC stage."
+        "answer": "Yes.\n\nQoreDB is in active development, with:\n\n* frequent releases, each with release notes,\n* a public roadmap,\n* an open bug tracker on GitHub."
       },
       "contribute": {
         "question": "Can I contribute to the project?",
-        "answer": "Yes, and it is encouraged.\n\nPossible contributions:\n\n* user feedback,\n* GitHub issues and discussions,\n* improvement proposals,\n* code and documentation.\n\nA community GitHub is being structured."
+        "answer": "Yes, and it is encouraged.\n\nPossible contributions:\n\n* user feedback,\n* GitHub issues and discussions,\n* improvement proposals,\n* code and documentation.\n\nEverything happens in the public repository: github.com/QoreDB/QoreDB."
       },
       "funding": {
-        "question": "How will the project be funded?",
-        "answer": "The targeted model is:\n\n* sustainable open-source,\n* self-funded,\n* without dependence on a mandatory centralized cloud.\n\nDetails will evolve with product adoption."
+        "question": "How is the project funded?",
+        "answer": "Through Pro licenses (one-time payment) and Team subscriptions.\n\nThe project is self-funded and does not depend on a mandatory centralized cloud. Core stays free."
       },
       "professional_use": {
         "question": "Can I use QoreDB in a professional setting?",
@@ -819,8 +826,8 @@
         "answer": "* On the official website\n* Via the public roadmap\n* On LinkedIn (regular sharing of project progress)\n* On GitHub"
       },
       "join_beta": {
-        "question": "How to join the beta or test QoreDB?",
-        "answer": "QoreDB is already available for download.\n\nYou can:\n\n* install it directly,\n* join the beta via the site,\n* share your feedback to influence the future of the project."
+        "question": "How do I try QoreDB?",
+        "answer": "Download QoreDB from the download page, for macOS, Windows, or Linux. The Core version is free.\n\nTo report a bug or suggest an idea, open an issue or a discussion on GitHub."
       },
       "long_term": {
         "question": "Can I trust QoreDB in the long term?",
@@ -844,7 +851,7 @@
       "features": {
         "drivers": "SQL and NoSQL engines and services: PostgreSQL, MySQL, MongoDB, Redis, Snowflake, BigQuery, Cassandra…",
         "crud": "Full CRUD + SQL/Mongo editor with autocomplete and linting",
-        "workspaces": "Workspaces:group connections, queries and notebooks by project",
+        "workspaces": "Workspaces: group connections, queries and notebooks by project",
         "grid": "High-performance data grid with bulk edit and advanced filters",
         "er_diagram": "Interactive ER diagram and Table Insights",
         "ddl": "DDL management: CREATE / ALTER TABLE, foreign keys, indexes",
@@ -856,7 +863,9 @@
         "export_basic": "CSV / JSON / SQL export and shareable result links",
         "shortcuts": "Query history, favorites, tab groups, keyboard shortcuts and 9 UI languages",
         "mcp": "Read-only MCP server: Give external AI agents access to explicitly enabled connections, with schema discovery and saved queries.",
-        "trends": "Query trends · Core: Track execution counts, P50/P95 latency and error rates over 7, 14 or 30 days from your retained audit history."
+        "trends": "Query trends: Track execution counts, P50/P95 latency and error rates over 7, 14 or 30 days from your retained audit history.",
+        "notebooks": "SQL and Markdown notebooks, with parameters and charts",
+        "migrations": "Migrations Manager: versioned .sql files, impact analysis and command line"
       },
       "billing": "Free, no subscription"
     },
@@ -871,16 +880,24 @@
       "features": {
         "everything_core": "Everything in Core",
         "sandbox": "Sandbox mode with migration generation",
-        "time_travel": "Time Travel:row history, version diff and rollback SQL",
+        "time_travel": "Time Travel: row history, version diff and rollback SQL",
         "visual_diff": "Visual Data Diff (table comparison)",
         "audit_advanced": "Advanced audit log (unlimited, filterable, exportable)",
-        "profiling": "Performance alerts · Pro: Spot query regressions and potential N+1 patterns. Set thresholds for errors and slow queries.",
+        "profiling": "Performance alerts: Spot query regressions and potential N+1 patterns. Set thresholds for errors and slow queries.",
         "ai": "AI assistant & Q agent (BYOK + Qore AI Local, .qoredb/context.json semantic context, Fix with AI)",
         "export_advanced": "Advanced exports (XLSX, Parquet)",
         "security_rules": "Custom safety rules",
         "library_advanced": "Advanced query library",
         "virtual_relations": "Auto-suggest virtual relations",
-        "masking": "Column masking · Pro: Mask sensitive columns per connection with full, partial or hashed values, across results, exports, APIs and agents."
+        "masking": "Column masking: Mask sensitive columns per connection with full, partial or hashed values, across results, exports, APIs and agents.",
+        "schema_diff": "Schema diff: generated migrations, drift detection, Prod↔Staging",
+        "query_replay": "Query Replay Lab: replay your queries after a change",
+        "data_contracts": "Data Contracts: quality rules, in the app or in CI",
+        "federation": "Federated queries across several databases",
+        "instant_api": "Instant Data API: a query served over local HTTP",
+        "index_suggestions": "Index suggestions from the execution plan",
+        "bulk_edit": "Bulk edit beyond 5 rows",
+        "data_generator": "Test data generator"
       },
       "individual_use": "License for individual use.",
       "billing": "One-time payment · individual license"
@@ -1680,6 +1697,10 @@
           {
             "title": "Read the verdicts, then the diff",
             "body": "Each query is classified as identical, broken, row count, content, slower or skipped. Anything with captured rows opens a full baseline-versus-run diff."
+          },
+          {
+            "title": "Run the set from a script",
+            "body": "qore replay run replays a set from the command line, writes a JSON or JUnit report and returns exit code 2 on a regression. In CI, the Pro license key is passed as a secret."
           }
         ]
       },
@@ -1746,7 +1767,7 @@
         "intro": "Contracts are a detection tool, not a blocking mechanism. Their boundaries:",
         "items": [
           "SQL engines only: the runner relies on SQL execution (PostgreSQL and derivatives, MySQL/MariaDB, SQLite, DuckDB, SQL Server, ClickHouse). NoSQL databases are not covered.",
-          "Rules are evaluated when the contract is run (manually or via the notebook cell): they detect issues, they don't prevent bad writes the way a SQL constraint would.",
+          "Rules are evaluated when the contract is run (in the app, through a notebook cell, or in CI with qore contract run): they detect issues, they don't prevent bad writes the way a SQL constraint would.",
           "The custom_sql rule is only as reliable as the SQL you write in it: its correctness is on you.",
           "On large tables, the collection of offending-row samples is capped (configurable limit) and can be turned off."
         ]
@@ -1801,10 +1822,10 @@
           "GET only, read-only. The final SQL is analyzed on every request and rejected if it is classified as a mutation. That check runs at request time, not when you save the endpoint.",
           "Rate limit of 10 requests per second per endpoint, burst of 10, not configurable.",
           "The row cap (100 by default) trims the response after the query has already run. For a large table, write your own LIMIT in the query.",
-          "No pagination and no query timeout: a slow query blocks until the driver returns.",
+          "No pagination. A query that runs longer than 30 seconds is cancelled and the call returns an error; the delay is not configurable.",
           "Fourteen driver IDs are supported, the PostgreSQL family, MySQL/MariaDB, SQLite, DuckDB, SQL Server and ClickHouse. MongoDB, Redis and the others are rejected.",
           "The server does not start on its own; you start it each session. Your endpoint definitions do persist.",
-          "An endpoint cannot be edited. Changing a query means deleting and recreating it, which issues a new token."
+          "You can edit an endpoint without changing its token. A lost token cannot be shown again: you have to generate a new one."
         ]
       },
       "cta": {
@@ -1869,7 +1890,7 @@
     "migrations": {
       "eyebrow": "Schema · Migrations Manager",
       "title": "Migrations Manager",
-      "subtitle": "Versioned .sql migrations in your repository, applied and rolled back from the client, with the applied state tracked in the database itself.",
+      "subtitle": "Versioned .sql migrations in your repository, applied and rolled back from the app or a terminal, with the applied state tracked in the database itself.",
       "teaser": "Plain .sql files with up and down sections, committed alongside your code, and a history table that tells you what actually ran.",
       "problem": {
         "title": "The problem",
@@ -1892,8 +1913,20 @@
             "body": "The script is split into statements while preserving the exact text, and each one is classified and checked against your safety rules before execution begins. On a production connection, dangerous statements are held back by policy rather than discovered halfway through."
           },
           {
+            "title": "See the impact before you apply",
+            "body": "Blast Radius flags risky statements (dropped table or column, type change, NOT NULL, added constraint), then lists the recent queries that touch those tables and the saved queries, notebooks, contracts, replay sets and Instant API endpoints that mention them. An optional read-only check counts the rows that would violate the new constraint."
+          },
+          {
+            "title": "In order, one run at a time",
+            "body": "A migration is refused if an older version has not been applied, or if a newer one already has, unless you explicitly accept it. On engines that support it, a lock prevents two runs on the same database: the second is refused, not queued. The server releases the lock if QoreDB stops."
+          },
+          {
             "title": "States that do not lie",
             "body": "Applied, rolled back, failed. A migration that broke halfway is marked failed, not pending, because pending would suggest nothing happened. And if you edit an up script that is already applied, QoreDB refuses to re-run it: the checksum no longer matches the schema it described. Writing a new migration is the only safe repair."
+          },
+          {
+            "title": "From the command line too",
+            "body": "qore migrate status, plan and apply use the same files, the same checks and the same history table, in a terminal or a CI script. Applying needs its own setting, per connection, off by default. A production connection also requires --confirm-production."
           },
           {
             "title": "Generate the diff (Pro)",
@@ -1910,13 +1943,14 @@
         "title": "The limits, stated plainly",
         "intro": "The Migrations Manager is a runner for SQL files, not a migration framework. What it does not do matters as much as what it does:",
         "items": [
-          "Eleven drivers: the PostgreSQL family, MySQL/MariaDB, SQLite, DuckDB/MotherDuck and SQL Server. MongoDB, Redis, Elasticsearch and ClickHouse are out of scope.",
+          "Nineteen drivers: PostgreSQL, CockroachDB, YugabyteDB, TimescaleDB, Supabase, Neon, MySQL, MariaDB, PlanetScale, TiDB, StarRocks, Doris, SingleStore, SQLite, DuckDB, MotherDuck, SQL Server, Azure SQL and Synapse. MongoDB, Redis, Elasticsearch and ClickHouse are out of scope.",
           "On MySQL and MariaDB, DDL is not transactional. Any migration containing DDL runs outside a transaction: if it fails halfway, nothing is undone and the migration is marked failed for you to inspect. MySQL also requires an explicit target database.",
-          "There is no ordering guarantee and no apply-all button. Each migration is applied on its own; nothing stops you from running the third before the first.",
+          "The app applies migrations one by one, with no apply-all button. The command line applies every pending migration in order and stops at the first failure.",
+          "The lock against simultaneous runs exists on PostgreSQL, TimescaleDB, Supabase, Neon, MySQL, MariaDB, TiDB, SQL Server, Azure SQL and SQLite. Other engines have none.",
           "The rollback is the SQL you wrote in the down section. When the schema diff cannot invert a statement without inventing data, it comments it out rather than guessing.",
-          "Schema diff covers tables, columns, indexes, single-column foreign keys and primary keys. Views, sequences, triggers, procedures, CHECK constraints and composite foreign keys are not introspected.",
+          "Schema diff compares tables, columns, indexes, foreign keys (composite included), CHECK constraints, primary keys and comments. Views, sequences, triggers and procedures are not compared. A rename shows up as a drop followed by an add.",
           "Drift detection is a comparison you trigger, against a baseline you captured. It is not continuous monitoring, and the baseline stays on your machine: it is deliberately not committed.",
-          "Git conflicts are not handled. Two branches creating the same version are caught when you apply, not when you merge."
+          "Git conflicts are not handled. Two branches creating the same version are flagged before anything runs, not when you merge."
         ]
       },
       "cta": {
@@ -1928,7 +1962,7 @@
       "eyebrow": "Analysis · Notebooks",
       "title": "Database notebooks",
       "subtitle": "Executable documents mixing SQL and Markdown against a live connection, saved as a plain file your team can review in a pull request.",
-      "teaser": "SQL and Markdown cells, typed parameters, run all or run from here, in a JSON file that diffs cleanly in Git.",
+      "teaser": "SQL, Markdown and chart cells, typed parameters, run all or run from here, in a JSON file that diffs cleanly in Git.",
       "problem": {
         "title": "The problem",
         "body": "A query that answers a real question is never just a query. It needs the context around it: why this filter, what the number actually means, what to check next. That context ends up in a Slack thread, a wiki page, or nowhere. Six months later the query is still in someone's editor and no one remembers what it was for. The tools that solve this properly (Jupyter, hosted notebooks) mean a Python runtime, another driver to configure, and your credentials in a second place."
@@ -1944,6 +1978,10 @@
           {
             "title": "Parameters, typed and declared once",
             "body": "Declare a variable and use it as $customer_id or {{date_from}} anywhere in the notebook. Four types (text, number, date, select) each with an input rendered for it. Change the value at the top, rerun, and the whole document follows."
+          },
+          {
+            "title": "Charts and reusable results",
+            "body": "A chart cell draws the result of a SQL cell as bars, lines, a pie or a scatter plot. Name a cell, for example orders, and reuse one of its columns further down with $orders.customer_id."
           },
           {
             "title": "Run all, or run from here",
@@ -1968,7 +2006,7 @@
         "title": "The limits, stated plainly",
         "intro": "A notebook is a document, not a scheduler or a BI tool. Where it stops:",
         "items": [
-          "Cells are SQL and Markdown, plus AI and contract cells on Pro. Chart cells and cross-cell references exist in the file format but have no interface yet, so treat them as unavailable.",
+          "Cells are SQL, Markdown and charts, plus AI and contract cells on Pro. A reference to another cell only works if the source result is current, complete, unmasked and unambiguous.",
           "Variables substitute values, not identifiers or SQL fragments. A variable in a FROM clause or a column position will not work.",
           "Execution is sequential and stops at the first error. There is no continue-on-error toggle, no parallel run and no scheduling.",
           "Results are held in memory. A SELECT with no LIMIT loads every row into the app before the cell truncates what it displays.",

@@ -3,11 +3,12 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Agentation } from "agentation";
 import { dir } from "i18next";
+import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 import { useTranslation as initTranslations } from "@/app/[locale]/i18n";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import TranslationsProvider from "@/components/TranslationsProvider";
-import { SUPPORTED_LOCALES } from "@/lib/locale";
+import { isSupportedLocale, SUPPORTED_LOCALES } from "@/lib/locale";
 import {
   DEFAULT_OG_IMAGE_PATH,
   ensureSiteName,
@@ -36,6 +37,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  if (!isSupportedLocale(locale)) notFound();
   const { t } = await initTranslations(locale, "common");
   const title = t("metadata.site_title");
   const description = t("metadata.site_description");
@@ -100,6 +102,7 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
+  if (!isSupportedLocale(locale)) notFound();
   const { resources } = await initTranslations(locale, "common");
 
   return (

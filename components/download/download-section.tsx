@@ -126,6 +126,11 @@ export function DownloadSection() {
               {t("download.mac_arch_hint")}
             </p>
           )}
+          {(selected === "windows" || selected === "linux") && (
+            <p className="mt-5 text-sm leading-relaxed text-(--q-text-1)">
+              {t("download.cpu_hint")}
+            </p>
+          )}
           {selected === "unknown" && (
             <p className="mt-5 text-sm text-(--q-text-1)">
               {t("download.unknown_platform")}

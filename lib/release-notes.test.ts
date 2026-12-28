@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { getReleaseExcerpt, getReleaseNotes } from "./release-notes";
+
+test("drops the duplicated title and normalizes line endings", () => {
+  assert.equal(
+    getReleaseNotes("# QoreDB v1 - Release Notes\r\n\r\n> Intro\r\n"),
+    "> Intro",
+  );
+});
+
+test("cuts between blocks and never ends on a heading or label", () => {
+  const notes = `> **Bold** intro\n\n## One\n\n${"- item\n".repeat(150)}\n**Two**\n\n${"text ".repeat(100)}`;
+  const excerpt = getReleaseExcerpt(notes);
+  assert.ok(notes.startsWith(excerpt));
+  assert.ok(excerpt.endsWith("- item"));
+});
+
+test("keeps a code fence whole", () => {
+  const notes = `\`\`\`sql\n${"a".repeat(1090)}\n\n${"b".repeat(50)}\n\`\`\`\n\ntail ${"c".repeat(1100)}`;
+  assert.equal(getReleaseExcerpt(notes).match(/```/g)?.length, 2);
+});
+
+test("returns short notes untouched", () => {
+  assert.equal(getReleaseExcerpt("## Fixes\n\n- one"), "## Fixes\n\n- one");
+});
