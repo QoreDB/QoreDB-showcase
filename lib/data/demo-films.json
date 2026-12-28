@@ -1,0 +1,22 @@
+{
+  "query": {
+    "file": "qoredb-query.mp4",
+    "seconds": 19.9,
+    "cues": [0, 6.01, 13.89]
+  },
+  "sandbox": {
+    "file": "qoredb-sandbox.mp4",
+    "seconds": 16.6,
+    "cues": [0, 2.97, 8.94, 11.66]
+  },
+  "production": {
+    "file": "qoredb-production.mp4",
+    "seconds": 11.3,
+    "cues": [0, 3.96, 8.68]
+  },
+  "schema": {
+    "file": "qoredb-schema.mp4",
+    "seconds": 9.6,
+    "cues": [0, 3.51, 6.59]
+  }
+}

@@ -38,6 +38,25 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "excerpt",
+      title: "Excerpt",
+      type: "text",
+      rows: 3,
+      description:
+        "One or two sentences. Used on cards, in the RSS feed and as the Google description (about 155 characters).",
+      validation: (Rule) =>
+        Rule.max(170).warning("Google usually cuts descriptions this long."),
+    }),
+    defineField({
+      name: "seoTitle",
+      title: "Search title",
+      type: "string",
+      description:
+        "Optional shorter title for search results, 60 characters at most. Falls back to the title.",
+      validation: (Rule) =>
+        Rule.max(60).warning("Google usually cuts titles longer than this."),
+    }),
+    defineField({
       name: "author",
       title: "Author",
       type: "reference",

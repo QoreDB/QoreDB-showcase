@@ -1,5 +1,4 @@
 import { ArrowUpRight, Clock3 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   formatReadingTime,
@@ -8,20 +7,18 @@ import {
 } from "@/lib/blog-content";
 import { getIntlLocale } from "@/lib/locale";
 import type { PostDocument } from "@/types/posts";
-import { urlForImage } from "../../lib/sanity/image";
+import { ArticleCover } from "./ArticleCover";
 
 type ArticleCardProps = {
   post: PostDocument;
   locale?: string;
   compact?: boolean;
-  priority?: boolean;
 };
 
 export function ArticleCard({
   post,
   locale,
   compact = false,
-  priority = false,
 }: ArticleCardProps) {
   const slug = post.slug?.current ?? "";
   const basePath = locale ? `/${locale}` : "";
@@ -38,35 +35,18 @@ export function ArticleCard({
       prefetch={false}
       className={`group grid h-full overflow-hidden rounded-xl border border-(--q-border) bg-(--q-bg-0) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--q-accent)/45 hover:shadow-md ${
         compact
-          ? "sm:min-h-[205px] sm:grid-cols-[240px_minmax(0,1fr)] sm:items-center"
+          ? "grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)]"
           : "grid-rows-[auto_1fr]"
       }`}
     >
       <div
         className={`relative overflow-hidden bg-(--q-bg-1) ${
           compact
-            ? "aspect-video sm:m-4 sm:mr-0 sm:rounded-lg"
-            : "aspect-[16/9]"
+            ? "hidden border-r border-(--q-border) sm:block"
+            : "aspect-[21/9] border-b border-(--q-border)"
         }`}
       >
-        {post.mainImage ? (
-          <Image
-            src={urlForImage(post.mainImage).url()}
-            alt={post.title || "Article QoreDB"}
-            fill
-            priority={priority}
-            sizes={
-              compact
-                ? "(max-width: 640px) 100vw, 224px"
-                : "(max-width: 768px) 100vw, 50vw"
-            }
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center text-sm text-(--q-text-2)">
-            QoreDB
-          </div>
-        )}
+        <ArticleCover post={post} category={category} />
       </div>
 
       <div className={`flex flex-col ${compact ? "p-5" : "p-5 sm:p-6"}`}>

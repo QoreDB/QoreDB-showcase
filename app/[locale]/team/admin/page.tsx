@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { TeamAdminClient } from "@/components/team/admin-client";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -28,7 +29,11 @@ export default async function TeamAdminPage({
   params,
   searchParams,
 }: PageProps) {
-  await params;
+  const { locale } = await params;
   const { token } = await searchParams;
-  return <TeamAdminClient token={token ?? null} />;
+  return (
+    <PageTranslations locale={locale} keys={["team_seats"]}>
+      <TeamAdminClient token={token ?? null} />
+    </PageTranslations>
+  );
 }

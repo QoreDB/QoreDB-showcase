@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { buildPageMetadata } from "@/lib/seo";
 import { LicensePageClient } from "./license-page-client";
 
@@ -20,6 +21,16 @@ export async function generateMetadata({
   });
 }
 
-export default function LicensePage() {
-  return <LicensePageClient />;
+export default async function LicensePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  return (
+    <PageTranslations locale={locale} keys={["license_management"]}>
+      <LicensePageClient />
+    </PageTranslations>
+  );
 }

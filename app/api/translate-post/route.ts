@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     token,
   });
   const post = await sanity.fetch<SourcePost | null>(
-    `*[${PENDING_FILTER} && _id == $id][0]{_id, title, body}`,
+    `*[${PENDING_FILTER} && _id == $id][0]{_id, title, excerpt, seoTitle, body}`,
     { id },
   );
   if (!post) return NextResponse.json({ status: "skipped" });

@@ -5,14 +5,12 @@ import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
 import { MarketplaceList } from "@/components/marketplace/marketplace-list";
-import TranslationsProvider from "@/components/TranslationsProvider";
+import { PageTranslations } from "@/components/PageTranslations";
 import {
   fetchRegistryIndex,
   RegistryUnavailableError,
 } from "@/lib/marketplace/registry";
 import { buildPageMetadata } from "@/lib/seo";
-
-const i18nNamespaces = ["common"];
 
 export const revalidate = 3600;
 
@@ -37,7 +35,7 @@ export default async function PluginsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const { resources, t } = await getTranslation(locale, "common");
+  const { t } = await getTranslation(locale, "common");
 
   let plugins: Awaited<ReturnType<typeof fetchRegistryIndex>>["plugins"] = [];
   let unavailable = false;
@@ -53,11 +51,7 @@ export default async function PluginsPage({
   }
 
   return (
-    <TranslationsProvider
-      namespaces={i18nNamespaces}
-      locale={locale}
-      resources={resources}
-    >
+    <PageTranslations locale={locale} keys={["marketplace"]}>
       <div className="min-h-screen bg-background text-foreground">
         <Header />
         <main
@@ -112,6 +106,6 @@ export default async function PluginsPage({
         </main>
         <Footer />
       </div>
-    </TranslationsProvider>
+    </PageTranslations>
   );
 }

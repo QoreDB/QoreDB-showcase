@@ -1,12 +1,13 @@
 "use client";
 
-import { Check, Loader2 } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
+import { PlanCard } from "@/components/pricing/plan-card";
+import { PlanDetails } from "@/components/pricing/plan-details";
 import { PricingComparison } from "@/components/pricing/pricing-comparison";
+import { TeamSetup } from "@/components/pricing/team-setup";
 import { TeamWaitlistForm } from "@/components/pricing/team-waitlist-form";
 import {
   Accordion,
@@ -16,160 +17,18 @@ import {
 } from "@/components/ui/accordion";
 import { getContactMailtoHref } from "@/lib/contact";
 
-type PlanFeature = { id?: string; label: string };
-
-/** Ids are link targets: the desktop app opens /pricing#<id> (its pricing.ts). */
-const PRO_FEATURES = [
-  { key: "everything_core", id: "everything-core" },
-  { key: "sandbox", id: "sandbox" },
-  { key: "schema_diff", id: "migrations" },
-  { key: "query_replay", id: "query-replay" },
-  { key: "data_contracts", id: "contracts" },
-  { key: "time_travel", id: "time-travel" },
-  { key: "visual_diff", id: "diff" },
-  { key: "federation", id: "federation" },
-  { key: "instant_api", id: "instant-api" },
-  { key: "ai", id: "ai" },
-  { key: "profiling", id: "profiling" },
-  { key: "index_suggestions", id: "index-suggestions" },
-  { key: "masking", id: "column-masking" },
-  { key: "audit_advanced", id: "audit" },
-  { key: "security_rules", id: "safety" },
-  { key: "bulk_edit", id: "bulk-edit" },
-  { key: "data_generator", id: "data-generator" },
-  { key: "export_advanced", id: "export" },
-  { key: "library_advanced", id: "library" },
-  { key: "virtual_relations", id: "virtual-relations" },
-];
-
-function PlanCard({
-  title,
-  tagline,
-  description,
-  price,
-  priceNote,
-  badge,
-  features,
-  ctaLabel,
-  onClick,
-  href,
-  disabled,
-  highlighted,
-  loading,
-  footerNote,
-  customCta,
-}: {
-  title: string;
-  tagline?: string;
-  description: string;
-  price: string;
-  priceNote: string;
-  badge?: string;
-  features: PlanFeature[];
-  ctaLabel: string;
-  onClick?: () => void;
-  href?: string;
-  disabled?: boolean;
-  highlighted?: boolean;
-  loading?: boolean;
-  footerNote?: React.ReactNode;
-  customCta?: React.ReactNode;
-}) {
-  return (
-    <div
-      className={`rounded-lg border p-5 sm:p-6 h-full flex flex-col ${
-        highlighted
-          ? "border-(--q-accent) bg-(--q-bg-1)"
-          : "border-(--q-border) bg-(--q-bg-0)"
-      }`}
-    >
-      <div className="mb-4">
-        {badge ? (
-          <span className="inline-flex font-mono text-(--q-accent) text-xs mb-2.5">
-            {badge}
-          </span>
-        ) : null}
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-(--q-text-0)">
-          {title}
-        </h2>
-        {tagline ? (
-          <p className="text-sm font-medium text-(--q-accent) mt-0.5">
-            {tagline}
-          </p>
-        ) : null}
-        <p className="text-sm leading-5 text-(--q-text-2) mt-1.5 md:min-h-10">
-          {description}
-        </p>
-        <div className="mt-4 flex items-baseline gap-2 flex-wrap">
-          <span className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-(--q-text-0)">
-            {price}
-          </span>
-        </div>
-        <p className="mt-1 text-xs sm:text-sm text-(--q-text-1)">{priceNote}</p>
-      </div>
-
-      {customCta ? (
-        customCta
-      ) : href ? (
-        <Link
-          href={href}
-          className={`inline-flex w-full items-center justify-center rounded-md min-h-10 px-4 py-2.5 text-sm font-semibold transition ${
-            disabled
-              ? "pointer-events-none opacity-50 border border-(--q-border)"
-              : highlighted
-                ? "bg-(--q-action) text-(--q-on-action) hover:bg-(--q-action-hover)"
-                : "border border-(--q-border) hover:border-(--q-accent)/40"
-          }`}
-        >
-          {ctaLabel}
-        </Link>
-      ) : (
-        <button
-          type="button"
-          onClick={onClick}
-          disabled={disabled || loading}
-          aria-busy={loading}
-          className={`inline-flex w-full items-center justify-center rounded-md min-h-10 px-4 py-2.5 text-sm font-semibold transition ${
-            highlighted
-              ? "bg-(--q-action) text-(--q-on-action) hover:bg-(--q-action-hover)"
-              : "border border-(--q-border) hover:border-(--q-accent)/40"
-          } disabled:opacity-60 disabled:cursor-not-allowed`}
-        >
-          {loading && (
-            <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin mr-2" />
-          )}
-          {ctaLabel}
-        </button>
-      )}
-      {footerNote ? <div className="mt-2">{footerNote}</div> : null}
-      <ul className="space-y-2 mt-5 border-t border-(--q-border) pt-4">
-        {features.map((feature) => (
-          <li
-            key={feature.id ?? feature.label}
-            id={feature.id}
-            className="flex items-start gap-2 text-(--q-text-1) scroll-mt-32 target:bg-(--q-accent)/10 target:rounded-md target:-mx-1 target:px-1 transition-colors"
-          >
-            <span className="mt-0.5 shrink-0">
-              <Check className="h-3.5 w-3.5 text-(--q-accent)" />
-            </span>
-            <span className="text-[13px] leading-snug">{feature.label}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 type PricingPageClientProps = {
   locale: string;
   initialProStripePrice: string | null;
   initialTeamSeatPrice: string | null;
+  teamMinSeats: number;
 };
 
 export default function PricingPageClient({
   locale,
   initialProStripePrice,
   initialTeamSeatPrice,
+  teamMinSeats,
 }: PricingPageClientProps) {
   const { t } = useTranslation();
   const [loadingCheckout, setLoadingCheckout] = useState(false);
@@ -201,51 +60,15 @@ export default function PricingPageClient({
     }
   };
 
-  const coreFeatures: PlanFeature[] = [
-    "drivers",
-    "mcp",
-    "trends",
-    "crud",
-    "notebooks",
-    "migrations",
-    "workspaces",
-    "grid",
-    "er_diagram",
-    "ddl",
-    "vault",
-    "ssh",
-    "safety",
-    "export_basic",
-    "shortcuts",
-  ].map((key) => ({
-    id: key === "er_diagram" ? "er-diagram" : `core-${key}`,
-    label: t(`pricing_page.core.features.${key}`),
-  }));
-
-  const proFeatures: PlanFeature[] = PRO_FEATURES.map(({ key, id }) => ({
-    id,
-    label: t(`pricing_page.pro.features.${key}`),
-  }));
-
-  // Teaser : 3 puces clés (le détail complet est sur /pricing/team).
-  const teamTeaserFeatures: PlanFeature[] = [
-    "everything_pro",
-    "seat_management",
-    "central_billing",
-  ].map((key) => ({
-    id: `team-${key}`,
-    label: t(`pricing_page.team.features.${key}`),
-  }));
-
-  const enterpriseFeatures: PlanFeature[] = [
+  const highlights = (plan: "core" | "pro" | "team") =>
+    t(`pricing_page.${plan}.highlights`, { returnObjects: true }) as string[];
+  const teamHref = teamAvailable ? `/${locale}/pricing/team` : undefined;
+  const enterpriseFeatures = [
     "everything_team",
     "sso",
     "managed_ai",
     "custom_contract",
-  ].map((key) => ({
-    id: `enterprise-${key}`,
-    label: t(`pricing_page.enterprise.features.${key}`),
-  }));
+  ].map((key) => t(`pricing_page.enterprise.features.${key}`));
 
   const faqItems = [
     "open_core_why",
@@ -281,12 +104,10 @@ export default function PricingPageClient({
             <div className="h-full">
               <PlanCard
                 title={t("pricing_page.core.title")}
-                tagline={t("pricing_page.core.tagline")}
                 description={t("pricing_page.core.description")}
                 price={t("pricing_page.core.price")}
                 priceNote={t("pricing_page.core.billing")}
-                badge={t("pricing_page.core.badge")}
-                features={coreFeatures}
+                highlights={highlights("core")}
                 ctaLabel={t("pricing_page.core.cta")}
                 href={`/${locale}/download`}
                 highlighted
@@ -296,12 +117,11 @@ export default function PricingPageClient({
             <div className="h-full">
               <PlanCard
                 title={t("pricing_page.pro.title")}
-                tagline={t("pricing_page.pro.tagline")}
                 description={t("pricing_page.pro.description")}
                 price={initialProStripePrice ?? t("pricing_page.pro.price")}
                 priceNote={t("pricing_page.pro.billing")}
-                badge={t("pricing_page.pro.badge")}
-                features={proFeatures}
+                inherits={t("pricing_page.pro.features.everything_core")}
+                highlights={highlights("pro")}
                 ctaLabel={t("pricing_page.pro.cta")}
                 onClick={startCheckout}
                 loading={loadingCheckout}
@@ -330,7 +150,6 @@ export default function PricingPageClient({
             <div className="h-full">
               <PlanCard
                 title={t("pricing_page.team.title")}
-                tagline={t("pricing_page.team.tagline")}
                 description={t("pricing_page.team.description")}
                 price={
                   teamAvailable && initialTeamSeatPrice
@@ -339,59 +158,41 @@ export default function PricingPageClient({
                       })
                     : t("pricing_page.team.price")
                 }
-                priceNote={t("pricing_page.team.per_seat_note")}
-                badge={t("pricing_page.team.badge")}
-                features={teamTeaserFeatures}
+                priceNote={`${t("pricing_page.team.per_seat_note")} · ${t("pricing_page.team.min_seats_note", { min: teamMinSeats })}`}
+                inherits={t("pricing_page.team.features.everything_pro")}
+                highlights={highlights("team")}
                 ctaLabel={
                   teamAvailable
                     ? t("pricing_page.team.discover_cta")
                     : t("pricing_page.team.cta")
                 }
-                href={teamAvailable ? `/${locale}/pricing/team` : undefined}
+                href={teamHref}
                 customCta={teamAvailable ? undefined : <TeamWaitlistForm />}
               />
             </div>
           </div>
 
-          <div className="mt-6">
-            <div className="rounded-lg border border-(--q-border) p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-6">
-              <div className="flex-1">
-                <div className="flex items-center gap-3 flex-wrap">
-                  {t("pricing_page.enterprise.badge") ? (
-                    <span className="inline-flex rounded-full bg-(--q-accent)/10 text-(--q-accent) text-xs font-semibold px-2.5 py-1">
-                      {t("pricing_page.enterprise.badge")}
-                    </span>
-                  ) : null}
-                  <h2 className="font-heading text-3xl font-semibold tracking-tight text-(--q-text-0)">
-                    {t("pricing_page.enterprise.title")}
-                  </h2>
-                  <span className="font-heading text-3xl font-semibold tracking-tight text-(--q-text-0)">
-                    · {t("pricing_page.enterprise.price")}
-                  </span>
-                </div>
-                <p className="text-sm text-(--q-text-2) mt-2 max-w-2xl">
-                  {t("pricing_page.enterprise.description")}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                  {enterpriseFeatures.map((feature) => (
-                    <li
-                      key={feature.id ?? feature.label}
-                      className="flex items-center gap-2 text-sm text-(--q-text-1)"
-                    >
-                      <span className="rounded-full bg-(--q-accent)/10 p-1 shrink-0">
-                        <Check className="h-3 w-3 text-(--q-accent)" />
-                      </span>
-                      {feature.label}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:w-72 shrink-0">
-                <TeamWaitlistForm />
-              </div>
+          <div className="mt-4 flex flex-col gap-5 rounded-lg border border-(--q-border) p-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="font-heading text-xl font-semibold tracking-tight">
+                {t("pricing_page.enterprise.title")}
+              </h2>
+              <p className="mt-1.5 text-sm text-(--q-text-1)">
+                {enterpriseFeatures.join(" · ")}
+              </p>
             </div>
+            <a
+              href={getContactMailtoHref()}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-(--q-border) px-5 text-sm font-semibold transition hover:border-(--q-accent)/40"
+            >
+              {t("pricing_page.enterprise.cta")}
+            </a>
           </div>
+
+          <PlanDetails />
         </section>
+
+        <TeamSetup href={teamHref} />
 
         <PricingComparison qoredbPrice={initialProStripePrice ?? null} />
 

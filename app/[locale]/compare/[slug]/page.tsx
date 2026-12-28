@@ -51,6 +51,8 @@ export async function generateMetadata({
     pathname: `/compare/${slug}`,
     title: t("page.meta_title", { name: competitor.name }),
     description: t(`competitors.${slug}.description`),
+    imagePath: `/og/compare/${slug}.jpg`,
+    imageAlt: t("page.title", { name: competitor.name }),
   });
 }
 

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Webhook,
 } from "lucide-react";
+import type { DemoFilmKey } from "@/lib/demo-films";
 
 export type FeatureTier = "core" | "pro";
 
@@ -21,6 +22,8 @@ export interface FeaturePage {
   // Capture d'écran optionnelle affichée en tête de page. Ajouter le fichier
   // dans public/images/features/ puis renseigner le chemin ici suffit.
   image?: string;
+  // Film affiché à la place de la capture (lib/demo-films.ts).
+  film?: DemoFilmKey;
 }
 
 // Registre des pages de présentation des fonctionnalités phares.
@@ -61,6 +64,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     icon: FlaskConical,
     tier: "pro",
     image: "/images/features/sandbox.webp",
+    film: "sandbox",
   },
   {
     slug: "migrations",
@@ -79,6 +83,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
     icon: ShieldCheck,
     tier: "core",
     image: "/images/features/query-safety.webp",
+    film: "production",
   },
   {
     slug: "plugins",

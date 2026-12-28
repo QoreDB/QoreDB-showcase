@@ -18,11 +18,15 @@ type BodyNode = {
 export type SourcePost = {
   _id: string;
   title: string;
+  excerpt?: string | null;
+  seoTitle?: string | null;
   body: BodyNode[];
 };
 
 export type Segments = {
   title: string;
+  excerpt: string;
+  seoTitle: string;
   blocks: { key: string; spans: { text: string; marks: string[] }[] }[];
   callouts: { key: string; text: string }[];
   images: { key: string; alt: string; caption: string }[];
@@ -32,6 +36,8 @@ export type Segments = {
 export const TranslationSchema = z.object({
   title: z.string(),
   slug: z.string(),
+  excerpt: z.string(),
+  seoTitle: z.string(),
   blocks: z.array(z.object({ key: z.string(), spans: z.array(z.string()) })),
   callouts: z.array(z.object({ key: z.string(), text: z.string() })),
   images: z.array(
@@ -61,6 +67,8 @@ function hasFrenchComments(code: string) {
 export function extractSegments(post: SourcePost): Segments {
   const segments: Segments = {
     title: post.title,
+    excerpt: post.excerpt ?? "",
+    seoTitle: post.seoTitle ?? "",
     blocks: [],
     callouts: [],
     images: [],
@@ -138,6 +146,13 @@ export function validateTranslation(
       problems.push(`span count differs in block ${block.key}`);
     }
   }
+
+  if (Boolean(segments.excerpt.trim()) !== Boolean(translation.excerpt.trim()))
+    problems.push("excerpt missing or unexpected");
+  if (
+    Boolean(segments.seoTitle.trim()) !== Boolean(translation.seoTitle.trim())
+  )
+    problems.push("seoTitle missing or unexpected");
 
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(translation.slug))
     problems.push(`invalid slug ${translation.slug}`);

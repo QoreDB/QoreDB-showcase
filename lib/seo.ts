@@ -11,10 +11,10 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.qoredb.com"
 ).replace(/\/$/, "");
 
-export const DEFAULT_OG_IMAGE_PATH = "/images/screenshots/query-screen.png";
+export const DEFAULT_OG_IMAGE_PATH = "/og/default.jpg";
 export const DEFAULT_OG_IMAGE_ALT = "QoreDB SQL Editor";
-export const DEFAULT_OG_IMAGE_WIDTH = 1604;
-export const DEFAULT_OG_IMAGE_HEIGHT = 1004;
+export const DEFAULT_OG_IMAGE_WIDTH = 1200;
+export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 
 const OPEN_GRAPH_LOCALE_MAP: Record<AppLocale, string> = {
   fr: "fr_FR",
@@ -164,6 +164,8 @@ type BuildPageMetadataOptions = {
   title: string;
   description: string;
   imagePath?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageAlt?: string;
   type?: "website" | "article";
   noIndex?: boolean;
@@ -180,6 +182,8 @@ export function buildPageMetadata({
   title,
   description,
   imagePath = DEFAULT_OG_IMAGE_PATH,
+  imageWidth = DEFAULT_OG_IMAGE_WIDTH,
+  imageHeight = DEFAULT_OG_IMAGE_HEIGHT,
   imageAlt = DEFAULT_OG_IMAGE_ALT,
   type = "website",
   noIndex = false,
@@ -222,8 +226,8 @@ export function buildPageMetadata({
       images: [
         {
           url: imageUrl,
-          width: DEFAULT_OG_IMAGE_WIDTH,
-          height: DEFAULT_OG_IMAGE_HEIGHT,
+          width: imageWidth,
+          height: imageHeight,
           alt: imageAlt,
         },
       ],

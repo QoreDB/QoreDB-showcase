@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, TriangleAlert } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
@@ -173,7 +174,13 @@ function TierBadge({ tier }: { tier: FeaturePage["tier"] }) {
   );
 }
 
-export function FeaturePageClient({ slug }: { slug: string }) {
+export function FeaturePageClient({
+  slug,
+  film,
+}: {
+  slug: string;
+  film?: ReactNode;
+}) {
   const { t } = useTranslation();
   const params = useParams();
   const locale = params.locale as string;
@@ -225,7 +232,8 @@ export function FeaturePageClient({ slug }: { slug: string }) {
           </p>
         </header>
 
-        {feature.image && (
+        {film && <div className="mb-16">{film}</div>}
+        {!film && feature.image && (
           <figure className="mb-16 overflow-hidden rounded-2xl bg-[#0b0b0d] shadow-[0_40px_80px_-40px_color-mix(in_srgb,var(--q-accent)_45%,#000)]">
             <Image
               src={feature.image}

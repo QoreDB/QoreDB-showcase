@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { codeToHtml } from "shiki";
 import { getHeadingId } from "@/lib/blog-content";
+import { localizeInternalHref } from "@/lib/seo";
 import type {
   PortableTextCallout,
   PortableTextCodeBlock,
@@ -141,21 +142,6 @@ const components: PortableTextComponents = {
     youtube: YouTube,
     divider: () => <hr className="my-8 border-t border-(--q-border)" />,
   },
-  marks: {
-    link: ({ children, value }) => {
-      const href = value?.href || "";
-      const rel = !href.startsWith("/") ? "noreferrer noopener" : undefined;
-      return (
-        <Link
-          href={href}
-          rel={rel}
-          className="text-primary underline hover:text-primary/80 transition-colors"
-        >
-          {children}
-        </Link>
-      );
-    },
-  },
   block: {
     h1: ({ children }) => (
       <h1 className="text-4xl font-bold mt-12 mb-4 scroll-m-20">{children}</h1>
@@ -206,6 +192,35 @@ const components: PortableTextComponents = {
   },
 };
 
-export function RichTextRenderer({ content }: { content: PortableTextType }) {
-  return <PortableText value={content} components={components} />;
+function getMarks(locale: string): PortableTextComponents["marks"] {
+  return {
+    link: ({ children, value }) => {
+      const href = localizeInternalHref(value?.href || "", locale);
+      const rel = !href.startsWith("/") ? "noreferrer noopener" : undefined;
+      return (
+        <Link
+          href={href}
+          rel={rel}
+          className="text-primary underline hover:text-primary/80 transition-colors"
+        >
+          {children}
+        </Link>
+      );
+    },
+  };
+}
+
+export function RichTextRenderer({
+  content,
+  locale,
+}: {
+  content: PortableTextType;
+  locale: string;
+}) {
+  return (
+    <PortableText
+      value={content}
+      components={{ ...components, marks: getMarks(locale) }}
+    />
+  );
 }

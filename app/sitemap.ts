@@ -13,6 +13,7 @@ import {
 import { client } from "@/lib/sanity/client";
 import { SITEMAP_POSTS_QUERY } from "@/lib/sanity/queries";
 import {
+  DEFAULT_OG_IMAGE_PATH,
   getAbsoluteUrl,
   getLanguageAlternates,
   getLanguageAlternatesFromPaths,
@@ -92,7 +93,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ),
         },
         images: post.hasImage
-          ? [getAbsoluteUrl("/images/screenshots/query-screen.png")]
+          ? [getAbsoluteUrl(DEFAULT_OG_IMAGE_PATH)]
           : undefined,
       },
     ];

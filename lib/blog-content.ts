@@ -25,7 +25,7 @@ export function getPostPlainText(post: PostDocument) {
 }
 
 export function getPostExcerpt(post: PostDocument, maxLength = 190) {
-  const text = getPostPlainText(post);
+  const text = post.excerpt?.trim() || getPostPlainText(post);
   if (text.length <= maxLength) return text;
 
   const shortened = text.slice(0, maxLength + 1);
@@ -94,4 +94,12 @@ export function getArticleHeadings(content?: PortableText): ArticleHeading[] {
       },
     ];
   });
+}
+
+export function getProductCardIndex(content?: PortableText) {
+  const headings = (content ?? []).flatMap((block, index) =>
+    block._type === "block" && block.style === "h2" ? [index] : [],
+  );
+  if (headings.length < 3) return content?.length ?? 0;
+  return headings[Math.floor(headings.length / 2)];
 }

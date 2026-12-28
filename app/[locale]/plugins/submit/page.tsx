@@ -5,10 +5,8 @@ import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
 import { SubmissionForm } from "@/components/marketplace/submission-form";
-import TranslationsProvider from "@/components/TranslationsProvider";
+import { PageTranslations } from "@/components/PageTranslations";
 import { buildPageMetadata } from "@/lib/seo";
-
-const i18nNamespaces = ["common"];
 
 export async function generateMetadata({
   params,
@@ -31,14 +29,10 @@ export default async function PluginSubmitPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const { resources, t } = await getTranslation(locale, "common");
+  const { t } = await getTranslation(locale, "common");
 
   return (
-    <TranslationsProvider
-      namespaces={i18nNamespaces}
-      locale={locale}
-      resources={resources}
-    >
+    <PageTranslations locale={locale} keys={["marketplace"]}>
       <div className="min-h-screen bg-background text-foreground">
         <Header />
         <main
@@ -75,6 +69,6 @@ export default async function PluginSubmitPage({
         </main>
         <Footer />
       </div>
-    </TranslationsProvider>
+    </PageTranslations>
   );
 }

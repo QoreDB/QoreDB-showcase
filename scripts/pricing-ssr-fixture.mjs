@@ -60,6 +60,7 @@ export async function runPricingSSRFixtures() {
         locale: "en",
         initialProStripePrice: available ? "€321.00" : null,
         initialTeamSeatPrice: available ? "€123.00" : null,
+        teamMinSeats: 3,
       });
       assert.equal(
         html.includes('href="/en/pricing/team"'),
@@ -68,9 +69,10 @@ export async function runPricingSSRFixtures() {
       );
       assert.equal(
         [...html.matchAll(/<form\b/g)].length,
-        available ? 1 : 2,
-        "Unavailable Team adds its waitlist; Enterprise keeps its own form",
+        available ? 0 : 1,
+        "Only an unavailable Team shows a waitlist form",
       );
+      assert.ok(html.includes('href="mailto:'), "Enterprise links to contact");
       assert.ok(html.includes(copy.pricing_page.pro.billing));
       assert.ok(html.includes(copy.pricing_page.team.per_seat_note));
       assert.ok(

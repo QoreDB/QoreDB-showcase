@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { ConnectionCard } from "@/components/databases/ConnectionCard";
 import { JsonLd } from "@/components/JsonLd";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
@@ -44,6 +45,8 @@ export async function generateMetadata({
     pathname: `/databases/${slug}`,
     title: t("page.meta_title", { name: database.name }),
     description: t(`databases.${slug}.description`),
+    imagePath: `/og/databases/${slug}.jpg`,
+    imageAlt: t("page.title", { name: database.name }),
   });
 }
 
@@ -135,57 +138,60 @@ export default async function DatabasePage({ params }: { params: Params }) {
           </Link>
         </div>
 
-        <header className="q-page-header mb-14 !pt-6">
-          <div className="relative flex flex-wrap items-center gap-3 mb-5">
-            <span className="flex items-center justify-center w-14 h-14 rounded-lg bg-(--q-bg-1) border border-(--q-border) shrink-0">
-              <Image
-                src={database.image}
-                alt=""
-                width={32}
-                height={32}
-                sizes="32px"
-                className="h-8 w-8 object-contain"
-              />
-            </span>
-            <span className="inline-flex items-center rounded-sm px-2 py-1 text-xs font-medium bg-(--q-bg-1) text-(--q-text-2) border border-(--q-border)">
-              {t("page.core_badge")}
-            </span>
-            {database.officialListing && (
-              <a
-                href={database.officialListing}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-medium bg-(--q-accent)/10 text-(--q-accent) border border-(--q-accent)/30 hover:bg-(--q-accent)/15 transition-colors"
+        <header className="q-page-header mb-14 grid items-center gap-10 !pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14">
+          <div className="min-w-0">
+            <div className="relative flex flex-wrap items-center gap-3 mb-5">
+              <span className="flex items-center justify-center w-14 h-14 rounded-lg bg-(--q-bg-1) border border-(--q-border) shrink-0">
+                <Image
+                  src={database.image}
+                  alt=""
+                  width={32}
+                  height={32}
+                  sizes="32px"
+                  className="h-8 w-8 object-contain"
+                />
+              </span>
+              <span className="inline-flex items-center rounded-sm px-2 py-1 text-xs font-medium bg-(--q-bg-1) text-(--q-text-2) border border-(--q-border)">
+                {t("page.core_badge")}
+              </span>
+              {database.officialListing && (
+                <a
+                  href={database.officialListing}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-medium bg-(--q-accent)/10 text-(--q-accent) border border-(--q-accent)/30 hover:bg-(--q-accent)/15 transition-colors"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  {t("page.official_listing", { name })}
+                </a>
+              )}
+            </div>
+            <p className="relative text-sm font-medium text-(--q-accent) mb-3">
+              {tCommon(`database_strip.groups.${getDatabaseGroupKey(slug)}`)}
+            </p>
+            <h1 className="mb-5 max-w-4xl">{t("page.title", { name })}</h1>
+            <p className="max-w-3xl text-lg leading-relaxed text-(--q-text-1)">
+              {t(`${base}.description`)}
+            </p>
+            <div className="relative mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild>
+                <Link href={`/${locale}/download`}>
+                  {t("page.cta_download")}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-auto min-h-9 whitespace-normal py-2 text-left"
               >
-                <Check className="w-3.5 h-3.5" />
-                {t("page.official_listing", { name })}
-              </a>
-            )}
+                <Link href={docsHref(locale, database)}>
+                  {t("page.guide_link", { name })}
+                </Link>
+              </Button>
+            </div>
           </div>
-          <p className="relative text-sm font-medium text-(--q-accent) mb-3">
-            {tCommon(`database_strip.groups.${getDatabaseGroupKey(slug)}`)}
-          </p>
-          <h1 className="mb-5 max-w-4xl">{t("page.title", { name })}</h1>
-          <p className="max-w-3xl text-lg leading-relaxed text-(--q-text-1)">
-            {t(`${base}.description`)}
-          </p>
-          <div className="relative mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild>
-              <Link href={`/${locale}/download`}>
-                {t("page.cta_download")}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="h-auto min-h-9 whitespace-normal py-2 text-left"
-            >
-              <Link href={docsHref(locale, database)}>
-                {t("page.guide_link", { name })}
-              </Link>
-            </Button>
-          </div>
+          <ConnectionCard title={t("page.connection_title")} facts={facts} />
         </header>
 
         <section className="mb-14 max-w-3xl">
@@ -218,42 +224,19 @@ export default async function DatabasePage({ params }: { params: Params }) {
           </ul>
         </section>
 
-        <div className="mb-14 grid gap-10 lg:grid-cols-2">
-          <section>
-            <h2 className="text-2xl font-semibold mb-5 text-(--q-text-0)">
-              {t("page.connection_title")}
-            </h2>
-            <dl className="divide-y divide-(--q-border) border-y border-(--q-border)">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4"
-                >
-                  <dt className="text-sm text-(--q-text-2)">{fact.label}</dt>
-                  <dd
-                    className={`text-(--q-text-0) ${fact.mono ? "font-mono text-sm" : ""}`}
-                  >
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold mb-5 text-(--q-text-0)">
-              {t("page.shared_title", { name })}
-            </h2>
-            <ul className="space-y-3">
-              {shared.map((item) => (
-                <li key={item} className="flex gap-3 text-(--q-text-1)">
-                  <Check className="w-4 h-4 mt-1 text-(--q-accent) shrink-0" />
-                  <span className="leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
+        <section className="mb-14">
+          <h2 className="text-2xl font-semibold mb-5 text-(--q-text-0)">
+            {t("page.shared_title", { name })}
+          </h2>
+          <ul className="grid gap-x-10 gap-y-3 lg:grid-cols-2">
+            {shared.map((item) => (
+              <li key={item} className="flex gap-3 text-(--q-text-1)">
+                <Check className="w-4 h-4 mt-1 text-(--q-accent) shrink-0" />
+                <span className="leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {limits.length > 0 && (
           <section className="mb-14 max-w-3xl">

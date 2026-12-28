@@ -169,20 +169,6 @@
 .q-home-proofline > span:first-of-type {
   color: var(--q-text-0);
 }
-.q-home-hero-product {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--q-text-0) 14%, transparent),
-    0 40px 80px -30px color-mix(in srgb, var(--q-accent) 45%, #000),
-    0 18px 36px -18px #0008;
-}
-.q-home-hero-product img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .q-home > section,
 .q-home-workflow + .q-demo,
 .q-home-workflow + .q-home-workflow,
@@ -791,7 +777,7 @@
     margin-bottom: 20px;
   }
   .q-home h1 {
-    font-size: 52px;
+    font-size: clamp(40px, 12vw, 52px);
     margin-bottom: 22px;
   }
   .q-home h2,
@@ -806,17 +792,6 @@
   }
   .q-home-actions {
     gap: 18px;
-  }
-  /* Too small to read whole: zoom on the editor and the first result rows. */
-  .q-home-hero-product {
-    width: 100%;
-    aspect-ratio: 5 / 4;
-    border-radius: 10px;
-  }
-  .q-home-hero-product img {
-    width: 200%;
-    max-width: none;
-    margin: -10% 0 0 -35%;
   }
   .q-home-engines {
     padding-top: 16px;

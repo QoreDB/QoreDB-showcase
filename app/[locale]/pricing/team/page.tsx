@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { TeamPlanClient } from "@/components/pricing/team-plan-client";
 import { getIntlLocale, normalizeLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/seo";
@@ -42,12 +43,14 @@ export default async function TeamPricingPage({
   }
 
   return (
-    <TeamPlanClient
-      locale={normalizedLocale}
-      unitAmount={pricing.unitAmount}
-      currency={pricing.currency}
-      minSeats={TEAM_MIN_SEATS}
-      intlLocale={getIntlLocale(normalizedLocale)}
-    />
+    <PageTranslations locale={normalizedLocale} keys={["pricing_page"]}>
+      <TeamPlanClient
+        locale={normalizedLocale}
+        unitAmount={pricing.unitAmount}
+        currency={pricing.currency}
+        minSeats={TEAM_MIN_SEATS}
+        intlLocale={getIntlLocale(normalizedLocale)}
+      />
+    </PageTranslations>
   );
 }

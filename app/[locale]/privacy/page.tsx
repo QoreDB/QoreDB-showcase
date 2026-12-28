@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { buildPageMetadata } from "@/lib/seo";
 import { PrivacyPageClient } from "./privacy-page-client";
 
@@ -19,6 +20,16 @@ export async function generateMetadata({
   });
 }
 
-export default function PrivacyPage() {
-  return <PrivacyPageClient />;
+export default async function PrivacyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  return (
+    <PageTranslations locale={locale} keys={["privacy_page"]}>
+      <PrivacyPageClient />
+    </PageTranslations>
+  );
 }

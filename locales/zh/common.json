@@ -1,33 +1,81 @@
 {
   "home": {
     "demo": {
-      "title": "从查询到结果。",
-      "silent": "无声视频",
-      "posterAlt": "QoreDB 查询编辑器，在演示用 SQLite 数据库上显示一条 JOIN 查询及其结果。",
-      "play": "观看演示",
+      "title": "QoreDB 视频演示",
+      "play": "播放视频",
       "loading": "正在加载视频…",
       "error": "无法加载视频。",
       "retry": "重试",
       "open": "打开视频",
-      "transcript": "阅读操作步骤",
-      "steps": [
-        "打开“Atelier / demo”连接，然后打开“atelier”数据库及其六张表。",
-        "打开 customers 表并滚动浏览各行：公司、联系人、邮箱、国家、套餐和席位数。",
-        "打开 SQL 编辑器，编写一条关联 customers 与 orders 的查询：按客户统计已付款订单数和收入，降序排列，限制 50 条。",
-        "执行查询。表格在几毫秒内显示 50 行；滚动浏览结果。"
-      ]
+      "films": {
+        "query": {
+          "label": "查询",
+          "alt": "在 QoreDB 中编写并运行 SQL 查询。",
+          "steps": [
+            "浏览 customers 表",
+            "借助自动补全编写 JOIN",
+            "运行查询并查看结果"
+          ]
+        },
+        "sandbox": {
+          "label": "沙盒",
+          "alt": "在 QoreDB 沙盒中编辑单元格，然后检查更改。",
+          "steps": [
+            "开启沙盒",
+            "在表格中修改三个联系人",
+            "检查待处理的更改",
+            "对比旧值和新值"
+          ]
+        },
+        "production": {
+          "label": "生产环境",
+          "alt": "在生产环境执行 DELETE 之前，QoreDB 要求确认。",
+          "steps": [
+            "在生产数据库上编写 DELETE",
+            "QoreDB 要求输入数据库名称",
+            "取消：不会执行任何操作"
+          ]
+        },
+        "schema": {
+          "label": "结构",
+          "alt": "QoreDB 中的数据表及其关系图。",
+          "steps": [
+            "打开数据库结构",
+            "将鼠标悬停在表上查看其关系",
+            "点击 orders 打开其数据行"
+          ]
+        }
+      }
     },
     "download": "下载 QoreDB",
     "hero": {
-      "eyebrow": "桌面客户端 · SQL + NoSQL",
+      "eyebrow": "桌面客户端 · Core 开源",
       "title": [
-        "你的数据库，",
-        "一个工作空间"
+        "SQL 与 NoSQL。",
+        "一个数据库客户端。"
       ],
-      "description": "在精心设计的界面中探索、查询和编辑数据，始终掌握每一步操作。",
+      "description": "浏览数据表、编写查询、编辑数据，生产环境有保护措施。",
       "explore": "查看产品",
       "free": "Core 免费",
-      "alt": "QoreDB 的 SQL 编辑器、查询结果表格和 SQLite 连接。"
+      "alt": "QoreDB 的 SQL 编辑器、查询结果表格和 SQLite 连接。",
+      "demo": {
+        "label": "Sandbox 模式互动演示",
+        "pending_one": "{{count}} 项待处理更改",
+        "pending_other": "{{count}} 项待处理更改",
+        "development": "开发",
+        "production": "生产",
+        "environment": "环境",
+        "script": "迁移脚本",
+        "empty": "编辑任意单元格，SQL 会显示在这里。",
+        "apply": "应用",
+        "discard": "放弃更改",
+        "prod_warning": "您即将把更改应用到生产数据库。",
+        "confirm_label": "输入 APPLY 以确认：",
+        "cancel": "取消",
+        "applied": "更改已应用。",
+        "hint": "修改一个单元格，然后切换到生产环境。",
+        "cell": "{{column}}，第 {{row}} 行"
+      }
     },
     "compatibility": {
       "link": "查看全部兼容性",
@@ -37,39 +85,39 @@
       "title": "功能",
       "explore": {
         "label": "探索与查询",
-        "title": "浏览表，查询数据。",
-        "description": "浏览表格，编写查询，检查结果。连接与数据，都在同一个工作空间。",
+        "title": "浏览数据表，运行查询。",
+        "description": "数据表格、SQL 编辑器和连接都在同一个窗口中。",
         "link": "浏览文档",
         "alt": "QoreDB 数据表格，包含表导航、列和搜索功能。"
       },
       "sandbox": {
         "label": "准备与检查",
-        "title": "先看清更改，再决定执行。",
-        "description": "通过 Pro 沙盒在本地准备修改。先检查待处理操作，再生成 SQL，并决定是否应用。",
+        "title": "应用之前，先检查更改。",
+        "description": "在 Pro 沙盒中，更改只保存在本地。检查更改列表和生成的 SQL，然后再应用。",
         "link": "了解沙盒",
         "alt": "QoreDB 沙盒，显示修改过的单元格和待处理操作面板。"
       },
       "safety": {
         "label": "有保护的操作",
-        "title": "关键时刻，停下来确认。",
-        "description": "生产环境值得格外谨慎。内置保护会在执行前明确提示敏感操作。",
+        "title": "操作生产环境之前，需要确认。",
+        "description": "在标记为生产环境的连接上，执行 DELETE 之前，QoreDB 会要求输入数据库名称。",
         "link": "了解保护机制",
         "alt": "QoreDB“Confirm Production Operation”对话框：生产数据库警告，以及在执行 DELETE 前输入数据库名称的输入框。"
       }
     },
     "mcp": {
-      "title": "你的上下文，也能交给智能体。",
-      "description": "将兼容 MCP 的工具连接到你明确授权的数据库连接。在只读会话中探索结构、查询数据。",
+      "title": "让 AI 智能体访问你的数据库。",
+      "description": "MCP 客户端以只读方式读取结构，并查询你授权的连接。",
       "link": "配置 MCP 服务器",
       "access": {
         "title": "明确授权",
-        "description": "由你选择公开哪些连接。查询限制与审计日志持续生效。"
+        "description": "由你选择公开哪些连接。查询有限制，并会记录日志。"
       },
       "local": {
         "title": "本地优先",
-        "description": "客户端在你的电脑上工作。可选服务可能与其提供方通信。"
+        "description": "MCP 服务器在你的电脑上运行。"
       },
-      "note": "Pro 内置 AI 为可选功能。外部助手可能根据配置将结果发送给其提供方。",
+      "note": "根据其配置，你的助手可能会将结果发送给其提供方。",
       "clients": "适用于",
       "example": {
         "label": "与智能体的对话示例",
@@ -97,14 +145,14 @@
       }
     },
     "faq": {
-      "title": "你可能想了解。",
+      "title": "常见问题",
       "start": {
         "question": "可以免费开始吗？",
         "answer": "可以。Core 免费提供，支持 macOS、Windows 和 Linux。无需购买 Pro，即可连接数据库并使用编辑器和数据表格。"
       },
       "privacy": {
         "question": "我的数据会发送到哪里？",
-        "answer": "QoreDB 从你的电脑连接数据库。可选 AI 功能或外部助手可能根据配置将上下文发送给其提供方。本地优先不意味着所有使用场景都完全离线。"
+        "answer": "QoreDB 从你的电脑连接数据库。如果启用 AI 或外部助手，可能会根据你的设置向其提供方发送上下文。"
       },
       "license": {
         "question": "Core 和 Pro 有什么区别？",
@@ -179,7 +227,7 @@
   },
   "changelog": {
     "title": "变更日志",
-    "subtitle": "及时了解 QoreDB 的最新更改和改进。",
+    "subtitle": "每个版本的更新内容。",
     "no_releases": "未找到发行说明。",
     "read_more": "了解更多",
     "show_less": "显示较少",
@@ -734,13 +782,13 @@
   "pricing_page": {
     "badge": "开放核心",
     "title": "选择适合您工作流程的计划",
-    "subtitle": "Core 免费使用。Pro 一次购买。Team 为每位成员提供 Pro。",
+    "subtitle": "Core 免费。Pro 一次性付款。Team 按席位按年付费。",
     "checkout_error": "现在无法启动 Stripe Checkout。",
     "faq_title": "常见问题",
     "core": {
       "title": "Core",
       "tagline": "个人 & 探索",
-      "description": "QoreDB 的完整开源基础。",
+      "description": "浏览、查询和编辑数据库。开源。",
       "price": "免费",
       "badge": "主要选择",
       "cta": "免费下载",
@@ -763,24 +811,32 @@
         "notebooks": "SQL 与 Markdown 笔记本，支持参数和图表",
         "migrations": "Migrations Manager：受版本管理的 .sql 文件、影响分析和命令行"
       },
-      "billing": "免费，无需订阅"
+      "billing": "无需订阅",
+      "highlights": [
+        "PostgreSQL、MySQL、MongoDB、Redis 及其他引擎",
+        "SQL 编辑器、数据表格和笔记本",
+        "ER 图和结构管理",
+        "受版本管理的 SQL 迁移",
+        "SSH 隧道、加密凭证库和生产环境保护",
+        "只读 MCP 服务器"
+      ]
     },
     "pro": {
       "title": "Pro",
       "tagline": "为您的专业工作而设",
-      "description": "对于要求苛刻的开发人员来说是自然的升级。",
+      "description": "准备、对比和控制你的更改。",
       "price": "€49",
       "badge": "一次性付款",
       "cta": "购买 QoreDB 专业版",
       "student_note": "学生？联系我们。",
       "features": {
-        "everything_core": "一切尽在核心",
-        "sandbox": "具有迁移生成的沙箱模式",
+        "everything_core": "包含 Core 的全部功能",
+        "sandbox": "可生成迁移的沙盒模式",
         "time_travel": "Time Travel：行历史、版本 diff 和回滚 SQL",
-        "visual_diff": "视觉数据差异（表格比较）",
+        "visual_diff": "可视化数据对比（表对比）",
         "audit_advanced": "高级审核日志（无限制、可过滤、可导出）",
         "profiling": "性能告警: 识别性能退化和潜在 N+1 模式，设置错误和慢查询阈值。",
-        "ai": "AI 助手（BYOK：OpenAI / Anthropic / Ollama）",
+        "ai": "AI 助手和 Q 智能体：使用自己的 API 密钥或本地运行（Qore AI Local）",
         "export_advanced": "高级导出（XLSX、Parquet）",
         "security_rules": "自定义安全规则",
         "library_advanced": "高级查询库",
@@ -796,12 +852,20 @@
         "data_generator": "测试数据生成器"
       },
       "individual_use": "个人使用许可证。",
-      "billing": "一次性付款 · 个人许可"
+      "billing": "一次性付款 · 个人许可",
+      "highlights": [
+        "沙盒和生成的迁移",
+        "结构与数据对比",
+        "行历史和查询回放",
+        "AI 助手，使用自己的密钥或本地运行",
+        "列脱敏和完整审计日志",
+        "性能告警和索引建议"
+      ]
     },
     "team": {
       "title": "Team",
       "tagline": "面向团队的 Pro",
-      "description": "为整个团队提供 Pro 功能，按席位管理。",
+      "description": "每位成员都能使用 Pro，统一管理席位，只需一张发票。",
       "price": "€99",
       "badge": "按席位",
       "cta": "购买",
@@ -911,7 +975,17 @@
             "a": "Pro 是个人永久买断许可证；Team 是面向企业的按席位年付订阅，包含自助席位管理、重新分配、集中开票和优先支持。"
           }
         ]
-      }
+      },
+      "highlights": [
+        "每人一个许可证，可重新分配",
+        "可分享的邀请链接",
+        "席位管理页面",
+        "一张年度发票，支持欧盟增值税",
+        "随时增减席位",
+        "优先支持"
+      ],
+      "setup_title": "为团队配置",
+      "setup_subtitle": "从购买到首次连接，无需安装控制台。"
     },
     "faq": {
       "open_core_why": {
@@ -952,11 +1026,12 @@
         "managed_ai": "托管 AI（即将推出）",
         "custom_contract": "定制合同与计费"
       }
-    }
+    },
+    "details_title": "全部功能"
   },
   "pricing_comparison": {
-    "title": "诚实的价格对比",
-    "subtitle": "相同的日常使用，截然不同的总成本。看看 3 年后的对比。",
+    "title": "QoreDB Pro 与 DBeaver、TablePlus 对比",
+    "subtitle": "一个许可证 3 年的费用，包含更新。",
     "tco_label": "含更新的 {{years}} 年总计",
     "lifetime_perk": "之后终身 0 €",
     "note": "价格为各官方网站的标价（美元，不含税），于 2026 年 11 月核实。DBeaver PRO Lite 年度方案，TablePlus Basic 单设备授权。",
@@ -1398,7 +1473,8 @@
     "try_adjusting": "尝试调整您的过滤器或搜索词。",
     "previous": "上一页",
     "next": "下一页",
-    "empty": "暂无文章。"
+    "empty": "暂无文章。",
+    "rss": "通过 RSS 订阅"
   },
   "blog_post": {
     "back_to_blog": "返回博客",
@@ -1413,7 +1489,18 @@
     "copied": "已复制！",
     "copy_link": "复制链接",
     "copy_code": "复制代码",
-    "code_copied": "代码已复制"
+    "code_copied": "代码已复制",
+    "product": {
+      "title": "QoreDB，本地 SQL 与 NoSQL 客户端",
+      "body": "适用于 macOS、Windows 和 Linux 的桌面应用。Core 免费且开源。",
+      "download": "下载",
+      "kinds": {
+        "database": "数据库",
+        "feature": "功能",
+        "compare": "对比",
+        "doc": "文档"
+      }
+    }
   },
   "docs": {
     "navigation_label": "浏览文档",
@@ -1565,6 +1652,7 @@
   },
   "features_pages": {
     "federation": {
+      "meta_title": "跨 PostgreSQL、MySQL 与 MongoDB 的 SQL JOIN",
       "eyebrow": "Data Tools · 跨库联邦查询",
       "title": "跨库联邦查询",
       "subtitle": "用一条 SQL 查询在多个数据库之间执行 JOIN，无需导出 CSV，也无需搭建数据仓库。",
@@ -1617,6 +1705,7 @@
       }
     },
     "time-travel": {
+      "meta_title": "数据变更历史与回滚 SQL",
       "eyebrow": "Data Tools · 数据时光机",
       "title": "数据时光机（Time-Travel）",
       "subtitle": "数据的“git blame”：谁在何时改了什么，以及用于回退的 SQL。",
@@ -1669,6 +1758,7 @@
       }
     },
     "query-replay": {
+      "meta_title": "迁移后重放 SQL 查询",
       "eyebrow": "Data Tools · Query Replay Lab",
       "title": "Query Replay Lab",
       "subtitle": "录制你真正在运行的查询，在迁移之后回放整个集合。报告会告诉你什么坏了、什么变了、什么变慢了。",
@@ -1726,6 +1816,7 @@
       }
     },
     "data-contracts": {
+      "meta_title": "用 YAML 编写 SQL 数据质量测试",
       "eyebrow": "Data Quality · 数据契约",
       "title": "数据契约（Data Contracts）",
       "subtitle": "声明式的数据质量断言，用 YAML 编写，并以 SQL 在你的表上执行。",
@@ -1777,6 +1868,7 @@
       }
     },
     "instant-api": {
+      "meta_title": "将 SQL 查询变成 REST API",
       "eyebrow": "Integration · Instant Data API",
       "title": "Instant Data API",
       "subtitle": "把一条带参数的 SQL 查询变成本机上的只读 REST 接口，大约一分钟即可完成。",
@@ -1833,6 +1925,7 @@
       }
     },
     "sandbox": {
+      "meta_title": "修改数据库前先查看 SQL",
       "eyebrow": "Data Tools · Sandbox 模式",
       "title": "Sandbox 模式",
       "subtitle": "把你在数据表格中的编辑暂存在本地，读一遍它们生成的 SQL，然后应用它们：：或者丢弃，继续干别的。",
@@ -1887,6 +1980,7 @@
       }
     },
     "migrations": {
+      "meta_title": "在 Git 中管理版本化 SQL 迁移",
       "eyebrow": "Schema · Migrations Manager",
       "title": "Migrations Manager",
       "subtitle": "把带版本的 .sql 迁移放进你的代码仓库，从应用或终端应用与回滚，并把已应用状态记录在数据库自身之中。",
@@ -1958,6 +2052,7 @@
       }
     },
     "notebooks": {
+      "meta_title": "数据库 SQL 与 Markdown 笔记本",
       "eyebrow": "Analysis · Notebooks",
       "title": "数据库笔记本（Notebooks）",
       "subtitle": "可执行的文档，把 SQL 与 Markdown 混合起来，针对一个活动连接运行；保存为一个纯文件，你的团队可以在 pull request 里评审。",
@@ -2021,6 +2116,7 @@
       }
     },
     "production-safety": {
+      "meta_title": "防止在生产环境执行危险 SQL",
       "eyebrow": "Safety · 生产环境防护栏",
       "title": "生产环境防护栏",
       "subtitle": "把一个连接标记为生产环境，QoreDB 就会在每条语句执行前读懂它：：用的是真正的 SQL 解析器，而不是模式匹配。",
@@ -2082,6 +2178,7 @@
       }
     },
     "plugins": {
+      "meta_title": "SQL 客户端的 WebAssembly 插件",
       "eyebrow": "Extensibility · 插件系统",
       "title": "插件（Plugins）",
       "subtitle": "用以沙箱化 WebAssembly 运行的插件扩展 QoreDB：能力由你逐项授予，且无需重启即可撤销。",

@@ -4,6 +4,7 @@ import { DownloadSection } from "@/components/download/download-section";
 import { NextSteps } from "@/components/download/next-steps";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
+import { PageTranslations } from "@/components/PageTranslations";
 import { DownloadProvider } from "@/contexts/DownloadProvider";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -26,15 +27,23 @@ export async function generateMetadata({
   });
 }
 
-export default function DownloadPage() {
+export default async function DownloadPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
   return (
     <div className="min-h-screen bg-(--q-bg-0) text-(--q-text-0)">
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <DownloadProvider>
-          <DownloadSection />
-        </DownloadProvider>
-        <NextSteps />
+        <PageTranslations locale={locale} keys={["download"]}>
+          <DownloadProvider>
+            <DownloadSection />
+          </DownloadProvider>
+          <NextSteps />
+        </PageTranslations>
       </main>
       <Footer />
     </div>

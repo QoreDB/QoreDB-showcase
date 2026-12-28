@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "build:search": "tsx scripts/build-search-index.ts",
     "build:images": "tsx scripts/generate-image-variants.ts",
+    "build:og": "tsx scripts/generate-og-images.ts",
     "build:stats": "tsx scripts/fetch-stats.ts",
     "export:subscribers": "tsx scripts/export-subscribers.ts",
     "translate:posts": "tsx --env-file=.env --env-file=.env.local scripts/translate-posts.ts",
@@ -18,7 +19,8 @@
     "lint:fix": "biome check --fix .",
     "format": "biome format --write .",
     "test:license": "tsx --test lib/license/generate.test.ts",
-    "test:translation": "tsx --test lib/blog-translation/webhook.test.ts"
+    "test:translation": "tsx --test lib/blog-translation/*.test.ts",
+    "test:unit": "tsx --test lib/*.test.ts lib/**/*.test.ts scripts/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.11.0",

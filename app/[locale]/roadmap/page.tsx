@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { buildPageMetadata } from "@/lib/seo";
 import { RoadmapPageClient } from "./roadmap-page-client";
 
@@ -19,6 +20,16 @@ export async function generateMetadata({
   });
 }
 
-export default function RoadmapPage() {
-  return <RoadmapPageClient />;
+export default async function RoadmapPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  return (
+    <PageTranslations locale={locale} keys={["roadmap_page"]}>
+      <RoadmapPageClient />
+    </PageTranslations>
+  );
 }

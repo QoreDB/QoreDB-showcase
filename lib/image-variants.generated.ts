@@ -497,6 +497,34 @@ export const IMAGE_VARIANTS: Record<string, number[]> = {
     1200,
     1600
   ],
+  "/images/films/production.webp": [
+    384,
+    640,
+    828,
+    1200,
+    1600
+  ],
+  "/images/films/query.webp": [
+    384,
+    640,
+    828,
+    1200,
+    1600
+  ],
+  "/images/films/sandbox.webp": [
+    384,
+    640,
+    828,
+    1200,
+    1600
+  ],
+  "/images/films/schema.webp": [
+    384,
+    640,
+    828,
+    1200,
+    1600
+  ],
   "/images/illustrations/brain.png": [
     384
   ],

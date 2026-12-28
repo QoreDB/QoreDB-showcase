@@ -4,6 +4,7 @@ import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
 import { OssProgramForm } from "@/components/oss/oss-program-form";
+import { PageTranslations } from "@/components/PageTranslations";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -93,7 +94,9 @@ export default async function OssProgramPage({
             <h2 className="text-xl font-bold mb-4">
               {t("oss_program.form_title")}
             </h2>
-            <OssProgramForm />
+            <PageTranslations locale={locale} keys={["oss_program"]}>
+              <OssProgramForm />
+            </PageTranslations>
           </section>
 
           <p className="mt-6 text-xs text-(--q-text-2) text-center">

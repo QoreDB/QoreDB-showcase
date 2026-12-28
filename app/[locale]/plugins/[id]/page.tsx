@@ -17,7 +17,7 @@ import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
 import { ManifestDetail } from "@/components/marketplace/manifest-detail";
-import TranslationsProvider from "@/components/TranslationsProvider";
+import { PageTranslations } from "@/components/PageTranslations";
 import {
   findPlugin,
   findVersion,
@@ -26,8 +26,6 @@ import {
   RegistryUnavailableError,
 } from "@/lib/marketplace/registry";
 import { buildPageMetadata } from "@/lib/seo";
-
-const i18nNamespaces = ["common"];
 
 export const revalidate = 3600;
 
@@ -92,7 +90,7 @@ export default async function PluginDetailPage({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { locale, id } = await params;
-  const { resources, t } = await getTranslation(locale, "common");
+  const { t } = await getTranslation(locale, "common");
   if (!isValidPluginId(id)) notFound();
 
   let plugin: Awaited<ReturnType<typeof findPlugin>>;
@@ -101,11 +99,7 @@ export default async function PluginDetailPage({
   } catch (error) {
     if (error instanceof RegistryUnavailableError) {
       return (
-        <TranslationsProvider
-          namespaces={i18nNamespaces}
-          locale={locale}
-          resources={resources}
-        >
+        <PageTranslations locale={locale} keys={["marketplace"]}>
           <div className="min-h-screen bg-background">
             <Header />
             <main
@@ -121,7 +115,7 @@ export default async function PluginDetailPage({
             </main>
             <Footer />
           </div>
-        </TranslationsProvider>
+        </PageTranslations>
       );
     }
     throw error;
@@ -137,11 +131,7 @@ export default async function PluginDetailPage({
     : Puzzle;
 
   return (
-    <TranslationsProvider
-      namespaces={i18nNamespaces}
-      locale={locale}
-      resources={resources}
-    >
+    <PageTranslations locale={locale} keys={["marketplace"]}>
       <div className="min-h-screen bg-background text-foreground">
         <Header />
         <main
@@ -255,6 +245,6 @@ export default async function PluginDetailPage({
         </main>
         <Footer />
       </div>
-    </TranslationsProvider>
+    </PageTranslations>
   );
 }

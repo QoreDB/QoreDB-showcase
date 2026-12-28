@@ -1,5 +1,11 @@
 import { defineQuery } from "next-sanity";
 
+// Translations published before excerpts were translated still carry the French one.
+const EXCERPT = `"excerpt": select(
+    language == "en" && excerpt in *[_type == "post" && language != "en"].excerpt => null,
+    excerpt
+  )`;
+
 export const POSTS_QUERY =
   defineQuery(`*[_type == "post" && defined(slug.current) && (!defined(language) && $language == 'fr' || language == $language)] | order(publishedAt desc) {
   _id,
@@ -8,6 +14,7 @@ export const POSTS_QUERY =
   publishedAt,
   _updatedAt,
   mainImage,
+  ${EXCERPT},
   "plainText": pt::text(body),
   "author": author->{name, image},
   "categories": categories[]->{title}
@@ -21,6 +28,7 @@ export const LATEST_POSTS_QUERY =
   publishedAt,
   _updatedAt,
   mainImage,
+  ${EXCERPT},
   "plainText": pt::text(body),
   "author": author->{name, image},
   "categories": categories[]->{title}
@@ -34,7 +42,9 @@ export const POST_QUERY =
   publishedAt,
   _updatedAt,
   mainImage,
+  seoTitle,
   body,
+  ${EXCERPT},
   "plainText": pt::text(body),
   "author": author->{name, image, bio},
   "categories": categories[]->{title},
@@ -44,9 +54,39 @@ export const POST_QUERY =
     slug,
     publishedAt,
     mainImage,
+    ${EXCERPT},
     "plainText": pt::text(body),
     "categories": categories[]->{title},
   }
+}`);
+
+export const RSS_POSTS_QUERY =
+  defineQuery(`*[_type == "post" && defined(slug.current) && (!defined(language) && $language == 'fr' || language == $language)] | order(publishedAt desc)[0...30] {
+  _id,
+  title,
+  slug,
+  publishedAt,
+  ${EXCERPT},
+  "plainText": pt::text(body)
+}`);
+
+export const POST_INDEX_QUERY =
+  defineQuery(`*[_type == "post" && defined(slug.current) && (!defined(language) && $language == 'fr' || language == $language)] {
+  _id,
+  title,
+  slug,
+  publishedAt,
+  "category": categories[0]->title
+}`);
+
+export const POSTS_BY_ID_QUERY = defineQuery(`*[_id in $ids] {
+  _id,
+  title,
+  slug,
+  publishedAt,
+  ${EXCERPT},
+  "plainText": pt::text(body),
+  "categories": categories[]->{title}
 }`);
 
 export const CATEGORIES_QUERY = defineQuery(
@@ -94,6 +134,7 @@ export const getFilteredPostsQuery = (sort?: string) => {
         publishedAt,
         _updatedAt,
         mainImage,
+        ${EXCERPT},
         "plainText": pt::text(body),
         "author": author->{name, image},
         "categories": categories[]->{title}

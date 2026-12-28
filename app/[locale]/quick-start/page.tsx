@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { buildPageMetadata } from "@/lib/seo";
 import { QuickStartPageClient } from "./quick-start-page-client";
 
@@ -19,6 +20,16 @@ export async function generateMetadata({
   });
 }
 
-export default function QuickStartPage() {
-  return <QuickStartPageClient />;
+export default async function QuickStartPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  return (
+    <PageTranslations locale={locale} keys={["quick_start_page"]}>
+      <QuickStartPageClient />
+    </PageTranslations>
+  );
 }

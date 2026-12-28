@@ -1,5 +1,6 @@
-import { ArrowDown } from "lucide-react";
+import { Rss } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { ArticleCard } from "@/components/blog/ArticleCard";
 import { BlogFilters } from "@/components/blog/BlogFilters";
@@ -35,6 +36,7 @@ export async function generateMetadata({
     title: t("metadata.blog_title"),
     description: t("metadata.blog_description"),
     noIndex: blogLocale !== locale,
+    rssPath: `/${locale}/blog/rss.xml`,
   });
 }
 
@@ -76,7 +78,11 @@ export default async function BlogIndexPage({
   const blogLocale = await resolveBlogLocale(locale);
 
   const [categories, { posts, total }] = await Promise.all([
-    client.fetch<Array<{ _id: string; title: string }>>(CATEGORIES_QUERY),
+    client.fetch<Array<{ _id: string; title: string }>>(
+      CATEGORIES_QUERY,
+      {},
+      { next: { revalidate: 3600 } },
+    ),
     client.fetch<{ posts: PostDocument[]; total: number }>(
       getFilteredPostsQuery(sort),
       {
@@ -86,6 +92,7 @@ export default async function BlogIndexPage({
         start,
         end,
       },
+      { next: { revalidate: 300 } },
     ),
   ]);
 
@@ -94,7 +101,6 @@ export default async function BlogIndexPage({
     page === 1 && !q && category === "all" && sort === "date-desc";
   const featuredPost = isEditorialView ? posts[0] : undefined;
   const archivePosts = featuredPost ? posts.slice(1) : posts;
-  const hasDiscoveryFilters = !isEditorialView;
 
   const filterTranslations = {
     search: t("blog_page.search_placeholder"),
@@ -125,48 +131,31 @@ export default async function BlogIndexPage({
         className="flex-1 pb-20 pt-28 sm:pt-32"
       >
         <div className="q-container">
-          <header className="grid items-end gap-8 border-b border-(--q-border) pb-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:pb-12">
+          <header className="flex flex-wrap items-end justify-between gap-5 pb-8">
             <div className="max-w-3xl">
               <p className="mb-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-(--q-accent-strong)">
                 {t("blog_page.eyebrow")}
               </p>
-              <h1 className="text-5xl font-bold tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+              <h1 className="text-4xl font-bold tracking-[-0.045em] sm:text-5xl lg:text-6xl">
                 {t("blog_page.title")}
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-(--q-text-1) sm:text-xl">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-(--q-text-1) sm:text-lg">
                 {t("blog_page.subtitle")}
               </p>
             </div>
 
-            <div className="flex items-end justify-between gap-6 border-l-2 border-(--q-accent) pl-5 lg:block">
-              <div>
-                <p className="font-mono text-3xl font-semibold tracking-tight text-(--q-text-0)">
-                  {total}
-                </p>
-                <p className="mt-1 text-sm text-(--q-text-2)">
-                  {t(
-                    hasDiscoveryFilters
-                      ? "blog_page.matching_articles"
-                      : "blog_page.published_articles",
-                  )}
-                </p>
-              </div>
-              <ArrowDown className="size-5 text-(--q-text-2) lg:mt-8" />
-            </div>
+            <Link
+              href={`/${locale}/blog/rss.xml`}
+              prefetch={false}
+              className="inline-flex w-fit items-center gap-2 text-sm font-medium text-(--q-text-1) transition-colors hover:text-(--q-text-0)"
+            >
+              <Rss className="size-4" />
+              {t("blog_page.rss")}
+            </Link>
           </header>
 
-          <div className="mt-8">
-            <BlogFilters
-              categories={categories}
-              currentCategory={category}
-              currentSearch={q}
-              currentSort={sort}
-              translations={filterTranslations}
-            />
-          </div>
-
           {featuredPost && (
-            <section className="mt-12" aria-labelledby="featured-article-title">
+            <section aria-labelledby="featured-article-title">
               <h2 id="featured-article-title" className="sr-only">
                 {t("blog_page.featured")}
               </h2>
@@ -179,7 +168,10 @@ export default async function BlogIndexPage({
             </section>
           )}
 
-          <section className="mt-14" aria-labelledby="articles-heading">
+          <section
+            className={featuredPost ? "mt-14" : undefined}
+            aria-labelledby="articles-heading"
+          >
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-(--q-border) pb-5">
               <div>
                 <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-(--q-text-2)">
@@ -197,15 +189,24 @@ export default async function BlogIndexPage({
               </p>
             </div>
 
+            <div className="mb-7">
+              <BlogFilters
+                categories={categories}
+                currentCategory={category}
+                currentSearch={q}
+                currentSort={sort}
+                translations={filterTranslations}
+              />
+            </div>
+
             {archivePosts.length > 0 ? (
               <div className="grid gap-6 md:grid-cols-2">
-                {archivePosts.map((post, index) => (
+                {archivePosts.map((post) => (
                   <ArticleCard
                     key={post._id ?? post.slug.current}
                     post={post}
                     locale={locale}
                     compact
-                    priority={hasDiscoveryFilters && index < 2}
                   />
                 ))}
               </div>

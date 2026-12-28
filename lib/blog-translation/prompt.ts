@@ -11,6 +11,8 @@ const SYSTEM_PROMPT = `You translate technical blog articles about QoreDB, a des
 The input is a JSON object holding the article segments. Return the same structure in English:
 - title: sentence case, like "Indexes in QoreDB: showing what the engine actually exposes".
 - slug: a short English URL slug in lowercase kebab case, ASCII only, at most eight words, derived from the English title.
+- excerpt: the summary shown on cards and in search results, at most 155 characters. Return an empty string when the input is empty.
+- seoTitle: the title shown in search results, at most 60 characters. Return an empty string when the input is empty.
 - blocks: one entry per input block, same key. Each block is a sentence or paragraph split into spans that are concatenated with no separator; the split follows formatting marks. Return exactly as many spans as the input block, in the same order, so the concatenation reads as natural English. Keep the leading and trailing spaces at span boundaries. A span whose marks include "code" is code: return it unchanged.
 - callouts, images: same keys, translated text, alt and caption. Keep an empty string empty.
 - code: same keys. Translate only the French comments; every other character of the code stays identical, and the number of lines does not change.

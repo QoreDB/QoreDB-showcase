@@ -9,6 +9,7 @@ import {
 import { getIntlLocale } from "@/lib/locale";
 import { urlForImage } from "@/lib/sanity/image";
 import type { PostDocument } from "@/types/posts";
+import { ArticleCover } from "./ArticleCover";
 
 export function FeaturedArticle({
   post,
@@ -33,19 +34,10 @@ export function FeaturedArticle({
       <Link
         href={`/${locale}/blog/${post.slug.current}`}
         prefetch={false}
-        className="group grid lg:grid-cols-[1.18fr_0.82fr]"
+        className="group grid lg:grid-cols-[1.3fr_0.7fr]"
       >
-        <div className="relative aspect-[16/10] min-h-72 overflow-hidden border-b border-(--q-border) bg-(--q-bg-2) lg:aspect-auto lg:min-h-[430px] lg:border-r lg:border-b-0">
-          {post.mainImage && (
-            <Image
-              src={urlForImage(post.mainImage).url()}
-              alt={post.title || "Article QoreDB"}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-          )}
+        <div className="hidden overflow-hidden border-l border-(--q-border) lg:order-last lg:block">
+          <ArticleCover post={post} category={category} large />
         </div>
 
         <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-10">

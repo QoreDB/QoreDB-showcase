@@ -43,13 +43,12 @@ export default async function ChangelogPage({
         tabIndex={-1}
         className="flex-grow container relative mx-auto px-4 pt-32 pb-20 z-10"
       >
-        <div className="max-w-5xl mx-auto space-y-12">
-          {/* Header */}
-          <div className="text-center space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+        <div className="max-w-4xl mx-auto space-y-10">
+          <div className="space-y-3">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
               {t("changelog.title", "Changelog")}
             </h1>
-            <p className="text-xl text-(--q-text-1) max-w-2xl mx-auto">
+            <p className="text-xl text-(--q-text-1) max-w-2xl">
               {t(
                 "changelog.subtitle",
                 "Stay up to date with the latest changes and improvements to QoreDB.",
@@ -57,7 +56,6 @@ export default async function ChangelogPage({
             </p>
           </div>
 
-          {/* Releases List */}
           <ReleaseList initialReleases={releases} />
         </div>
       </main>

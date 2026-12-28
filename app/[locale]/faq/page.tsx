@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { JsonLd } from "@/components/JsonLd";
+import { PageTranslations } from "@/components/PageTranslations";
 import { FAQ_ITEMS, faqAnswerToPlainText } from "@/lib/faq";
 import { normalizeLocale } from "@/lib/locale";
 import { buildPageMetadata, getLocalizedUrl } from "@/lib/seo";
@@ -49,7 +50,9 @@ export default async function FAQPage({
   return (
     <>
       <JsonLd id={`faq-jsonld-${normalizedLocale}`} data={structuredData} />
-      <FAQPageClient />
+      <PageTranslations locale={normalizedLocale} keys={["faq_page"]}>
+        <FAQPageClient />
+      </PageTranslations>
     </>
   );
 }

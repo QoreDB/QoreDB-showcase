@@ -13,7 +13,7 @@ interface ReleaseListProps {
 
 export function ReleaseList({ initialReleases }: ReleaseListProps) {
   const { t } = useTranslation();
-  const [visibleCount, setVisibleCount] = useState(2);
+  const [visibleCount, setVisibleCount] = useState(4);
   const releases = initialReleases.slice(0, visibleCount);
   const latestId = initialReleases.find(
     (release) => !release.prerelease && !release.draft,
@@ -21,17 +21,16 @@ export function ReleaseList({ initialReleases }: ReleaseListProps) {
   const hasMore = visibleCount < initialReleases.length;
 
   const handleLoadMore = () => {
-    setVisibleCount((prev) => prev + 3);
+    setVisibleCount((prev) => prev + 4);
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {releases.length > 0 ? (
-        releases.map((release, index) => (
+        releases.map((release) => (
           <ReleaseCard
             key={release.id}
             release={release}
-            index={index}
             isLatest={release.id === latestId}
           />
         ))

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { TeamJoinClient } from "@/components/team/join-client";
 import { normalizeLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/seo";
@@ -32,6 +33,11 @@ export default async function TeamJoinPage({
   const { locale } = await params;
   const { token } = await searchParams;
   return (
-    <TeamJoinClient locale={normalizeLocale(locale)} token={token ?? null} />
+    <PageTranslations
+      locale={locale}
+      keys={["team_seats", "pricing_page.core.cta"]}
+    >
+      <TeamJoinClient locale={normalizeLocale(locale)} token={token ?? null} />
+    </PageTranslations>
   );
 }

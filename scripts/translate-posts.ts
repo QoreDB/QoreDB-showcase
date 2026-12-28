@@ -75,7 +75,7 @@ function save(
 
 async function pendingPosts(ids?: string[]) {
   const posts = await sanity.fetch<SourcePost[]>(
-    `*[${PENDING_FILTER}] | order(publishedAt asc){_id, title, body}`,
+    `*[${PENDING_FILTER}] | order(publishedAt asc){_id, title, excerpt, seoTitle, body}`,
   );
   const done = new Set(loadSaved().map((item) => item.frId));
   return posts.filter(

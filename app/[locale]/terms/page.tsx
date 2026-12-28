@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { buildPageMetadata } from "@/lib/seo";
 import { TermsPageClient } from "./terms-page-client";
 
@@ -19,6 +20,16 @@ export async function generateMetadata({
   });
 }
 
-export default function TermsPage() {
-  return <TermsPageClient />;
+export default async function TermsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  return (
+    <PageTranslations locale={locale} keys={["terms_page"]}>
+      <TermsPageClient />
+    </PageTranslations>
+  );
 }

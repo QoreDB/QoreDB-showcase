@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { Button } from "@/components/ui/button";
 import { getSocialStats } from "@/lib/github";
+import { HeroDemo, type HeroDemoLabels } from "./hero-demo";
+import "./hero-demo.css";
 
 export async function Hero({ locale }: { locale: string }) {
   const [{ t }, socialStats] = await Promise.all([
@@ -10,6 +11,10 @@ export async function Hero({ locale }: { locale: string }) {
     getSocialStats(),
   ]);
   const title = t("home.hero.title", { returnObjects: true }) as string[];
+  const demo = t("home.hero.demo", {
+    returnObjects: true,
+    skipInterpolation: true,
+  }) as HeroDemoLabels;
 
   return (
     <section className="q-home-hero q-container" aria-labelledby="home-title">
@@ -58,17 +63,10 @@ export async function Hero({ locale }: { locale: string }) {
           <span>Apache-2.0</span>
         </a>
       </div>
-      <figure className="q-home-hero-product">
-        <Image
-          src="/images/showcase-v2/query-workspace-dark.webp"
-          alt={t("home.hero.alt")}
-          width={2880}
-          height={1800}
-          sizes="(max-width: 760px) 100vw, (max-width: 1150px) 50vw, (max-width: 1416px) 60vw, 784px"
-          priority
-          fetchPriority="high"
-        />
-      </figure>
+      <div className="min-w-0">
+        <HeroDemo labels={demo} />
+        <p className="q-hero-demo-note">{demo.hint}</p>
+      </div>
     </section>
   );
 }

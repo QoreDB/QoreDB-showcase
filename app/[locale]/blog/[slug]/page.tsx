@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { ArticleCard } from "@/components/blog/ArticleCard";
 import { ArticleNavigation } from "@/components/blog/ArticleNavigation";
+import { ArticleProductCard } from "@/components/blog/ArticleProductCard";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { RichTextRenderer } from "@/components/blog/RichTextRenderer";
 import { TableOfContents } from "@/components/blog/TableOfContents";
@@ -18,9 +19,11 @@ import {
   getArticleHeadings,
   getPostExcerpt,
   getPostReadingTime,
+  getProductCardIndex,
 } from "@/lib/blog-content";
+import { resolveProductLinks } from "@/lib/blog-product-links";
 import { type AppLocale, getIntlLocale, isSupportedLocale } from "@/lib/locale";
-import { resolveBlogLocale } from "@/lib/sanity/blog";
+import { getRelatedPosts, resolveBlogLocale } from "@/lib/sanity/blog";
 import { client } from "@/lib/sanity/client";
 import { urlForImage } from "@/lib/sanity/image";
 import {
@@ -28,11 +31,21 @@ import {
   POST_QUERY,
   POST_TRANSLATIONS_QUERY,
 } from "@/lib/sanity/queries";
-import { buildPageMetadata, getAbsoluteUrl, getLocalizedUrl } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  DEFAULT_OG_IMAGE_PATH,
+  getAbsoluteUrl,
+  getLocalizedUrl,
+} from "@/lib/seo";
 import type { PostDocument, PostTranslation } from "@/types/posts";
 import { ShareButtons } from "./share-buttons";
 
 export const revalidate = 3600;
+
+// Empty on purpose: articles are rendered on first visit, then cached.
+export function generateStaticParams() {
+  return [];
+}
 
 function getPostDescription(post: PostDocument) {
   return getPostExcerpt(post, 180) || post.title || "QoreDB blog";
@@ -65,16 +78,18 @@ export async function generateMetadata({
   const { t } = await getTranslation(locale, "common");
   const blogLocale = await resolveBlogLocale(locale);
   let contentLanguage = blogLocale;
-  let post = await client.fetch<PostDocument | null>(POST_QUERY, {
-    slug,
-    language: blogLocale,
-  });
+  let post = await client.fetch<PostDocument | null>(
+    POST_QUERY,
+    { slug, language: blogLocale },
+    { next: { revalidate: 3600 } },
+  );
 
   if (!post && blogLocale !== "en") {
-    post = await client.fetch<PostDocument | null>(POST_QUERY, {
-      slug,
-      language: "en",
-    });
+    post = await client.fetch<PostDocument | null>(
+      POST_QUERY,
+      { slug, language: "en" },
+      { next: { revalidate: 3600 } },
+    );
     contentLanguage = "en";
   }
 
@@ -92,10 +107,10 @@ export async function generateMetadata({
     locale,
     pathname: `/blog/${slug}`,
     alternatePaths: await getAlternatePaths(slug),
-    title: `${post.title} - ${t("metadata.blog_title")}`,
+    title: post.seoTitle || post.title || t("metadata.blog_title"),
     description: getPostDescription(post),
     imagePath: post.mainImage
-      ? urlForImage(post.mainImage).width(1600).height(900).url()
+      ? urlForImage(post.mainImage).width(1200).height(630).url()
       : undefined,
     imageAlt: post.title ?? "QoreDB blog post",
     type: "article",
@@ -139,10 +154,11 @@ export default async function BlogPostPage({
     ? await client.fetch<{
         previous: PostDocument | null;
         next: PostDocument | null;
-      }>(ADJACENT_POSTS_QUERY, {
-        publishedAt: post.publishedAt,
-        language: contentLanguage,
-      })
+      }>(
+        ADJACENT_POSTS_QUERY,
+        { publishedAt: post.publishedAt, language: contentLanguage },
+        { next: { revalidate: 3600 } },
+      )
     : { previous: null, next: null };
 
   const readingTime = getPostReadingTime(post);
@@ -153,6 +169,12 @@ export default async function BlogPostPage({
       ? post.categories[0].title
       : undefined;
   const author = post.author && "name" in post.author ? post.author : undefined;
+  const [productLinks, relatedPosts] = await Promise.all([
+    resolveProductLinks(post, category, locale),
+    getRelatedPosts(post, category, contentLanguage),
+  ]);
+  const body = post.body ?? [];
+  const cardIndex = getProductCardIndex(body);
   const wasUpdated = Boolean(
     post._updatedAt &&
       post.publishedAt &&
@@ -169,7 +191,7 @@ export default async function BlogPostPage({
     mainEntityOfPage: articleUrl,
     image: post.mainImage
       ? [urlForImage(post.mainImage).width(1600).height(900).url()]
-      : [getAbsoluteUrl("/images/screenshots/query-screen.png")],
+      : [getAbsoluteUrl(DEFAULT_OG_IMAGE_PATH)],
     datePublished: post.publishedAt ?? undefined,
     dateModified: post._updatedAt ?? post.publishedAt ?? undefined,
     author: author?.name ? { "@type": "Person", name: author.name } : undefined,
@@ -275,23 +297,7 @@ export default async function BlogPostPage({
             </div>
           </header>
 
-          {post.mainImage && (
-            <div className="container mx-auto max-w-6xl px-5 sm:px-6">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-(--q-border) bg-(--q-bg-1)">
-                <Image
-                  src={urlForImage(post.mainImage).url()}
-                  alt={post.title || "Article QoreDB"}
-                  fill
-                  priority
-                  fetchPriority="high"
-                  sizes="(max-width: 1200px) 100vw, 1152px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="container mx-auto mt-14 grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-center lg:gap-14">
+          <div className="container mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-center lg:gap-14">
             <TableOfContents
               headings={headings}
               label={t("blog_post.table_of_contents")}
@@ -299,7 +305,15 @@ export default async function BlogPostPage({
 
             <div id="article-body" className="min-w-0">
               <div className="prose prose-lg dark:prose-invert max-w-none">
-                <RichTextRenderer content={post.body ?? []} />
+                <RichTextRenderer
+                  content={body.slice(0, cardIndex)}
+                  locale={locale}
+                />
+                <ArticleProductCard links={productLinks} locale={locale} />
+                <RichTextRenderer
+                  content={body.slice(cardIndex)}
+                  locale={locale}
+                />
               </div>
 
               <NewsletterCard locale={locale} source="blog-post" />
@@ -319,7 +333,7 @@ export default async function BlogPostPage({
           </div>
         </article>
 
-        {post.related && post.related.length > 0 && (
+        {relatedPosts.length > 0 && (
           <section className="container mx-auto mt-20 max-w-6xl border-t border-(--q-border) px-5 pt-12 sm:px-6">
             <div className="mb-7 flex items-end justify-between gap-6">
               <div>
@@ -332,15 +346,13 @@ export default async function BlogPostPage({
               </div>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {post.related
-                .filter((relatedPost) => relatedPost && "slug" in relatedPost)
-                .map((relatedPost) => (
-                  <ArticleCard
-                    key={relatedPost._id}
-                    post={relatedPost}
-                    locale={locale}
-                  />
-                ))}
+              {relatedPosts.map((relatedPost) => (
+                <ArticleCard
+                  key={relatedPost._id}
+                  post={relatedPost}
+                  locale={locale}
+                />
+              ))}
             </div>
           </section>
         )}

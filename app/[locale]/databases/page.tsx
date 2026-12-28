@@ -22,6 +22,8 @@ export async function generateMetadata({
     pathname: "/databases",
     title: t("index.meta_title"),
     description: t("index.subtitle", { count: DATABASE_COUNT }),
+    imagePath: "/og/databases.jpg",
+    imageAlt: t("index.meta_title"),
   });
 }
 

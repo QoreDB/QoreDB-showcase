@@ -136,6 +136,8 @@ export interface PostDocument {
   categories?: CategoryRef[];
   publishedAt?: string | null;
   body?: PortableText;
+  excerpt?: string | null;
+  seoTitle?: string | null;
   plainText?: string;
   related?: Array<SanityReference | PostDocument>;
 }

@@ -1,34 +1,82 @@
 {
   "home": {
     "demo": {
-      "title": "Dalla query ai risultati.",
-      "silent": "Senza audio",
-      "posterAlt": "Editor di query QoreDB con una query JOIN e i suoi risultati, su un database SQLite dimostrativo.",
-      "play": "Guarda la demo",
+      "title": "QoreDB in video",
+      "play": "Avvia il video",
       "loading": "Caricamento del video…",
       "error": "Impossibile caricare il video.",
       "retry": "Riprova",
       "open": "Apri il video",
-      "transcript": "Leggi i passaggi",
-      "steps": [
-        "Aprire la connessione «Atelier / demo», poi il database «atelier» con le sue sei tabelle.",
-        "Aprire la tabella customers e scorrere le righe: azienda, contatto, e-mail, paese, piano e postazioni.",
-        "Aprire l’editor SQL e scrivere una query che unisce customers e orders: numero di ordini pagati e ricavi per cliente, in ordine decrescente, limitata a 50.",
-        "Eseguirla. La griglia mostra 50 righe in pochi millisecondi; scorrere i risultati."
-      ]
+      "films": {
+        "query": {
+          "label": "Query",
+          "alt": "Scrittura ed esecuzione di una query SQL in QoreDB.",
+          "steps": [
+            "Sfogliare la tabella customers",
+            "Scrivere la JOIN con l’autocompletamento",
+            "Eseguire la query e leggere i risultati"
+          ]
+        },
+        "sandbox": {
+          "label": "Sandbox",
+          "alt": "Modifica di celle nella sandbox di QoreDB e rilettura delle modifiche.",
+          "steps": [
+            "Attivare la sandbox",
+            "Modificare tre contatti nella griglia",
+            "Rileggere le modifiche in sospeso",
+            "Confrontare il vecchio e il nuovo valore"
+          ]
+        },
+        "production": {
+          "label": "Produzione",
+          "alt": "Conferma richiesta da QoreDB prima di un DELETE in produzione.",
+          "steps": [
+            "Scrivere un DELETE sul database di produzione",
+            "QoreDB chiede il nome del database",
+            "Annullare: non viene eseguito nulla"
+          ]
+        },
+        "schema": {
+          "label": "Schema",
+          "alt": "Diagramma delle tabelle e delle loro relazioni in QoreDB.",
+          "steps": [
+            "Aprire lo schema del database",
+            "Passare su una tabella per vederne le relazioni",
+            "Fare clic su orders per aprirne le righe"
+          ]
+        }
+      }
     },
     "download": "Scarica QoreDB",
     "hero": {
-      "eyebrow": "Client desktop · SQL + NoSQL",
+      "eyebrow": "Client desktop · Core open source",
       "title": [
-        "I tuoi database.",
-        "Un unico",
-        "spazio"
+        "SQL e NoSQL.",
+        "Un solo client",
+        "per i database."
       ],
-      "description": "Esplora, interroga e modifica i dati in un’interfaccia pensata per mantenere il controllo.",
+      "description": "Sfoglia le tabelle, scrivi query e modifica i dati, con protezioni in produzione.",
       "explore": "Scopri il prodotto",
       "free": "Core gratuito",
-      "alt": "Editor SQL di QoreDB, tabella dei risultati e connessione SQLite."
+      "alt": "Editor SQL di QoreDB, tabella dei risultati e connessione SQLite.",
+      "demo": {
+        "label": "Demo interattiva della modalità Sandbox",
+        "pending_one": "{{count}} modifica in sospeso",
+        "pending_other": "{{count}} modifiche in sospeso",
+        "development": "Sviluppo",
+        "production": "Produzione",
+        "environment": "Ambiente",
+        "script": "Script di migrazione",
+        "empty": "Modifica una cella: l'SQL compare qui.",
+        "apply": "Applica",
+        "discard": "Annulla le modifiche",
+        "prod_warning": "Stai per applicare modifiche a un database di PRODUZIONE.",
+        "confirm_label": "Digita APPLY per confermare:",
+        "cancel": "Annulla",
+        "applied": "Modifiche applicate.",
+        "hint": "Cambia una cella, poi passa in produzione.",
+        "cell": "{{column}}, riga {{row}}"
+      }
     },
     "compatibility": {
       "link": "Tutte le compatibilità",
@@ -38,39 +86,39 @@
       "title": "Funzionalità",
       "explore": {
         "label": "Esplorare e interrogare",
-        "title": "Esplora le tabelle. Interroga i dati.",
-        "description": "Sfoglia una tabella, scrivi una query, esamina i risultati. Le connessioni e i dati condividono lo stesso spazio.",
+        "title": "Sfoglia le tabelle, esegui le query.",
+        "description": "La griglia, l’editor SQL e le connessioni sono nella stessa finestra.",
         "link": "Esplora la documentazione",
         "alt": "Griglia di QoreDB con navigazione tra tabelle, colonne e ricerca."
       },
       "sandbox": {
         "label": "Preparare e verificare",
-        "title": "Le modifiche. Prima delle conseguenze.",
-        "description": "Prepara le modifiche localmente con la sandbox Pro. Controlla le operazioni in sospeso prima di generare SQL e decidere se applicarlo.",
+        "title": "Rileggi le modifiche prima di applicarle.",
+        "description": "Nella sandbox Pro le modifiche restano in locale. Rileggi l’elenco e l’SQL generato, poi applichi.",
         "link": "Scopri la sandbox",
         "alt": "Sandbox QoreDB con celle modificate e pannello delle operazioni in sospeso."
       },
       "safety": {
         "label": "Lavorare con protezioni",
-        "title": "Una pausa al momento giusto.",
-        "description": "Un ambiente di produzione merita tutta la tua attenzione. Le protezioni integrate rendono esplicite le operazioni delicate prima dell’esecuzione.",
+        "title": "Una conferma prima di toccare la produzione.",
+        "description": "Su una connessione contrassegnata come produzione, QoreDB chiede di digitare il nome del database prima di eseguire un DELETE.",
         "link": "Comprendi le protezioni",
         "alt": "Finestra di dialogo QoreDB «Confirm Production Operation»: avviso di database di produzione e campo in cui digitare il nome del database prima di eseguire un DELETE."
       }
     },
     "mcp": {
-      "title": "Il tuo contesto. Anche per gli agenti.",
-      "description": "Collega gli strumenti compatibili con MCP alle connessioni che autorizzi. Esplorano gli schemi e interrogano i dati in sessioni di sola lettura.",
+      "title": "Apri i tuoi database agli agenti IA.",
+      "description": "Un client MCP legge lo schema e interroga le connessioni che autorizzi, in sola lettura.",
       "link": "Configura il server MCP",
       "access": {
         "title": "Accesso esplicito",
-        "description": "Scegli tu quali connessioni esporre. I limiti delle query e la registrazione restano attivi."
+        "description": "Scegli tu quali connessioni esporre. Le query sono limitate e registrate."
       },
       "local": {
         "title": "Local-first",
-        "description": "Il client lavora dal tuo computer. I servizi opzionali possono comunicare con i rispettivi fornitori."
+        "description": "Il server MCP gira sul tuo computer."
       },
-      "note": "L’IA integrata in Pro è opzionale. Gli assistenti esterni possono inviare risultati al fornitore in base alla configurazione.",
+      "note": "A seconda della configurazione, il tuo assistente può inviare i risultati al suo fornitore.",
       "clients": "Funziona con",
       "example": {
         "label": "Esempio di scambio con un agente",
@@ -98,14 +146,14 @@
       }
     },
     "faq": {
-      "title": "Le domande giuste.",
+      "title": "Domande frequenti",
       "start": {
         "question": "Posso iniziare gratuitamente?",
         "answer": "Sì. Core è gratuito e disponibile per macOS, Windows e Linux. Puoi collegare i database e usare editor e griglia senza acquistare Pro."
       },
       "privacy": {
         "question": "Dove vengono inviati i miei dati?",
-        "answer": "QoreDB si collega ai database dal tuo computer. Le funzioni IA opzionali o gli assistenti esterni possono inviare contesto al fornitore secondo la configurazione. Local-first non significa che ogni utilizzo resti offline."
+        "answer": "QoreDB si collega ai database dal tuo computer. Se attivi l’IA o un assistente esterno, il contesto può essere inviato al suo fornitore, secondo le tue impostazioni."
       },
       "license": {
         "question": "Qual è la differenza tra Core e Pro?",
@@ -180,7 +228,7 @@
   },
   "changelog": {
     "title": "Registro delle modifiche",
-    "subtitle": "Rimani aggiornato con le ultime modifiche e miglioramenti a QoreDB.",
+    "subtitle": "Le novità di ogni versione.",
     "no_releases": "Nessuna nota di rilascio trovata.",
     "read_more": "Leggi di più",
     "show_less": "Mostra meno",
@@ -735,13 +783,13 @@
   "pricing_page": {
     "badge": "Nucleo aperto",
     "title": "Scegli il piano adatto al tuo flusso di lavoro",
-    "subtitle": "Core è gratis. Pro si acquista una volta sola. Team porta Pro a ogni membro del team.",
+    "subtitle": "Core è gratis. Pro si paga una volta. Team si paga per postazione, ogni anno.",
     "checkout_error": "Impossibile avviare Stripe Checkout in questo momento.",
     "faq_title": "Domande frequenti",
     "core": {
       "title": "Core",
       "tagline": "Solo & esplorazione",
-      "description": "La base open source completa di QoreDB.",
+      "description": "Per esplorare, interrogare e modificare i database. Open source.",
       "price": "Gratuito",
       "badge": "Scelta principale",
       "cta": "Scarica gratuitamente",
@@ -764,24 +812,32 @@
         "notebooks": "Notebook SQL e Markdown, con parametri e grafici",
         "migrations": "Migrations Manager: file .sql versionati, analisi d'impatto e riga di comando"
       },
-      "billing": "Gratis, senza abbonamento"
+      "billing": "Senza abbonamento",
+      "highlights": [
+        "PostgreSQL, MySQL, MongoDB, Redis e gli altri motori",
+        "Editor SQL, griglia dati e notebook",
+        "Diagramma ER e gestione dello schema",
+        "Migrazioni SQL versionate",
+        "Tunnel SSH, archivio cifrato e protezioni in produzione",
+        "Server MCP in sola lettura"
+      ]
     },
     "pro": {
       "title": "Pro",
       "tagline": "Per il tuo lavoro professionale",
-      "description": "L'aggiornamento naturale per gli sviluppatori esigenti.",
+      "description": "Per preparare, confrontare e controllare le modifiche.",
       "price": "49 €",
       "badge": "Pagamento una tantum",
       "cta": "Acquista QoreDB Pro",
       "student_note": "Studente? Mettiti in contatto.",
       "features": {
-        "everything_core": "Tutto nel nucleo",
-        "sandbox": "Modalità sandbox con generazione della migrazione",
+        "everything_core": "Tutto ciò che c’è in Core",
+        "sandbox": "Modalità Sandbox con generazione di migrazioni",
         "time_travel": "Time Travel: cronologia delle righe, diff di versioni e SQL di rollback",
-        "visual_diff": "Differenza dati visivi (confronto tabelle)",
+        "visual_diff": "Diff visivo dei dati (confronto tabelle)",
         "audit_advanced": "Log di controllo avanzato (illimitato, filtrabile, esportabile)",
         "profiling": "Avvisi sulle prestazioni: Individua regressioni e possibili pattern N+1. Imposta soglie per errori e query lente.",
-        "ai": "Assistente AI (BYOK: OpenAI / Anthropic / Ollama)",
+        "ai": "Assistente IA e agente Q: con la tua chiave API o in locale (Qore AI Local)",
         "export_advanced": "Esportazioni avanzate (XLSX, Parquet)",
         "security_rules": "Regole di sicurezza personalizzate",
         "library_advanced": "Libreria di query avanzate",
@@ -797,12 +853,20 @@
         "data_generator": "Generatore di dati di test"
       },
       "individual_use": "Licenza per uso individuale.",
-      "billing": "Pagamento unico · licenza individuale"
+      "billing": "Pagamento unico · licenza individuale",
+      "highlights": [
+        "Sandbox e migrazioni generate",
+        "Confronto di schemi e dati",
+        "Cronologia delle righe e replay delle query",
+        "Assistente IA, con la tua chiave o in locale",
+        "Mascheramento colonne e audit completo",
+        "Avvisi sulle prestazioni e indici suggeriti"
+      ]
     },
     "team": {
       "title": "Team",
       "tagline": "Pro per i tuoi team",
-      "description": "Le funzioni Pro per tutto il team, gestite per postazione.",
+      "description": "Pro per ogni membro, con gestione delle postazioni e un’unica fattura.",
       "price": "99 €",
       "badge": "Per postazione",
       "cta": "Acquista",
@@ -912,7 +976,17 @@
             "a": "Pro è una licenza perpetua individuale. Team è un abbonamento annuale per postazione per aziende, con gestione self-service, riassegnazione, fatturazione centralizzata e supporto prioritario."
           }
         ]
-      }
+      },
+      "highlights": [
+        "Una licenza per persona, riassegnabile",
+        "Un link di invito da condividere",
+        "Una pagina per gestire le postazioni",
+        "Una fattura annuale, con IVA UE",
+        "Postazioni aggiunte o rimosse in qualsiasi momento",
+        "Supporto prioritario"
+      ],
+      "setup_title": "Attivare un team",
+      "setup_subtitle": "Dall’acquisto alla prima connessione, senza console da installare."
     },
     "faq": {
       "open_core_why": {
@@ -953,11 +1027,12 @@
         "managed_ai": "IA gestita (in arrivo)",
         "custom_contract": "Contratto e fatturazione su misura"
       }
-    }
+    },
+    "details_title": "Tutte le funzionalità"
   },
   "pricing_comparison": {
-    "title": "Un confronto onesto sui prezzi",
-    "subtitle": "Stesso uso quotidiano, costo totale molto diverso. Guarda il risultato dopo 3 anni.",
+    "title": "QoreDB Pro rispetto a DBeaver e TablePlus",
+    "subtitle": "Costo di una licenza in 3 anni, aggiornamenti inclusi.",
     "tco_label": "{{years}} anni con aggiornamenti",
     "lifetime_perk": "Poi 0 € a vita",
     "note": "Prezzi indicati sui siti ufficiali, in dollari USA, tasse escluse, verificati a novembre 2026. Piano annuale DBeaver PRO Lite e licenza TablePlus Basic per 1 dispositivo.",
@@ -1399,7 +1474,8 @@
     "try_adjusting": "Prova a modificare i filtri o la ricerca.",
     "previous": "Precedente",
     "next": "Successivo",
-    "empty": "Nessun articolo ancora."
+    "empty": "Nessun articolo ancora.",
+    "rss": "Iscriviti via RSS"
   },
   "blog_post": {
     "back_to_blog": "Torna al blog",
@@ -1414,7 +1490,18 @@
     "copied": "Copiato!",
     "copy_link": "Copia collegamento",
     "copy_code": "Copia il codice",
-    "code_copied": "Codice copiato"
+    "code_copied": "Codice copiato",
+    "product": {
+      "title": "QoreDB, un client SQL e NoSQL locale",
+      "body": "Un'applicazione desktop per macOS, Windows e Linux. Core è gratuito e open source.",
+      "download": "Scarica",
+      "kinds": {
+        "database": "Database",
+        "feature": "Funzionalità",
+        "compare": "Confronto",
+        "doc": "Documentazione"
+      }
+    }
   },
   "docs": {
     "navigation_label": "Esplora la documentazione",
@@ -1566,6 +1653,7 @@
   },
   "features_pages": {
     "federation": {
+      "meta_title": "JOIN SQL tra PostgreSQL, MySQL e MongoDB",
       "eyebrow": "Data Tools · Federazione tra database",
       "title": "Federazione tra database",
       "subtitle": "Esegui una query SQL con JOIN tra più database, senza esportare CSV né allestire un data warehouse.",
@@ -1618,6 +1706,7 @@
       }
     },
     "time-travel": {
+      "meta_title": "Cronologia dei dati e SQL di rollback",
       "eyebrow": "Data Tools · Data Time-Travel",
       "title": "Data Time-Travel",
       "subtitle": "Un «git blame» per i tuoi dati: chi ha cambiato cosa, quando, e l'SQL per tornare indietro.",
@@ -1670,6 +1759,7 @@
       }
     },
     "query-replay": {
+      "meta_title": "Rieseguire le query SQL dopo una migrazione",
       "eyebrow": "Data Tools · Query Replay Lab",
       "title": "Query Replay Lab",
       "subtitle": "Registra le query che esegui davvero, poi riesegui il set dopo una migrazione. Il report dice cosa si è rotto, cosa è cambiato e cosa è rallentato.",
@@ -1727,6 +1817,7 @@
       }
     },
     "data-contracts": {
+      "meta_title": "Test di qualità dei dati SQL in YAML",
       "eyebrow": "Data Quality · Data Contracts",
       "title": "Data Contracts",
       "subtitle": "Asserzioni di qualità dei dati dichiarative, scritte in YAML ed eseguite come SQL sulle tue tabelle.",
@@ -1778,6 +1869,7 @@
       }
     },
     "instant-api": {
+      "meta_title": "Creare un'API REST da una query SQL",
       "eyebrow": "Integration · Instant Data API",
       "title": "Instant Data API",
       "subtitle": "Trasforma una query SQL parametrizzata in un endpoint REST in sola lettura sulla tua macchina, in circa un minuto.",
@@ -1834,6 +1926,7 @@
       }
     },
     "sandbox": {
+      "meta_title": "Vedere l'SQL prima di modificare un database",
       "eyebrow": "Data Tools · Modalità Sandbox",
       "title": "Modalità Sandbox",
       "subtitle": "Trattieni localmente le modifiche fatte nella griglia, leggi l'SQL che producono, poi applicale, oppure scartale e vai avanti.",
@@ -1888,6 +1981,7 @@
       }
     },
     "migrations": {
+      "meta_title": "Migrazioni SQL versionate in Git",
       "eyebrow": "Schema · Migrations Manager",
       "title": "Migrations Manager",
       "subtitle": "Migrazioni .sql versionate nel tuo repository, applicate e annullate dall'applicazione o da un terminale, con lo stato applicato tracciato nel database stesso.",
@@ -1959,6 +2053,7 @@
       }
     },
     "notebooks": {
+      "meta_title": "Notebook SQL e Markdown per database",
       "eyebrow": "Analysis · Notebooks",
       "title": "Notebook per database",
       "subtitle": "Documenti eseguibili che mescolano SQL e Markdown su una connessione attiva, salvati come un semplice file che il tuo team può rivedere in una pull request.",
@@ -2022,6 +2117,7 @@
       }
     },
     "production-safety": {
+      "meta_title": "Evitare query SQL pericolose in produzione",
       "eyebrow": "Safety · Barriere di produzione",
       "title": "Barriere di produzione",
       "subtitle": "Contrassegna una connessione come produzione e QoreDB legge ogni istruzione prima che venga eseguita, con un vero parser SQL e non con un confronto di pattern.",
@@ -2083,6 +2179,7 @@
       }
     },
     "plugins": {
+      "meta_title": "Plugin WebAssembly per un client SQL",
       "eyebrow": "Extensibility · Sistema di plugin",
       "title": "Plugin",
       "subtitle": "Estendi QoreDB con plugin che girano come WebAssembly in un sandbox, con capacità che concedi una a una e puoi revocare senza riavviare.",

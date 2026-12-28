@@ -6,8 +6,8 @@ import { dir } from "i18next";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 import { useTranslation as initTranslations } from "@/app/[locale]/i18n";
+import { PageTranslations } from "@/components/PageTranslations";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
-import TranslationsProvider from "@/components/TranslationsProvider";
 import { isSupportedLocale, SUPPORTED_LOCALES } from "@/lib/locale";
 import {
   DEFAULT_OG_IMAGE_PATH,
@@ -103,18 +103,13 @@ export default async function RootLayout({
 }>) {
   const { locale } = await params;
   if (!isSupportedLocale(locale)) notFound();
-  const { resources } = await initTranslations(locale, "common");
 
   return (
     <html lang={locale} dir={dir(locale)} suppressHydrationWarning>
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
       >
-        <TranslationsProvider
-          namespaces={["common"]}
-          locale={locale}
-          resources={resources}
-        >
+        <PageTranslations locale={locale}>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -124,7 +119,7 @@ export default async function RootLayout({
             {children}
             <SiteAnalytics />
           </ThemeProvider>
-        </TranslationsProvider>
+        </PageTranslations>
         {process.env.NODE_ENV === "development" && <Agentation />}
       </body>
     </html>

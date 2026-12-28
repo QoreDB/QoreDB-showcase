@@ -111,6 +111,8 @@ export async function publishTranslation(
     _type: "post",
     language: "en",
     title: translation.title,
+    excerpt: translation.excerpt || undefined,
+    seoTitle: translation.seoTitle || undefined,
     slug: { _type: "slug", current: slug },
     body: applyTranslation(
       original.body,

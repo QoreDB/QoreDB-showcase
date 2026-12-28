@@ -309,7 +309,7 @@ async function checkHome(page, locale, requests) {
       .filter(
         (animation) => animation.effect.getTiming().iterations === Infinity,
       ).length;
-    const image = main.querySelector("figure img");
+    const image = main.querySelector(".q-hero-demo");
     let imageVisible = 0;
     if (image) {
       let top = Math.max(0, image.getBoundingClientRect().top),
@@ -393,7 +393,7 @@ try {
           right:
             innerWidth -
             document
-              .querySelector(".q-home-hero-product")
+              .querySelector(".q-hero-demo")
               .getBoundingClientRect().right,
         }));
         assert.ok(
@@ -653,7 +653,7 @@ try {
       return element.duration;
     });
     assert.ok(
-      duration >= 20 && duration <= 30,
+      duration >= 15 && duration <= 30,
       `Real clip duration: ${duration}s`,
     );
     await page.waitForFunction(
@@ -662,14 +662,25 @@ try {
     assert.ok(
       await video.evaluate((element) => element.paused && !element.loop),
     );
-    await page.click(".q-demo-transcript summary");
-    assert.ok(
-      await page.$eval(".q-demo-transcript", (element) => element.open),
+    const steps = await page.$$(".q-demo-steps button");
+    assert.equal(steps.length, en.home.demo.films.query.steps.length);
+    await steps[1].click();
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelectorAll(".q-demo-steps button")[1]
+          .getAttribute("aria-current") === "step",
     );
-    assert.equal(
-      await page.$$eval(".q-demo-transcript li", (elements) => elements.length),
-      4,
-    );
+    const films = await page.$$(".q-demo-films button");
+    assert.equal(films.length, Object.keys(en.home.demo.films).length);
+    await films[2].click();
+    await page.waitForFunction(() => {
+      const element = document.querySelector(".q-demo-video");
+      return (
+        element.currentSrc.endsWith("/videos/qoredb-production.mp4") &&
+        element.currentTime > 0.3
+      );
+    });
     return { duration, nativeKeyboardPauseResume: true, endsWithoutLoop: true };
   });
 
@@ -681,7 +692,7 @@ try {
       await page.click(".q-demo-play");
       await page.waitForSelector(".q-demo-error [role=alert]");
       assert.ok(
-        await page.$('.q-demo-error a[href="/videos/qoredb-workflow.mp4"]'),
+        await page.$('.q-demo-error a[href="/videos/qoredb-query.mp4"]'),
       );
       await page.click(".q-demo-error button");
       await page.waitForFunction(() => {
@@ -694,7 +705,7 @@ try {
     },
     {
       mock: (_request, url) =>
-        url.pathname === "/videos/qoredb-workflow.mp4" && ++demoFailures === 1
+        url.pathname === "/videos/qoredb-query.mp4" && ++demoFailures === 1
           ? { status: 503, contentType: "video/mp4", body: "" }
           : undefined,
     },
@@ -710,15 +721,15 @@ try {
       const href = await page.$eval(".q-demo-play", (element) =>
         element.getAttribute("href"),
       );
-      assert.equal(href, "/videos/qoredb-workflow.mp4");
+      assert.equal(href, "/videos/qoredb-query.mp4");
       const response = await fetch(new URL(href, base), { method: "HEAD" });
       assert.equal(response.status, 200);
       assert.match(response.headers.get("content-type") || "", /video\/mp4/);
-      await page.click(".q-demo-transcript summary");
       assert.ok(
-        await page.$eval(".q-demo-transcript", (element) => element.open),
+        (await page.$$(".q-demo-steps li")).length > 0,
+        "Steps are readable without JavaScript",
       );
-      return { fallback: href, transcriptWithoutJavaScript: true };
+      return { fallback: href, stepsWithoutJavaScript: true };
     },
     { noJS: true },
   );

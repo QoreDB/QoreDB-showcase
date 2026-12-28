@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
-import { ProductDemo } from "./product-demo";
+import { ProductDemo } from "./product-films";
 import { ProductShot } from "./product-shot";
 
 const workflows = [

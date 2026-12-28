@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { useTranslation as getTranslation } from "@/app/[locale]/i18n";
 import { JsonLd } from "@/components/JsonLd";
+import { PageTranslations } from "@/components/PageTranslations";
 import PricingPageClient from "@/components/pricing/pricing-page-client";
 import { normalizeLocale } from "@/lib/locale";
 import {
@@ -11,6 +12,7 @@ import {
   SITE_NAME,
 } from "@/lib/seo";
 import { getStripePricing, getStripeTeamPricing } from "@/lib/stripe/pricing";
+import { TEAM_MIN_SEATS } from "@/lib/stripe/server";
 
 export const dynamic = "force-dynamic";
 
@@ -93,11 +95,17 @@ export default async function PricingPage({
   return (
     <>
       <JsonLd id={`pricing-jsonld-${normalizedLocale}`} data={structuredData} />
-      <PricingPageClient
+      <PageTranslations
         locale={normalizedLocale}
-        initialProStripePrice={initialProStripePrice}
-        initialTeamSeatPrice={initialTeamSeatPrice}
-      />
+        keys={["pricing_page", "pricing_comparison", "team_waitlist"]}
+      >
+        <PricingPageClient
+          locale={normalizedLocale}
+          initialProStripePrice={initialProStripePrice}
+          initialTeamSeatPrice={initialTeamSeatPrice}
+          teamMinSeats={TEAM_MIN_SEATS}
+        />
+      </PageTranslations>
     </>
   );
 }
