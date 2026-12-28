@@ -87,7 +87,7 @@ You can also choose to **redact literals** on export, which replaces values insi
 
 Click an entry in the library to load it into a new editor tab against the workspace's current connection (or against a specific connection if the entry has one pinned). From there, edit and run as usual.
 
-If you frequently parameterize a query (different IDs, different date ranges), consider promoting it to a **notebook** instead. Notebooks support typed parameters and can run cells in sequence, which is closer to what you actually want for a parameterized template.
+To rerun a query with other values (different IDs, different date ranges), use [parameters](/docs/querying/editor#parameters). If several queries have to run in sequence with the same values, a **notebook** fits better: its typed parameters are shared by every cell.
 
 ## Where to go next
 

@@ -18,6 +18,8 @@ QoreDB is light. The binary is a few tens of megabytes and the app uses a fracti
 | **Windows**| Windows 10 or later (x64). Includes WebView2, installed automatically if missing. |
 | **Linux**  | Modern distro with `webkit2gtk` 4.1, `glibc` 2.31+. Tested on Ubuntu 22.04+, Debian 12+, Fedora 38+, Arch. |
 
+On Windows and Linux, the processor must be x86-64 with SSE4.2, which covers most models since 2009. AVX2 is no longer needed since version 0.1.44.
+
 ## Download a pre-built release
 
 The fastest way to install QoreDB is to grab the installer for your platform from the [Releases page](https://github.com/QoreDB/QoreDB/releases).
@@ -25,16 +27,18 @@ The fastest way to install QoreDB is to grab the installer for your platform fro
 | Platform   | Format            | Notes                                                       |
 | ---------- | ----------------- | ----------------------------------------------------------- |
 | **macOS**  | `.dmg`            | Two builds: ARM64 (Apple Silicon) and Intel (x64).          |
-| **Windows**| `.msi` or `.exe`  | The `.msi` installer is recommended for managed environments. |
-| **Linux**  | `.deb` or `.AppImage` | `.deb` for Ubuntu/Debian. `.AppImage` is portable, no install required. |
+| **Windows**| `.msi` or `.exe`  | The `.msi` installer is recommended for managed environments. Also on the [Microsoft Store](https://apps.microsoft.com/detail/9NZLCGFWCHHG). |
+| **Linux**  | `.deb`, `.rpm` or `.AppImage` | `.deb` for Ubuntu/Debian, `.rpm` for Fedora/RHEL. `.AppImage` is portable, no install required. |
 
 ### macOS
 
 <Steps>
 1. Download the `.dmg` matching your CPU. Apple Silicon needs ARM64, older Macs need Intel.
 2. Open the `.dmg`, drag **QoreDB** into your **Applications** folder.
-3. The first time you launch it, right-click the app and choose **Open** to bypass the Gatekeeper warning. macOS will remember the choice.
+3. Launch QoreDB from **Applications**.
 </Steps>
+
+Both builds are signed and notarized by Apple. If macOS refuses to open the app, do not bypass the warning: download the file again from the Releases page.
 
 <Callout type="tip">
 Not sure which build you need? Click the Apple menu, then **About This Mac**. If you see "Apple M1/M2/M3/M4", download the ARM64 `.dmg`. If you see "Intel", grab the Intel `.dmg`.
@@ -48,22 +52,28 @@ Not sure which build you need? Click the Apple menu, then **About This Mac**. If
 3. Launch QoreDB from the Start menu.
 </Steps>
 
-If you prefer the standalone `.exe`, double-click it directly. No install required, but updates are manual.
+The `.exe` file is an installer too: double-click it and follow the prompts.
 
 ### Linux
 
 **Debian / Ubuntu**, use the `.deb` package:
 
 ```bash
-sudo dpkg -i qoredb_*.deb
+sudo dpkg -i QoreDB_*.deb
 sudo apt-get install -f   # resolve any missing dependencies
+```
+
+**Fedora / RHEL**, use the `.rpm` package:
+
+```bash
+sudo dnf install ./QoreDB-*.x86_64.rpm
 ```
 
 **Any distro**, use the `.AppImage`:
 
 ```bash
-chmod +x QoreDB-*.AppImage
-./QoreDB-*.AppImage
+chmod +x QoreDB_*.AppImage
+./QoreDB_*.AppImage
 ```
 
 **Arch Linux**, install from the AUR:
@@ -78,9 +88,9 @@ If you want the absolute latest, want to contribute, or are on a platform withou
 
 **Prerequisites:**
 
-- Node.js 18 or later
-- pnpm
-- Rust 1.70 or later (`rustup` is the easiest way to get it)
+- Node.js 22.12 or later
+- pnpm, at the version pinned in `package.json`
+- Rust stable (`rustup` is the easiest way to get it)
 - [Tauri system dependencies](https://tauri.app/start/prerequisites/) for your platform
 
 <details>

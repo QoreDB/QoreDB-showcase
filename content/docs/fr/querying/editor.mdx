@@ -45,6 +45,12 @@ Sept extraits SQL sont disponibles prêts à l'emploi. Tapez le préfixe et choi
 
 Si du texte est sélectionné lorsque vous appuyez sur le raccourci d'exécution, seule la sélection est exécutée. Si rien n'est sélectionné, l'intégralité de l'onglet est exécutée.
 
+### Paramètres
+
+Écrivez `$1`, `:param`, `@param` ou `{{param}}` dans une requête SQL : à l'exécution, QoreDB demande les valeurs et affiche le SQL obtenu avant de le lancer. Chaque valeur peut être laissée en détection automatique ou typée : texte, nombre, date ou `NULL`.
+
+Sur MySQL, SQL Server et les moteurs de la même famille, `@nom` désigne une variable du serveur et n'est donc pas traité comme un paramètre.
+
 ## L'éditeur MongoDB
 
 Lorsque vous ouvrez un onglet de requête sur une connexion MongoDB, vous obtenez un éditeur optimisé pour les idiomes du shell Mongo :

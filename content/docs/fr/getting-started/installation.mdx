@@ -18,6 +18,8 @@ QoreDB est léger. Le binaire fait quelques dizaines de mégaoctets et l'applica
 | **Windows**| Windows 10 ou plus récent (x64). Inclut WebView2, installé automatiquement s'il est manquant.           |
 | **Linux**  | Distribution moderne avec `webkit2gtk` 4.1, `glibc` 2.31+. Testé sur Ubuntu 22.04+, Debian 12+, Fedora 38+, Arch. |
 
+Sur Windows et Linux, le processeur doit être un x86-64 avec SSE4.2, soit la plupart des modèles depuis 2009. AVX2 n'est plus nécessaire depuis la version 0.1.44.
+
 ## Télécharger une version précompilée
 
 La façon la plus rapide d'installer QoreDB est de récupérer le programme d'installation pour votre plateforme sur la [page des Releases](https://github.com/QoreDB/QoreDB/releases).
@@ -25,16 +27,18 @@ La façon la plus rapide d'installer QoreDB est de récupérer le programme d'in
 | Plateforme | Format            | Remarques                                                                 |
 | ---------- | ----------------- | ------------------------------------------------------------------------- |
 | **macOS**  | `.dmg`            | Deux builds : ARM64 (Apple Silicon) et Intel (x64).                       |
-| **Windows**| `.msi` ou `.exe`  | Le programme d'installation `.msi` est recommandé pour les environnements gérés. |
-| **Linux**  | `.deb` ou `.AppImage` | `.deb` pour Ubuntu/Debian. `.AppImage` est portable, aucune installation requise. |
+| **Windows**| `.msi` ou `.exe`  | Le programme d'installation `.msi` est recommandé pour les environnements gérés. Aussi sur le [Microsoft Store](https://apps.microsoft.com/detail/9NZLCGFWCHHG). |
+| **Linux**  | `.deb`, `.rpm` ou `.AppImage` | `.deb` pour Ubuntu/Debian, `.rpm` pour Fedora/RHEL. `.AppImage` est portable, aucune installation requise. |
 
 ### macOS
 
 <Steps>
 1. Téléchargez le `.dmg` correspondant à votre processeur. Apple Silicon nécessite ARM64, les anciens Macs nécessitent Intel.
 2. Ouvrez le `.dmg`, faites glisser **QoreDB** dans votre dossier **Applications**.
-3. Au premier lancement, faites un clic droit sur l'application et choisissez **Ouvrir** pour contourner l'avertissement de Gatekeeper. macOS mémorisera ce choix.
+3. Lancez QoreDB depuis **Applications**.
 </Steps>
+
+Les deux builds sont signés et notariés par Apple. Si macOS bloque l'ouverture, ne contournez pas l'avertissement : retéléchargez le fichier depuis la page des Releases.
 
 <Callout type="tip">
 Vous ne savez pas de quel build vous avez besoin ? Cliquez sur le menu Pomme, puis sur **À propos de ce Mac**. Si vous voyez "Apple M1/M2/M3/M4", téléchargez le `.dmg` ARM64. Si vous voyez "Intel", prenez le `.dmg` Intel.
@@ -48,22 +52,28 @@ Vous ne savez pas de quel build vous avez besoin ? Cliquez sur le menu Pomme, pu
 3. Lancez QoreDB depuis le menu Démarrer.
 </Steps>
 
-Si vous préférez l'exécutable autonome `.exe`, double-cliquez dessus directement. Aucune installation n'est requise, mais les mises à jour sont manuelles.
+Le fichier `.exe` est aussi un programme d'installation : double-cliquez dessus et suivez les instructions.
 
 ### Linux
 
 **Debian / Ubuntu**, utilisez le paquet `.deb` :
 
 ```bash
-sudo dpkg -i qoredb_*.deb
+sudo dpkg -i QoreDB_*.deb
 sudo apt-get install -f   # résoudre les dépendances manquantes éventuelles
+```
+
+**Fedora / RHEL**, utilisez le paquet `.rpm` :
+
+```bash
+sudo dnf install ./QoreDB-*.x86_64.rpm
 ```
 
 **N'importe quelle distribution**, utilisez l'`.AppImage` :
 
 ```bash
-chmod +x QoreDB-*.AppImage
-./QoreDB-*.AppImage
+chmod +x QoreDB_*.AppImage
+./QoreDB_*.AppImage
 ```
 
 **Arch Linux**, installez depuis l'AUR :
@@ -78,9 +88,9 @@ Si vous voulez la toute dernière version, si vous souhaitez contribuer ou si vo
 
 **Prérequis :**
 
-- Node.js 18 ou plus récent
-- pnpm
-- Rust 1.70 ou plus récent (`rustup` est le moyen le plus simple de l'obtenir)
+- Node.js 22.12 ou plus récent
+- pnpm, dans la version indiquée par `package.json`
+- Rust stable (`rustup` est le moyen le plus simple de l'obtenir)
 - [Dépendances système Tauri](https://tauri.app/start/prerequisites/) pour votre plateforme
 
 <details>

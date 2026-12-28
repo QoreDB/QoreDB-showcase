@@ -76,6 +76,10 @@ Open the **Contracts** panel, pick a contract, and run it against an active conn
 - Failing rules collect a small sample of offending rows so you can see what tripped the check. Sampling can be turned off for very wide tables.
 - The run rolls up into pass / fail / error counts for the whole contract.
 
+### In CI
+
+`qore contract run` runs the workspace's contracts from the command line and writes a JSON or JUnit report. The exit code is `2` if a rule fails. See [Command-line access](/docs/automation/cli#contracts-and-replays-in-ci).
+
 ## Regression alerts after a mutation
 
 Contracts aren't only an on-demand tool. When you run a mutation through QoreDB on a table that has at least one enabled contract, QoreDB re-evaluates the matching contracts in the background. If a rule that was passing starts failing, it fires a `contract.alert` notification.

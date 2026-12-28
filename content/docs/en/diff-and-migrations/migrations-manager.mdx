@@ -60,13 +60,35 @@ Drift is a guard, not a hard error, and the guards differ by intent:
 - **Re-applying** a drifted, already-applied migration is refused outright. The version is already recorded; running a different script under the same identity would silently desynchronise the two.
 - **Rolling back** a drifted migration, or re-applying one that was rolled back, can be forced once you have read the warning.
 
-The panel also lints the folder itself before you run anything, and blocks on two problems: two files claiming the same version (they would share a history row), and a version prefix that isn't a valid number. Versions that aren't monotonic are reported as information only.
+The panel also lints the folder itself before you run anything, and blocks on two problems: two files claiming the same version (they would share a history row), and a version prefix that isn't a valid number. Versions that aren't monotonic are reported as information only. A repository checked out with Windows line endings (CRLF) does not count as edited.
+
+Versions recorded in the database without a matching file are listed separately: it means a teammate applied a migration you have not pulled yet.
 
 ## Running a migration
 
-Applying runs the statements in order, inside a transaction where the engine allows it: preflight, `BEGIN`, the history row is claimed, the statements run, `COMMIT`. Claiming the row first is what makes two people applying the same migration at the same time a conflict rather than a race. Every statement is analysed by the same safety layer as a query you type, and all of them are vetted **before any of them runs** — a script that contains something the safety layer refuses never gets half-executed.
+Applying runs the statements in order, inside a transaction where the engine allows it: preflight, `BEGIN`, the history row is claimed, the statements run, `COMMIT`. Every statement is analysed by the same safety layer as a query you type, and all of them are vetted **before any of them runs** — a script that contains something the safety layer refuses never gets half-executed.
 
 Against a **production** connection, applying requires typing the migration filename into a confirmation field.
+
+### Order and simultaneous runs
+
+A migration is **refused** if an older version has not been applied, or if a newer one already has. The second case often happens after two branches are merged. Likewise, a rollback is refused if a newer version is still applied. You can go ahead by accepting it explicitly.
+
+Only one run at a time is possible per database on PostgreSQL, TimescaleDB, Supabase, Neon, SQL Server, Azure SQL, MySQL, MariaDB, TiDB and SQLite. The second is refused, not queued. The lock belongs to the database session, so an interrupted run leaves nothing to clean up. Other engines have no such lock; only the claim on the history row prevents the same version from being applied twice.
+
+### Choosing the target schema
+
+On PostgreSQL and engines of the same family, and on DuckDB and MotherDuck, you choose the schema the migration runs in and where its history table lives.
+
+### Seeing the impact before you apply
+
+For a pending migration, the **Blast Radius** panel shows:
+
+- the risky statements: dropped table or column, truncated table, type change, rename, added `NOT NULL`, `UNIQUE`, `CHECK` or foreign key;
+- the recent queries in the local audit log that touch the affected tables;
+- the workspace's saved queries, notebooks, contracts and replay sets, and the Instant Data API endpoints, that mention them.
+
+An optional read-only check counts the existing rows that would violate a new constraint. The analysis only sees what QoreDB knows about: another application reading the same table does not appear. If a statement could not be parsed, the panel says so.
 
 <Callout type="warning">
 **MySQL, MariaDB and PlanetScale commit DDL implicitly.** On these engines a migration cannot be wrapped in a transaction the way it can on PostgreSQL. QoreDB only keeps the statements it knows stay inside an InnoDB transaction (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `REPLACE`) in the transactional path; anything else runs outside it. A failure partway through is recorded as `failed_at` with an explicit warning, because the statements that already ran cannot be undone automatically.
@@ -74,11 +96,23 @@ Against a **production** connection, applying requires typing the migration file
 
 ## Supported drivers
 
-Migrations are available on the twelve SQL engines with standard transactional DDL semantics:
+Migrations are available on nineteen SQL engines:
 
-PostgreSQL, CockroachDB, TimescaleDB, Supabase, Neon, MySQL, MariaDB, PlanetScale, SQLite, DuckDB, MotherDuck, SQL Server.
+PostgreSQL, CockroachDB, YugabyteDB, TimescaleDB, Supabase, Neon, MySQL, MariaDB, PlanetScale, TiDB, StarRocks, Doris, SingleStore, SQLite, DuckDB, MotherDuck, SQL Server, Azure SQL, Azure Synapse.
 
 MongoDB and DocumentDB, Redis, Valkey and Dragonfly, Elasticsearch and OpenSearch, and ClickHouse are not covered: their DDL and transaction models don't fit the apply/rollback contract. The restriction is enforced in the backend as well as hidden in the UI.
+
+## From the command line
+
+`qore migrate` applies the same files, with the same checks and the same history table, from a terminal or a script. No license is needed.
+
+```bash
+qore migrate status CONNECTION_ID
+qore migrate plan CONNECTION_ID
+qore migrate apply CONNECTION_ID
+```
+
+`apply` runs every pending version in order and stops at the first failure. You have to allow it for the connection first: see [Command-line access](/docs/automation/cli#migrations).
 
 ## Generating a migration from a schema diff
 
@@ -97,6 +131,8 @@ Two guardrails are worth knowing:
 
 - If any table failed to introspect, generation is **refused**. A partial snapshot would look like "these tables were deleted" and emit destructive `DROP`s.
 - Changes the target dialect cannot express, and operations that lose data, produce explicit warnings and mark the migration as not fully reversible.
+
+A rename is seen as a drop followed by an add: edit the migration by hand to keep the data.
 
 Read the generated SQL before applying it. It is a starting point, not an authority.
 

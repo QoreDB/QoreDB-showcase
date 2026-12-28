@@ -80,7 +80,29 @@ La barre d'outils au-dessus des résultats propose :
 
 - **Échanger** (Swap) : inverser les côtés gauche et droit. Utile si la polarité "avant" et "après" est erronée.
 - **Actualiser** (Refresh) : réexécuter les deux côtés et recalculer le diff. Pratique lorsque les données sous-jacentes ont bougé.
-- **Exporter** : exporter le diff en **CSV** ou **JSON**. L'export inclut le statut par ligne et (pour les lignes modifiées) l'ancienne et la nouvelle valeur.
+- **Exporter** : exporter le diff en **CSV**, en **JSON** ou en **SQL** (instructions `INSERT`, `UPDATE` et `DELETE`). Le SQL s'applique à la table de gauche pour la rendre identique au côté droit. Il demande une table à gauche, une clé unique et un résultat complet, sans colonne masquée. Relisez-le avant de l'exécuter.
+
+### Format de l'export JSON
+
+Chaque ligne a un `status`, une `key` et ses `values`. `key` est un identifiant interne : lisez les colonnes de clé dans `values`. Pour une ligne modifiée, `previous` contient les anciennes valeurs des seules colonnes qui ont changé. Extrait :
+
+```json
+{
+  "formatVersion": 2,
+  "rows": [
+    {
+      "status": "modified",
+      "key": "[\"[42]\",0]",
+      "values": { "id": 42, "status": "paid" },
+      "previous": { "status": "pending" }
+    }
+  ]
+}
+```
+
+<Callout type="warning">
+Ce format a changé dans la version 0.1.44. Si un script lit vos exports, vérifiez `formatVersion` : il est absent des fichiers plus anciens.
+</Callout>
 
 ## Utiliser les snapshots
 

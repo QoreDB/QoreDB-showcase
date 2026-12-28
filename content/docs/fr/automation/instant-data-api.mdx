@@ -21,7 +21,9 @@ Un endpoint encapsule une requête en lecture seule et lui donne une forme stabl
 - Une **connexion** sur laquelle la requête s'exécute.
 - Une **forme** : `rows` (un tableau d'objets) ou `object` (un objet unique — pratique pour les recherches « get one »).
 - Des **paramètres** que l'appelant peut passer, chacun typé en `string`, `integer`, `float` ou `bool`, optionnellement requis ou avec une valeur par défaut.
-- Une **taille de page** pour les lectures paginées.
+- Une **taille de page** : le nombre maximal de lignes renvoyées, 100 par défaut et 10 000 au plus. Il n'y a pas de pagination.
+
+Vous pouvez modifier un endpoint après sa création ; son jeton reste valable. Le nombre d'endpoints est limité à 64.
 
 Comme la requête est classée `Read`, un endpoint ne peut jamais muter les données — le même classificateur de sécurité utilisé partout dans QoreDB s'applique ici.
 
@@ -33,6 +35,7 @@ L'API est verrouillée par défaut :
 - **Authentification par jeton bearer.** Chaque requête nécessite un en-tête `Authorization: Bearer <token>`. Les jetons sont hachés avec Argon2 au repos. Le jeton brut n'est affiché **qu'une seule fois** à la création — capturez-le à ce moment-là, car il ne peut pas être récupéré ensuite.
 - **Limitation de débit.** Les requêtes sont régulées par un token bucket en mémoire (10 requêtes/seconde par défaut).
 - **Lecture seule.** Chaque endpoint exécute une requête classée `Read` ; les mutations sont rejetées.
+- **Délai d'exécution.** Une requête qui dépasse 30 secondes est annulée et l'appel renvoie une erreur `504`.
 - **HTTPS optionnel.** Le serveur peut servir en HTTPS avec un certificat auto-signé si vous préférez TLS même sur localhost.
 
 ## Cycle de vie
@@ -53,10 +56,10 @@ curl -H "Authorization: Bearer $TOKEN" \
   "http://127.0.0.1:PORT/ENDPOINT?status=paid&limit=50"
 ```
 
-La réponse est du JSON dans la forme déclarée de l'endpoint — un tableau pour `rows`, un objet unique pour `object`.
+La réponse est du JSON. Pour `rows`, `data` contient un tableau, `count` le nombre de lignes renvoyées et `truncated` indique si la taille de page a coupé le résultat. Pour `object`, `data` contient un seul objet, ou `null`.
 
 <Callout type="warning">
-Le jeton à usage unique est le seul secret protégeant un endpoint. Stockez-le comme n'importe quel credential (le coffre, un gestionnaire de secrets, une variable d'environnement) et ne le committez jamais. Si vous le perdez, recréez l'endpoint plutôt que d'essayer de récupérer le jeton.
+Le jeton à usage unique est le seul secret protégeant un endpoint. Stockez-le comme n'importe quel credential (le coffre, un gestionnaire de secrets, une variable d'environnement) et ne le committez jamais. Si vous le perdez, générez un nouveau jeton : l'ancien ne peut pas être récupéré.
 </Callout>
 
 ## Où aller ensuite

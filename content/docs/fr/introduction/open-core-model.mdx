@@ -30,7 +30,8 @@ Le noyau couvre tout ce dont vous avez besoin pour un client de base de données
 - **Navigateur de schémas** : tables, vues, routines, déclencheurs (triggers), index
 - **Éditeur DDL visuel** : CREATE et ALTER TABLE complets
 - **Diagramme ER** : graphe de schéma interactif avec des flux de travail d'isolement/focalisation
-- **Notebooks** : moteur de notebook complet avec variables paramétrées, Run All, import/export
+- **Notebooks** : cellules SQL, Markdown et graphique, variables paramétrées, références entre cellules, Run All, import/export
+- **Gestionnaire de migrations** : fichiers `.sql` versionnés, analyse d'impact Blast Radius et `qore migrate`
 - **Importation CSV**, **pipeline d'exportation** (CSV/JSON/SQL/HTML), **gestion des transactions**
 - **Accès MCP et CLI en lecture seule**, avec autorisation explicite par connexion
 - **Tendances des requêtes** depuis l’audit conservé (P50/P95, exécutions, taux d’erreur)
@@ -58,7 +59,8 @@ Les fonctionnalités Premium sont des flux de travail avancés qui ne deviennent
 - **Voyage dans le temps (Time Travel)** : historique complet des lignes avec chronologie visuelle, filtres de plage, diff point à point et aperçu SQL d'annulation (Rollback)
 - **Contrats de données (Data Contracts)** : assertions de qualité de données déclaratives et exécutables (12 types de règles, dont `custom_sql` arbitraire) persistées en YAML dans le workspace, avec ré-évaluation post-mutation et une cellule de notebook dédiée
 - **API instantanée (Instant Data API)** : expose n'importe quelle requête sauvegardée en lecture seule sous forme de point de terminaison REST authentifié par jeton sur `127.0.0.1`, avec limitation de débit par endpoint et document OpenAPI 3.1 auto-généré
-- **Cellules de graphiques dans les notebooks** : barres, lignes, camembert (pie), nuage de points (scatter)
+- **Schema diff** : migrations générées, détection de dérive et comparaison de deux connexions
+- **Query Replay Lab** : lots de requêtes rejoués après un changement, dans l'application ou en CI
 - **Édition en masse au-delà de 5 lignes**
 - **Exportation XLSX et Parquet**
 - **Assistant IA (BYOK)** : génération contextuelle de requêtes, suggestions basées sur les schémas, correction d'erreurs

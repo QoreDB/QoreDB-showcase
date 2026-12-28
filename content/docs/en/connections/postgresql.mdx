@@ -106,6 +106,14 @@ Connection → Database → Schema → Tables / Views / Routines / Triggers
 
 The default search path follows your role's `search_path` setting. If you don't see your tables, make sure you opened the right database (each PG instance can hold many) and that you have privileges on the schema.
 
+## Editing data
+
+Values typed in the grid are sent to PostgreSQL as text, and PostgreSQL converts them to the column type. Numbers keep all their decimals, and dates, enums, arrays and `NULL` can be edited.
+
+<Callout type="warning">
+**Before version 0.1.44**, QoreDB could store a wrong number in a `numeric` column without showing an error. If you edited or imported `numeric` values with an earlier version, check them: updating does not repair values already stored.
+</Callout>
+
 ## Roles and permissions
 
 QoreDB uses whatever role you connect as. Common gotchas:

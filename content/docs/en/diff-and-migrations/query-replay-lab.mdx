@@ -120,7 +120,11 @@ Three policies are available in Settings:
 - One recording and one replay at a time, app-wide.
 - Capture is bounded: 1,000 rows per result and a 64 MB budget per recording by default. Past the budget, capture stops and the report says so.
 - A set records queries, not fixtures. It tells you what changed relative to a baseline; it does not seed the data that baseline depends on.
-- Replay is not a test framework: there are no assertions to write, and no exit code. It is a comparison report you read.
+- Replay is not a test framework: there are no assertions to write. It compares a run with a baseline.
+
+## In CI
+
+`qore replay run` replays a set from the command line and writes a JSON or JUnit report. The exit code is `2` on a regression, or if every entry was skipped. A slowdown only fails the command with `--fail-on-slower`. See [Command-line access](/docs/automation/cli#contracts-and-replays-in-ci).
 
 ## Where to go next
 

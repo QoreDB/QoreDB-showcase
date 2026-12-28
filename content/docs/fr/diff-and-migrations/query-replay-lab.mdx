@@ -120,7 +120,11 @@ Trois politiques sont disponibles dans les réglages :
 - Un seul enregistrement et un seul replay à la fois, pour toute l'application.
 - La capture est bornée : 1 000 lignes par résultat et un budget de 64 Mo par enregistrement, par défaut. Au-delà, la capture s'arrête et le rapport le précise.
 - Un lot enregistre des requêtes, pas des fixtures. Il vous dit ce qui a changé par rapport à une référence ; il n'alimente pas les données dont cette référence dépend.
-- Le replay n'est pas un framework de tests : aucune assertion à écrire, aucun code de sortie. C'est un rapport de comparaison, à lire.
+- Le replay n'est pas un framework de tests : il n'y a aucune assertion à écrire. Il compare une exécution à une référence.
+
+## En CI
+
+`qore replay run` rejoue un lot en ligne de commande et produit un rapport JSON ou JUnit. Le code de sortie est `2` en cas de régression, ou si toutes les entrées ont été ignorées. Un ralentissement ne fait échouer la commande qu'avec `--fail-on-slower`. Voir [Accès en ligne de commande](/docs/automation/cli#contrats-et-replays-en-ci).
 
 ## Pour aller plus loin
 

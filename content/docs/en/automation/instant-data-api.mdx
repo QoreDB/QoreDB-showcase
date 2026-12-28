@@ -21,7 +21,9 @@ An endpoint wraps a read-only query and gives it a stable shape:
 - A **connection** the query runs against.
 - A **shape**: `rows` (an array of objects) or `object` (a single object — handy for "get one" lookups).
 - **Parameters** the caller can pass, each typed as `string`, `integer`, `float`, or `bool`, optionally required or with a default.
-- A **page size** for paginated reads.
+- A **page size**: the maximum number of rows returned, 100 by default and 10,000 at most. There is no pagination.
+
+You can edit an endpoint after creating it; its token stays valid. The number of endpoints is limited to 64.
 
 Because the query is classified `Read`, an endpoint can never mutate data — the same safety classifier used everywhere in QoreDB applies here.
 
@@ -33,6 +35,7 @@ The API is locked down by default:
 - **Bearer-token auth.** Every request needs an `Authorization: Bearer <token>` header. Tokens are Argon2-hashed at rest. The raw token is shown **once** at creation — capture it then, because it can't be retrieved again.
 - **Rate limiting.** Requests are throttled by an in-memory token bucket (10 requests/second by default).
 - **Read-only.** Every endpoint executes a `Read`-classified query; mutations are rejected.
+- **Execution timeout.** A query that runs longer than 30 seconds is cancelled and the call returns a `504` error.
 - **Optional HTTPS.** The server can serve over HTTPS with a self-signed certificate if you prefer TLS even on localhost.
 
 ## Lifecycle
@@ -53,10 +56,10 @@ curl -H "Authorization: Bearer $TOKEN" \
   "http://127.0.0.1:PORT/ENDPOINT?status=paid&limit=50"
 ```
 
-The response is JSON in the endpoint's declared shape — an array for `rows`, a single object for `object`.
+The response is JSON. For `rows`, `data` holds an array, `count` the number of rows returned, and `truncated` tells you whether the page size cut the result. For `object`, `data` holds a single object, or `null`.
 
 <Callout type="warning">
-The one-shot token is the only secret protecting an endpoint. Store it like any credential (the vault, a secrets manager, an environment variable) and never commit it. If you lose it, rotate the endpoint rather than trying to recover the token.
+The one-shot token is the only secret protecting an endpoint. Store it like any credential (the vault, a secrets manager, an environment variable) and never commit it. If you lose it, generate a new token: the old one cannot be recovered.
 </Callout>
 
 ## Where to go next

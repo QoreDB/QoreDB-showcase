@@ -27,7 +27,17 @@ Drift detection compares the **live schema** against the baseline persisted on d
 
 ## Comparing two connections
 
-From a table's context menu you can compare the schema of two connections in one click — the Prod↔Staging case. The comparison covers tables, columns, indexes, foreign keys and the primary key, listing what differs between the two.
+From a table's context menu you can compare the schema of two connections in one click — the Prod↔Staging case. The comparison lists what differs between the two.
+
+## What is compared
+
+Tables, columns, indexes, foreign keys (composite included), `CHECK` constraints, primary keys and comments. Anything that could not be compared is reported.
+
+Views, sequences, triggers and procedures are not compared. A rename shows up as a drop followed by an add.
+
+<Callout type="info">
+Baselines captured before version 0.1.44 do not contain `CHECK` constraints, composite keys or comments. Capture a new one to compare them.
+</Callout>
 
 ## Where to go next
 

@@ -27,7 +27,17 @@ La détection de dérive compare le **schéma en direct** à la référence cons
 
 ## Comparer deux connexions
 
-Depuis le menu contextuel d'une table, vous pouvez comparer le schéma de deux connexions en un clic — le cas Prod↔Staging. La comparaison couvre les tables, les colonnes, les index, les clés étrangères et la clé primaire, en listant ce qui diffère entre les deux.
+Depuis le menu contextuel d'une table, vous pouvez comparer le schéma de deux connexions en un clic — le cas Prod↔Staging. La comparaison liste ce qui diffère entre les deux.
+
+## Ce qui est comparé
+
+Les tables, les colonnes, les index, les clés étrangères (composites comprises), les contraintes `CHECK`, les clés primaires et les commentaires. Ce qui n'a pas pu être comparé est indiqué.
+
+Les vues, séquences, triggers et procédures ne sont pas comparés. Un renommage apparaît comme une suppression suivie d'un ajout.
+
+<Callout type="info">
+Les références capturées avant la version 0.1.44 ne contiennent pas les contraintes `CHECK`, les clés composites ni les commentaires. Capturez-en une nouvelle pour les comparer.
+</Callout>
 
 ## Où aller ensuite
 

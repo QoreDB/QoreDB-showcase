@@ -41,6 +41,15 @@ Schema data is cached. When you change the schema directly through QoreDB (run a
 
 Right-clicking a node (a database, table, view, routine, etc.) opens a context menu with the relevant actions for that node type. Typical actions include opening the object, copying its name, viewing its DDL, and refreshing the parent.
 
+### Hide a database or mark it as a favorite
+
+On a server that hosts many databases, right-click a database:
+
+- **Set as favorite** keeps it at the top of the list and opens it with the connection.
+- **Hide** removes it from the sidebar, the dashboard and full-text search. Nothing is deleted on the server. **Show hidden** brings it back.
+
+These choices apply to one connection and stay on your machine: they are not shared with the workspace.
+
 ## Per-table view
 
 Click a table in the tree (or open it from the global search palette) to load it in the main area. The view has three tabs.

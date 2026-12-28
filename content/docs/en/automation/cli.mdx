@@ -1,18 +1,22 @@
 ---
 title: Command-line access
-description: Query explicitly authorized QoreDB connections from the terminal with forced read-only sessions and workspace support.
+description: Query authorized QoreDB connections from the terminal, and run contracts, replays and migrations in a script or in CI.
 premium: false
 ---
 
 # Command-line access
 
-The `qore` CLI reuses QoreDB’s engine, saved connections and credential vault. It follows the same access policy as MCP: **connections must be explicitly exposed**, and **every CLI session is read-only**, even if the desktop connection allows writes.
+The `qore` CLI reuses QoreDB’s engine, saved connections and credential vault. It follows the same access policy as MCP: **connections must be explicitly exposed**, and **sessions are read-only**, even if the desktop connection allows writes. The only exception is `qore migrate apply`, which depends on a [separate authorization](#migrations).
+
+## Get the binary
+
+Each [release](https://github.com/QoreDB/QoreDB/releases) ships a `qore-tools` archive per platform (macOS Apple Silicon and Intel, Windows x64, Linux x64). It contains `qore` and the `qore-mcp` MCP server. You can also [build from source](#build-from-source).
 
 ## Authorize a connection
 
 In the desktop app, open **Settings → AI Agents** and enable the connections that the CLI may access. New and existing connections are hidden by default. `qore connections` only lists exposed connections; knowing another connection’s ID does not grant access.
 
-The CLI retains row caps, timeouts, rate limits, audit logging and column masking. It is intended for read-only scripts and inspection, not migration or mutation scripts.
+The CLI retains row caps, timeouts, rate limits, audit logging and column masking. `qore query` cannot change data.
 
 ## Commands
 
@@ -26,6 +30,55 @@ qore describe CONNECTION_ID DATABASE TABLE --schema public
 Replace uppercase placeholders. The `--schema` option is optional and depends on the engine. Use the IDs returned by `qore connections`, not an invented connection name.
 
 Results are JSON on stdout. Failures go to stderr and return a non-zero exit code. Query syntax follows the selected engine.
+
+## Contracts and replays in CI
+
+```bash
+qore contract list
+qore contract run CONNECTION_ID --contract orders_quality --format junit
+qore replay list
+qore replay run CONNECTION_ID SET_ID --format json --fail-on-slower
+```
+
+These commands read the contracts and sets of the `.qoredb` workspace. Without `--contract`, every contract runs. The report is JSON or JUnit. Queries that got slower are reported, but only fail the command with `--fail-on-slower`. Contract history is written only with `--record-history`.
+
+`contract run` and `replay run` need a Pro license. On your machine, the license activated in the app is used. On a CI runner, pass the key as a secret:
+
+```yaml
+# GitHub Actions
+- run: qore contract run CONNECTION_ID --format junit > contracts.xml
+  env:
+    QOREDB_LICENSE_KEY: ${{ secrets.QOREDB_LICENSE_KEY }}
+```
+
+## Migrations
+
+```bash
+qore migrate status CONNECTION_ID
+qore migrate plan CONNECTION_ID
+qore migrate apply CONNECTION_ID --to 12
+```
+
+- `status` lists applied, pending, failed and rolled-back versions, plus the versions the database records without a matching file.
+- `plan` lists the statements `apply` would run, in order, and what would stop it.
+- `apply` runs the pending versions in order and stops at the first failure. `--to` stops at a given version.
+
+All three accept `--database` and `--schema`. A `.qoredb` workspace is required, a license is not.
+
+`status` and `plan` work on a connection exposed to agents, read-only. `apply` needs a separate setting, off by default: **Settings → AI Agents → Command-line migrations**. The setting is stored with the connection, so a workspace shared through Git shares it too. MCP agents never get access to it.
+
+- A read-only connection is refused.
+- A production connection requires `--confirm-production`.
+- A version older than the last one applied is refused without `--allow-out-of-order`.
+- Edited or partially applied migrations, and rollbacks, are handled in the app.
+
+## Exit codes
+
+| Code | Meaning |
+| ---- | ------- |
+| `0`  | The command succeeded. |
+| `1`  | The command could not run: option, connection or license. |
+| `2`  | A contract rule failed, a replay regressed, nothing was checked, `plan` found a problem or `apply` stopped early. |
 
 ## Select a workspace
 
@@ -45,15 +98,20 @@ An explicit workspace must contain a valid `.qoredb/workspace.json` (or resolve 
 From the QoreDB repository root:
 
 ```bash
-cargo build --manifest-path src-tauri/Cargo.toml -p qore-cli --release
+cargo build --manifest-path src-tauri/Cargo.toml -p qore-cli --release --features duckdb-bundled
 ```
 
 The binary is generated in the Rust workspace’s target directory (`src-tauri/target/release/qore` with the default configuration).
 
 ## Troubleshooting
 
-An empty connection list usually means the connections have not been enabled for agent access or the CLI is reading a different workspace/configuration. A write query is refused by design; changing the desktop connection’s read-only flag will not enable CLI writes.
+An empty connection list usually means the connections have not been enabled for agent access or the CLI is reading a different workspace/configuration. A write through `qore query` is refused by design; changing the desktop connection’s read-only flag will not enable it.
 
+## Where to go next
+
+- [Migrations Manager](/docs/diff-and-migrations/migrations-manager)
+- [Data Contracts](/docs/data-contracts/overview)
+- [Query Replay Lab](/docs/diff-and-migrations/query-replay-lab)
 - [MCP server](/docs/automation/mcp-server)
 - [Column masking](/docs/security/column-masking)
 - [Vault and profiles](/docs/connections/vault-and-profiles)

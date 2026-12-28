@@ -106,6 +106,14 @@ Connexion → Base de données → Schéma → Tables / Vues / Routines / Décle
 
 Le chemin de recherche (search path) par défaut suit le paramètre `search_path` de votre rôle. Si vous ne voyez pas vos tables, assurez-vous d'avoir ouvert la bonne base de données (chaque instance PG peut en contenir plusieurs) et que vous avez des privilèges sur le schéma.
 
+## Modifier des données
+
+Les valeurs saisies dans la grille sont envoyées à PostgreSQL sous forme de texte, et c'est PostgreSQL qui les convertit dans le type de la colonne. Les nombres gardent toutes leurs décimales, et les dates, enums, tableaux et `NULL` sont modifiables.
+
+<Callout type="warning">
+**Avant la version 0.1.44**, QoreDB pouvait enregistrer un nombre faux dans une colonne `numeric`, sans afficher d'erreur. Si vous avez modifié ou importé des valeurs `numeric` avec une version antérieure, vérifiez-les : la mise à jour ne corrige pas les valeurs déjà stockées.
+</Callout>
+
 ## Rôles et autorisations
 
 QoreDB utilise le rôle avec lequel vous vous connectez. Pièges courants :

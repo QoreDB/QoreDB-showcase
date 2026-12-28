@@ -1,18 +1,22 @@
 ---
 title: Accès en ligne de commande
-description: Interroger les connexions QoreDB explicitement autorisées depuis le terminal, en lecture seule et avec prise en charge des workspaces.
+description: Interroger les connexions QoreDB autorisées depuis le terminal, exécuter contrats, replays et migrations dans un script ou en CI.
 premium: false
 ---
 
 # Accès en ligne de commande
 
-La CLI `qore` réutilise le moteur, les connexions enregistrées et le coffre d’identifiants de QoreDB. Elle suit la même politique d’accès que le MCP : **les connexions doivent être explicitement exposées** et **chaque session CLI est en lecture seule**, même si la connexion desktop autorise les écritures.
+La CLI `qore` réutilise le moteur, les connexions enregistrées et le coffre d’identifiants de QoreDB. Elle suit la même politique d’accès que le MCP : **les connexions doivent être explicitement exposées** et **les sessions sont en lecture seule**, même si la connexion desktop autorise les écritures. Seule exception : `qore migrate apply`, qui dépend d’une [autorisation distincte](#migrations).
+
+## Obtenir le binaire
+
+Chaque [release](https://github.com/QoreDB/QoreDB/releases) contient une archive `qore-tools` par plateforme (macOS Apple Silicon et Intel, Windows x64, Linux x64). Elle contient `qore` et le serveur MCP `qore-mcp`. Vous pouvez aussi [compiler depuis les sources](#compiler-depuis-les-sources).
 
 ## Autoriser une connexion
 
 Dans l’application, ouvrez **Paramètres → Agents IA** et activez les connexions accessibles à la CLI. Les connexions nouvelles et existantes sont masquées par défaut. `qore connections` ne liste que les connexions exposées ; connaître l’identifiant d’une autre connexion ne donne pas accès à celle-ci.
 
-Les plafonds de lignes, délais, quotas, traces d’audit et masques restent appliqués. La CLI sert aux scripts de lecture et d’inspection, pas aux scripts de migration ou de mutation.
+Les plafonds de lignes, délais, quotas, traces d’audit et masques restent appliqués. `qore query` ne permet pas de modifier des données.
 
 ## Commandes
 
@@ -26,6 +30,55 @@ qore describe CONNECTION_ID DATABASE TABLE --schema public
 Remplacez les valeurs en majuscules. L’option `--schema` est facultative et dépend du moteur. Utilisez les identifiants renvoyés par `qore connections`, pas un nom de connexion inventé.
 
 Les résultats sont du JSON sur stdout. Les erreurs sont écrites sur stderr avec un code de sortie non nul. La syntaxe des requêtes dépend du moteur sélectionné.
+
+## Contrats et replays en CI
+
+```bash
+qore contract list
+qore contract run CONNECTION_ID --contract orders_quality --format junit
+qore replay list
+qore replay run CONNECTION_ID SET_ID --format json --fail-on-slower
+```
+
+Ces commandes lisent les contrats et les lots du workspace `.qoredb`. Sans `--contract`, tous les contrats sont exécutés. Le rapport est en JSON ou en JUnit. Les requêtes devenues plus lentes sont signalées, mais ne font échouer la commande qu’avec `--fail-on-slower`. L’historique des contrats n’est écrit qu’avec `--record-history`.
+
+`contract run` et `replay run` demandent une licence Pro. Sur votre poste, la licence activée dans l’application est utilisée. Sur un runner de CI, transmettez la clé par un secret :
+
+```yaml
+# GitHub Actions
+- run: qore contract run CONNECTION_ID --format junit > contracts.xml
+  env:
+    QOREDB_LICENSE_KEY: ${{ secrets.QOREDB_LICENSE_KEY }}
+```
+
+## Migrations
+
+```bash
+qore migrate status CONNECTION_ID
+qore migrate plan CONNECTION_ID
+qore migrate apply CONNECTION_ID --to 12
+```
+
+- `status` liste les versions appliquées, en attente, en échec et annulées, ainsi que celles que la base connaît sans fichier correspondant.
+- `plan` liste les instructions que `apply` exécuterait, dans l’ordre, et ce qui l’arrêterait.
+- `apply` exécute les versions en attente dans l’ordre et s’arrête au premier échec. `--to` s’arrête à une version donnée.
+
+Les trois acceptent `--database` et `--schema`. Un workspace `.qoredb` est nécessaire, pas de licence.
+
+`status` et `plan` fonctionnent sur une connexion exposée aux agents, en lecture seule. `apply` demande un réglage séparé, désactivé par défaut : **Paramètres → Agents IA → Migrations en ligne de commande**. Ce réglage est enregistré avec la connexion : un workspace partagé par Git le partage aussi. Les agents MCP n’y ont jamais accès.
+
+- Une connexion en lecture seule est refusée.
+- Une connexion de production exige `--confirm-production`.
+- Une version plus ancienne que la dernière appliquée est refusée sans `--allow-out-of-order`.
+- Les migrations modifiées ou partiellement appliquées, et les annulations, se traitent dans l’application.
+
+## Codes de sortie
+
+| Code | Signification |
+| ---- | ------------- |
+| `0`  | La commande a réussi. |
+| `1`  | La commande n’a pas pu s’exécuter : option, connexion ou licence. |
+| `2`  | Une règle de contrat a échoué, un replay a régressé, rien n’a été vérifié, `plan` a trouvé un problème ou `apply` s’est arrêté avant la fin. |
 
 ## Choisir un workspace
 
@@ -45,15 +98,20 @@ Un workspace explicite doit contenir un `.qoredb/workspace.json` valide, ou perm
 Depuis la racine du dépôt QoreDB :
 
 ```bash
-cargo build --manifest-path src-tauri/Cargo.toml -p qore-cli --release
+cargo build --manifest-path src-tauri/Cargo.toml -p qore-cli --release --features duckdb-bundled
 ```
 
 Le binaire est généré dans le répertoire cible du workspace Rust (`src-tauri/target/release/qore` avec la configuration par défaut).
 
 ## Dépannage
 
-Une liste vide indique généralement que les connexions ne sont pas autorisées pour les agents, ou que la CLI lit un autre workspace ou une autre configuration. Une écriture est refusée volontairement ; désactiver la lecture seule de la connexion desktop n’autorise pas les écritures CLI.
+Une liste vide indique généralement que les connexions ne sont pas autorisées pour les agents, ou que la CLI lit un autre workspace ou une autre configuration. Une écriture par `qore query` est refusée volontairement ; désactiver la lecture seule de la connexion desktop ne l’autorise pas.
 
+## Pour aller plus loin
+
+- [Gestionnaire de migrations](/docs/diff-and-migrations/migrations-manager)
+- [Contrats de données](/docs/data-contracts/overview)
+- [Query Replay Lab](/docs/diff-and-migrations/query-replay-lab)
 - [Serveur MCP](/docs/automation/mcp-server)
 - [Masquage des colonnes](/docs/security/column-masking)
 - [Coffre et profils](/docs/connections/vault-and-profiles)

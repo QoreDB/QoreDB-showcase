@@ -60,13 +60,35 @@ La dérive est un garde-fou, pas une erreur fatale, et les règles diffèrent se
 - **Réappliquer** une migration déjà appliquée et dérivée est refusé d'office. La version est déjà enregistrée ; exécuter un script différent sous la même identité désynchroniserait silencieusement les deux.
 - **Annuler** une migration dérivée, ou réappliquer une migration annulée, peut être forcé une fois l'avertissement lu.
 
-Le panneau analyse également le dossier lui-même avant toute exécution, et bloque sur deux problèmes : deux fichiers revendiquant la même version (ils partageraient une ligne d'historique), et un préfixe de version qui n'est pas un nombre valide. Les versions non monotones sont signalées à titre informatif seulement.
+Le panneau analyse également le dossier lui-même avant toute exécution, et bloque sur deux problèmes : deux fichiers revendiquant la même version (ils partageraient une ligne d'historique), et un préfixe de version qui n'est pas un nombre valide. Les versions non monotones sont signalées à titre informatif seulement. Un dépôt récupéré avec des fins de ligne Windows (CRLF) n'est pas considéré comme modifié.
+
+Les versions enregistrées dans la base mais sans fichier correspondant sont listées à part : c'est le signe qu'un collègue a appliqué une migration que vous n'avez pas encore récupérée.
 
 ## Exécuter une migration
 
-L'application exécute les instructions dans l'ordre, dans une transaction lorsque le moteur le permet : contrôle préalable, `BEGIN`, réservation de la ligne d'historique, exécution des instructions, `COMMIT`. Réserver la ligne en premier est ce qui transforme deux personnes appliquant la même migration au même moment en conflit plutôt qu'en course. Chaque instruction est analysée par la même couche de sûreté qu'une requête tapée à la main, et toutes le sont **avant que l'une d'elles ne s'exécute** — un script contenant quelque chose que la couche de sûreté refuse n'est jamais exécuté à moitié.
+L'application exécute les instructions dans l'ordre, dans une transaction lorsque le moteur le permet : contrôle préalable, `BEGIN`, réservation de la ligne d'historique, exécution des instructions, `COMMIT`. Chaque instruction est analysée par la même couche de sûreté qu'une requête tapée à la main, et toutes le sont **avant que l'une d'elles ne s'exécute** — un script contenant quelque chose que la couche de sûreté refuse n'est jamais exécuté à moitié.
 
 Sur une connexion de **production**, appliquer exige de retaper le nom du fichier de migration dans un champ de confirmation.
+
+### Ordre et exécutions simultanées
+
+Une migration est **refusée** si une version plus ancienne n'a pas été appliquée, ou si une version plus récente l'a déjà été. Ce second cas se présente souvent après la fusion de deux branches. De même, une annulation est refusée si une version plus récente est encore appliquée. Vous pouvez passer outre, en l'acceptant explicitement.
+
+Une seule exécution à la fois est possible par base sur PostgreSQL, TimescaleDB, Supabase, Neon, SQL Server, Azure SQL, MySQL, MariaDB, TiDB et SQLite. La seconde est refusée, pas mise en attente. Le verrou appartient à la session de base de données : une exécution interrompue ne laisse rien à nettoyer. Les autres moteurs n'ont pas ce verrou ; seule la réservation de la ligne d'historique empêche d'appliquer deux fois la même version.
+
+### Choisir le schéma cible
+
+Sur PostgreSQL et les moteurs de la même famille, ainsi que sur DuckDB et MotherDuck, vous choisissez le schéma dans lequel la migration s'exécute et où se trouve sa table d'historique.
+
+### Voir l'impact avant d'appliquer
+
+Pour une migration en attente, le panneau **Blast Radius** affiche :
+
+- les instructions à risque : table ou colonne supprimée, table vidée, changement de type, renommage, `NOT NULL`, `UNIQUE`, `CHECK` ou clé étrangère ajoutés ;
+- les requêtes récentes du journal d'audit local qui touchent les tables concernées ;
+- les requêtes enregistrées, notebooks, contrats et lots de replay du workspace, et les endpoints de l'Instant Data API, qui les mentionnent.
+
+Un contrôle facultatif, en lecture seule, compte les lignes existantes qui violeraient une nouvelle contrainte. L'analyse ne voit que ce que QoreDB connaît : une application tierce qui lit la même table n'y figure pas. Si une instruction n'a pas pu être analysée, le panneau le signale.
 
 <Callout type="warning">
 **MySQL, MariaDB et PlanetScale committent le DDL implicitement.** Sur ces moteurs, une migration ne peut pas être encapsulée dans une transaction comme sur PostgreSQL. QoreDB ne conserve dans le chemin transactionnel que les instructions dont il sait qu'elles restent dans une transaction InnoDB (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `REPLACE`) ; le reste s'exécute en dehors. Un échec en cours de route est enregistré via `failed_at`, avec un avertissement explicite, car les instructions déjà passées ne peuvent pas être annulées automatiquement.
@@ -74,11 +96,23 @@ Sur une connexion de **production**, appliquer exige de retaper le nom du fichie
 
 ## Pilotes supportés
 
-Les migrations sont disponibles sur les douze moteurs SQL dont la sémantique DDL et transactionnelle est standard :
+Les migrations sont disponibles sur dix-neuf moteurs SQL :
 
-PostgreSQL, CockroachDB, TimescaleDB, Supabase, Neon, MySQL, MariaDB, PlanetScale, SQLite, DuckDB, MotherDuck, SQL Server.
+PostgreSQL, CockroachDB, YugabyteDB, TimescaleDB, Supabase, Neon, MySQL, MariaDB, PlanetScale, TiDB, StarRocks, Doris, SingleStore, SQLite, DuckDB, MotherDuck, SQL Server, Azure SQL, Azure Synapse.
 
 MongoDB et DocumentDB, Redis, Valkey et Dragonfly, Elasticsearch et OpenSearch, ainsi que ClickHouse ne sont pas couverts : leurs modèles DDL et transactionnels ne correspondent pas au contrat appliquer/annuler. La restriction est appliquée côté backend, pas seulement masquée dans l'interface.
+
+## En ligne de commande
+
+`qore migrate` applique les mêmes fichiers, avec les mêmes contrôles et la même table d'historique, depuis un terminal ou un script. Aucune licence n'est nécessaire.
+
+```bash
+qore migrate status CONNECTION_ID
+qore migrate plan CONNECTION_ID
+qore migrate apply CONNECTION_ID
+```
+
+`apply` exécute toutes les versions en attente dans l'ordre et s'arrête au premier échec. Il faut d'abord l'autoriser pour la connexion : voir [Accès en ligne de commande](/docs/automation/cli#migrations).
 
 ## Générer une migration depuis un diff de schéma
 
@@ -97,6 +131,8 @@ Deux garde-fous méritent d'être connus :
 
 - Si une table n'a pas pu être introspectée, la génération est **refusée**. Un instantané partiel ressemblerait à « ces tables ont été supprimées » et produirait des `DROP` destructeurs.
 - Les changements que le dialecte cible ne sait pas exprimer, et les opérations avec perte de données, produisent des avertissements explicites et marquent la migration comme non entièrement réversible.
+
+Un renommage est vu comme une suppression suivie d'un ajout : corrigez la migration à la main pour conserver les données.
 
 Relisez le SQL généré avant de l'appliquer. C'est un point de départ, pas une autorité.
 

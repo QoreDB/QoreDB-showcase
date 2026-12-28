@@ -45,6 +45,12 @@ Seven SQL snippets are available out of the box. Type the prefix and pick the sn
 
 If text is selected when you press the run shortcut, only the selection is executed. With nothing selected, the whole tab is executed.
 
+### Parameters
+
+Write `$1`, `:param`, `@param` or `{{param}}` in a SQL query: when you run it, QoreDB asks for the values and shows the resulting SQL before sending it. Each value can be left on automatic detection or typed as text, number, date or `NULL`.
+
+On MySQL, SQL Server and engines of the same family, `@name` is a server variable, so it is not treated as a parameter.
+
 ## The MongoDB editor
 
 When you open a query tab against a MongoDB connection, you get an editor optimized for the Mongo shell idiom:

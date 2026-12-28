@@ -80,7 +80,29 @@ The toolbar above the results offers:
 
 - **Swap**: switch the left and right sides. Useful if the polarity of "before" and "after" is wrong.
 - **Refresh**: re-run both sides and recompute the diff. Good when the underlying data has moved.
-- **Export**: dump the diff to **CSV** or **JSON**. The export includes the per-row status and (for modified rows) both the old and new values.
+- **Export**: dump the diff to **CSV**, **JSON** or **SQL** (`INSERT`, `UPDATE` and `DELETE` statements). The SQL applies to the left table to make it match the right side. It needs a table on the left, a unique key and a complete result with no masked column. Read it before running it.
+
+### JSON export format
+
+Each row has a `status`, a `key` and its `values`. `key` is an internal identifier: read the key columns from `values`. For a modified row, `previous` holds the old values of the changed columns only. Excerpt:
+
+```json
+{
+  "formatVersion": 2,
+  "rows": [
+    {
+      "status": "modified",
+      "key": "[\"[42]\",0]",
+      "values": { "id": 42, "status": "paid" },
+      "previous": { "status": "pending" }
+    }
+  ]
+}
+```
+
+<Callout type="warning">
+This format changed in version 0.1.44. If a script reads your exports, check `formatVersion`: it is missing from older files.
+</Callout>
 
 ## Using snapshots
 

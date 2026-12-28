@@ -156,4 +156,4 @@ Le bon modèle mental : QoreDB rend le flux de travail quotidien d'un développe
 
 ## Accès des agents et masquage
 
-Autorisez les connexions individuellement pour le [MCP](/docs/automation/mcp-server) et la [CLI](/docs/automation/cli), tous deux en lecture seule. Configurez le [masquage](/docs/security/column-masking) si nécessaire et vérifiez les données transmises au fournisseur IA externe.
+Autorisez les connexions individuellement pour le [MCP](/docs/automation/mcp-server) et la [CLI](/docs/automation/cli), tous deux en lecture seule. Seule `qore migrate apply` peut écrire, avec une [autorisation séparée](/docs/automation/cli#migrations) désactivée par défaut. Configurez le [masquage](/docs/security/column-masking) si nécessaire et vérifiez les données transmises au fournisseur IA externe.
