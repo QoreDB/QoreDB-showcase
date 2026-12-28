@@ -8,18 +8,9 @@
     "height": 900,
     "deviceScaleFactor": 2
   },
-  "film": {
-    "width": 1920,
-    "height": 1200,
-    "method": "frame-by-frame 2x screenshots, nominal timing"
-  },
   "driver": "SQLite",
   "fixture": "Atelier synthetic commerce dataset (seed 139): 240 customers, 22 products, 1800 orders, 3449 order items, 1627 invoices, 960 deployments",
   "scenes": [
-    {
-      "name": "workflow",
-      "tier": "core"
-    },
     {
       "name": "query-workspace",
       "tier": "core"
@@ -42,14 +33,14 @@
     }
   ],
   "executed": [
-    "SELECT c.company, c.country, COUNT(o.id) AS orders,\nSUM(o.total_cents) / 100.0 AS revenue\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid'\nGROUP BY c.id\nORDER BY revenue DESC\nLIMIT 50;",
     "SELECT c.company, c.country, c.plan,\n       COUNT(o.id)                AS orders,\n       SUM(o.total_cents) / 100.0 AS revenue,\n       MAX(o.placed_at)           AS last_order\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid'\nGROUP BY c.id\nORDER BY revenue DESC\nLIMIT 50;"
   ],
   "blockedBeforeReachingServer": [],
   "mutationExecuted": false,
   "harness": {
-    "licenceStatusAnsweredAsPro": ["sandbox-changes"],
-    "pointerOverlay": ["workflow"],
+    "licenceStatusAnsweredAsPro": [
+      "sandbox-changes"
+    ],
     "externalBrowserRequestsBlocked": true,
     "nonSelectStatementsAborted": true
   },
@@ -97,17 +88,67 @@
     "public/images/showcase-v2/table-workspace-light.webp": {
       "bytes": 190284,
       "sha256": "e7611773267a6a32110837e339cca95a02ca3f841831e9acb1346f7049276385"
+    }
+  },
+  "films": {
+    "captureDate": "2026-12-28",
+    "appVersion": "0.1.44",
+    "appCommit": "f11d99e91054e3c90a9e510f5eccc95dc8167d86",
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 2.25
     },
-    "public/videos/qoredb-workflow.mp4": {
-      "bytes": 1190583,
-      "sha256": "a557d090d7659db1fe48a065d84609b2060f8ec2ddb8a052a2afb2020c052da0",
-      "codec_name": "h264",
-      "width": 1920,
-      "height": 1200,
-      "r_frame_rate": "30/1",
-      "bit_rate": "290165",
-      "side_data_list": [{}],
-      "duration": "32.466667"
+    "width": 1920,
+    "height": 1200,
+    "method": "frame-by-frame screenshots, nominal timing, camera crops",
+    "tiers": {
+      "query": "core",
+      "sandbox": "pro",
+      "production": "core",
+      "schema": "core"
+    },
+    "executed": [
+      "SELECT c.company, COUNT(o.id) AS orders,\nSUM(o.total_cents) / 100.0 AS revenue\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid'\nGROUP BY c.id\nORDER BY revenue DESC\nLIMIT 50;"
+    ],
+    "mutationExecuted": false,
+    "pointerOverlay": true,
+    "licenceStatusAnsweredAsPro": [
+      "sandbox"
+    ],
+    "files": {
+      "public/videos/qoredb-query.mp4": {
+        "bytes": 2589674,
+        "sha256": "15d5255d4fcc283f8a1b2e34add060755eb367c8e1673ad62a62b84e02b48019"
+      },
+      "public/images/films/query.webp": {
+        "bytes": 74414,
+        "sha256": "1b19cb8846fa5810c825237efb1fd677f0bc76a18338181885d6ddf6a44c3f2b"
+      },
+      "public/videos/qoredb-sandbox.mp4": {
+        "bytes": 2048208,
+        "sha256": "fc919dfd1d6122def4949efc6e6d625b5d70f0361c859e9975fbee5c17f9aad5"
+      },
+      "public/images/films/sandbox.webp": {
+        "bytes": 87510,
+        "sha256": "53a7c15eb2acc1bd09705c015bbeeb92658439c243cf0701371e809e562574d2"
+      },
+      "public/videos/qoredb-production.mp4": {
+        "bytes": 484231,
+        "sha256": "f707d2d66e5e8cc162962dcbf239e57f64f876f16dd45c58319bc893901b2cd7"
+      },
+      "public/images/films/production.webp": {
+        "bytes": 27932,
+        "sha256": "2f0ff39435c9c6160cf036aaa71b9aa026dc8f3d397b8b522076d1984c368cbb"
+      },
+      "public/videos/qoredb-schema.mp4": {
+        "bytes": 1093211,
+        "sha256": "7def524e3a498ed6db2de12bcd4fa6c08cce42acf91a137d1aadfe08623266e4"
+      },
+      "public/images/films/schema.webp": {
+        "bytes": 65724,
+        "sha256": "5a3710edd65ed2d6444d1745c82936334e304f13328f51e527088e5b126bc952"
+      }
     }
   }
 }

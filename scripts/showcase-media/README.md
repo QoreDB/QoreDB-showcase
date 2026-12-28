@@ -1,13 +1,15 @@
-# QoreDB product media — 17 September 2026
+# QoreDB product media
 
-The assets in `public/images/showcase-v2/` and `public/videos/qoredb-workflow.mp4`
-are captures of the **unmodified QoreDB 0.1.39 React application**, using its
-actual HTTP transport and `qore-server` SQLite driver. No UI mock, fabricated
+The stills in `public/images/showcase-v2/` (17 September 2026) are captures of
+the **unmodified QoreDB 0.1.39 React application**. The four films in
+`public/videos/` and their posters in `public/images/films/` (28 December 2026)
+show the unmodified 0.1.44 application. Both use its actual HTTP transport and `qore-server` SQLite driver. No UI mock, fabricated
 query result, CSS restyling or generated product image is used. The browser
 runtime shares the desktop frontend but does not support every desktop IPC.
 
 Stills are 2880 × 1800 (1440 × 900 viewport at 2x), each in the app's dark and
-light theme so the site can match its own theme. The film is 1920 × 1200.
+light theme so the site can match its own theme. The films are 1920 × 1200, shot
+from a 1280 × 800 viewport at 2.25x so the camera can move closer without blur.
 
 ## Fixture
 
@@ -31,12 +33,13 @@ and databases are not read.
 - Sandbox edits (4 updates, 1 delete) are pending local changes. They are never
   applied.
 - The HTTP bridge has no licence commands, so the web runtime always runs as
-  Core. For the single Pro scene (`sandbox-changes`) the harness answers the
-  `get_license_status` call with a Pro status, exactly like the desktop app's
+  Core. For the Pro scenes (`sandbox-changes` and the `sandbox` film) the harness
+  answers the `get_license_status` call with a Pro status, exactly like the desktop app's
   own dev tier override. Nothing else is stubbed.
-- The film overlays a pointer that follows the real mouse events, because
+- The films overlay a pointer that follows the real mouse events, because
   headless Chrome paints none. It is the only element added to the page.
-- The film is shot frame by frame (one 2x screenshot per pointer step or typed
+  Camera moves are crops of the captured frames.
+- The films are shot frame by frame (one screenshot per pointer step or typed
   character, each with a nominal duration) because Chrome's screencast only
   delivers 1x frames. Timing is therefore nominal, not a performance claim; the
   `EXEC` timings visible in the UI are the app's own measurements.
@@ -74,15 +77,15 @@ From `QoreDB-showcase`, with that local server running:
 
 ```bash
 node scripts/showcase-media/capture.mjs          # MEDIA_ONLY=scene,… and MEDIA_THEMES=dark,light narrow a run
-cd $QORE_MEDIA_ROOT/capture
-ffmpeg -y -f concat -safe 0 -i workflow.ffconcat -vf "fps=30,scale=1920:1200:flags=lanczos" -an \
-  -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart workflow.mp4
+node scripts/showcase-media/films.mjs            # MEDIA_ONLY=query,sandbox,production,schema narrows a run
 ```
 
-Then copy `*-dark.webp`, `*-light.webp` to `public/images/showcase-v2/`,
-`workflow.mp4` to `public/videos/qoredb-workflow.mp4`, and run
-`npm run build:images`. The film's poster is `query-workspace-dark.webp`: same
-scene as the film's ending, without the filming pointer.
+Results land in `$QORE_MEDIA_ROOT/capture`. Copy `*-dark.webp` and
+`*-light.webp` to `public/images/showcase-v2/`, `<film>.mp4` to
+`public/videos/qoredb-<film>.mp4` and `film-<film>.webp` to
+`public/images/films/<film>.webp`. Report the duration and cues of `films.json`
+in `lib/data/demo-films.json`: each cue is the start of a step listed under the
+player (`home.demo.films.<film>.steps`). Then run `npm run build:images`.
 
 ## Scenes
 
@@ -93,7 +96,10 @@ scene as the film's ending, without the filming pointer.
 | `er-diagram` | Core | Schema view with the six tables and their relations |
 | `sandbox-changes` | Pro | 4 pending updates and 1 pending delete, changes panel open |
 | `safety-confirm` | Core | Production confirmation before a `DELETE` |
-| `workflow` (film) | Core | Connect, browse `customers`, write and run the JOIN, read results |
+| `query` (film) | Core | Browse `customers`, write and run the JOIN, read results |
+| `sandbox` (film) | Pro | Three pending edits, changes panel, old and new values |
+| `production` (film) | Core | `DELETE` on production, name to type, cancelled |
+| `schema` (film) | Core | Schema view, relations of `orders`, its rows |
 
 The only statement executed is the `SELECT` of the query scenes; see the
 committed `capture-provenance.json`.
