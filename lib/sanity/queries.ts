@@ -84,6 +84,7 @@ export const POSTS_BY_ID_QUERY = defineQuery(`*[_id in $ids] {
   title,
   slug,
   publishedAt,
+  mainImage,
   ${EXCERPT},
   "plainText": pt::text(body),
   "categories": categories[]->{title}

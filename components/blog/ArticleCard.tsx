@@ -35,18 +35,26 @@ export function ArticleCard({
       prefetch={false}
       className={`group grid h-full overflow-hidden rounded-xl border border-(--q-border) bg-(--q-bg-0) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--q-accent)/45 hover:shadow-md ${
         compact
-          ? "grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)]"
+          ? "sm:grid-cols-[240px_minmax(0,1fr)] sm:items-center"
           : "grid-rows-[auto_1fr]"
       }`}
     >
       <div
-        className={`relative overflow-hidden bg-(--q-bg-1) ${
+        className={`relative aspect-video overflow-hidden bg-(--q-bg-1) ${
           compact
-            ? "hidden border-r border-(--q-border) sm:block"
-            : "aspect-[21/9] border-b border-(--q-border)"
+            ? "sm:m-4 sm:mr-0 sm:rounded-lg"
+            : "border-b border-(--q-border)"
         }`}
       >
-        <ArticleCover post={post} category={category} />
+        <ArticleCover
+          post={post}
+          category={category}
+          sizes={
+            compact
+              ? "(max-width: 640px) 100vw, 224px"
+              : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 368px"
+          }
+        />
       </div>
 
       <div className={`flex flex-col ${compact ? "p-5" : "p-5 sm:p-6"}`}>

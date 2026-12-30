@@ -11,6 +11,7 @@ import {
 import Image from "next/image";
 import { getPostDatabases, getTopicIds } from "@/lib/blog-topics";
 import { getDatabase } from "@/lib/databases";
+import { urlForImage } from "@/lib/sanity/image";
 import type { PostDocument } from "@/types/posts";
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -28,11 +29,28 @@ export function ArticleCover({
   post,
   category,
   large = false,
+  priority = false,
+  sizes,
 }: {
   post: PostDocument;
   category?: string;
   large?: boolean;
+  priority?: boolean;
+  sizes: string;
 }) {
+  if (post.mainImage) {
+    return (
+      <Image
+        src={urlForImage(post.mainImage).url()}
+        alt=""
+        fill
+        priority={priority}
+        sizes={sizes}
+        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    );
+  }
+
   const databases = getPostDatabases(post)
     .flatMap((slug) => getDatabase(slug) ?? [])
     .slice(0, MAX_LOGOS);

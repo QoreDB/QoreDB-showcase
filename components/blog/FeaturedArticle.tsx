@@ -34,10 +34,16 @@ export function FeaturedArticle({
       <Link
         href={`/${locale}/blog/${post.slug.current}`}
         prefetch={false}
-        className="group grid lg:grid-cols-[1.3fr_0.7fr]"
+        className="group grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center"
       >
-        <div className="hidden overflow-hidden border-l border-(--q-border) lg:order-last lg:block">
-          <ArticleCover post={post} category={category} large />
+        <div className="relative aspect-video overflow-hidden border-b border-(--q-border) bg-(--q-bg-2) lg:my-8 lg:ml-8 lg:rounded-xl lg:border">
+          <ArticleCover
+            post={post}
+            category={category}
+            large
+            priority
+            sizes="(max-width: 1024px) 100vw, 620px"
+          />
         </div>
 
         <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-10">

@@ -297,6 +297,22 @@ export default async function BlogPostPage({
             </div>
           </header>
 
+          {post.mainImage && (
+            <div className="container mx-auto mb-14 max-w-5xl px-5 sm:px-6">
+              <div className="relative aspect-video overflow-hidden rounded-xl border border-(--q-border) bg-(--q-bg-1)">
+                <Image
+                  src={urlForImage(post.mainImage).url()}
+                  alt={post.title || "Article QoreDB"}
+                  fill
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 976px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          )}
+
           <div className="container mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-center lg:gap-14">
             <TableOfContents
               headings={headings}
